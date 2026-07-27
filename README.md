@@ -141,26 +141,3 @@ sudo bash communication/netem/degrade.sh --iface wlan0 --delay 100 --loss 0.2
 sudo bash communication/netem/clear.sh --iface wlan0
 ```
 
-## 🗺️ Roadmap (Phases 0 → 10)
-
-- [ ] **P0** Dev environment + repo (Week 1)
-- [ ] **P1** Learn the robot: teleop, camera, SLAM, topic table (Week 2)
-- [ ] **P2** Digital twin: 3 robots in Gazebo under namespaces (Week 3)
-- [ ] **P3** Basic leader–follower platooning (Week 4)
-- [ ] **P4** Communication layer + CSV logger (Week 5)
-- [ ] **P5** Communication degradation via tc/netem (Week 6)
-- [ ] **P6** Adaptive intelligence — comm-monitor + adaptive controller (Weeks 7–8) — **C1, C2**
-- [ ] **P7** Leader-motion prediction (Week 9) — **C3**
-- [ ] **P8** Vision verification (Week 10)
-- [ ] **P9** Hardware deployment on 3 AMRs (Weeks 11–12) — **C4**
-- [ ] **P10** Research evaluation + publication figures (Week 13)
-
-## 📄 License
-
-Released under the MIT License — see [`LICENSE`](LICENSE).
-
-## 📫 Contact
-
-**Madhu Reddy Baki** · [LinkedIn](https://www.linkedin.com/in/madhusudhana-reddy-baki-b83a901ba/) · [bakimadhu348@gmail.com](mailto:bakimadhu348@gmail.com)
-
-<sub>Project scaffold generated from the M.Tech <em>Adaptive Cooperative Platooning Under Communication Degradation</em> workbook. Code files are structured stubs marked <code>TODO</code> — implement one milestone at a time.</sub>
