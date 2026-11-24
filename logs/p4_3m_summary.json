@@ -1,0 +1,173 @@
+{
+  "R1": {
+    "meta": {
+      "rover_id": "R1",
+      "distance_target_m": 3.0,
+      "initial_gap_assumption_m": 0.7,
+      "target_gap_m": 0.7,
+      "gap_tolerance_m": 0.15,
+      "tilt_guard_enabled": false,
+      "warning": "Initial spacing is an operator-measured assumption; forward LiDAR return is not proof of predecessor identity.",
+      "initial_lidar_forward_return_m": 2.454,
+      "start_odl": 166,
+      "start_odr": 169,
+      "uart": "/dev/ttyAMA0",
+      "host": "raspberrypi"
+    },
+    "sample_count": 147,
+    "first": {
+      "t_s": 0.0,
+      "sequence": 1,
+      "distance_m": 0.0,
+      "estimated_gap_m": null,
+      "lidar": {
+        "valid": true,
+        "stale": false,
+        "gap_m": 2.454,
+        "scan_age_s": 0.031
+      },
+      "esp32_age_s": 0.0229,
+      "v2v_age_s": 0.0,
+      "pwm": 15,
+      "state": "MOVE",
+      "reason": "P4 distance controller",
+      "battery_v": 11.12,
+      "tilt_deg": 0.06,
+      "uart_rx_error": null
+    },
+    "last": {
+      "t_s": 14.6,
+      "sequence": 147,
+      "distance_m": 3.0144,
+      "estimated_gap_m": null,
+      "lidar": {
+        "valid": true,
+        "stale": false,
+        "gap_m": 1.7,
+        "scan_age_s": 0.028
+      },
+      "esp32_age_s": 0.0037,
+      "v2v_age_s": 0.0,
+      "pwm": 0,
+      "state": "STOP",
+      "reason": "REQUESTED_STOP",
+      "battery_v": 10.88,
+      "tilt_deg": 0.1,
+      "uart_rx_error": null
+    }
+  },
+  "R2": {
+    "meta": {
+      "rover_id": "R2",
+      "distance_target_m": 2.0,
+      "initial_gap_assumption_m": 0.9,
+      "target_gap_m": 0.85,
+      "gap_tolerance_m": 0.15,
+      "tilt_guard_enabled": false,
+      "warning": "Initial spacing is an operator-measured assumption; forward LiDAR return is not proof of predecessor identity.",
+      "initial_lidar_forward_return_m": 0.96,
+      "start_odl": 94,
+      "start_odr": 91,
+      "uart": "/dev/ttyAMA0",
+      "host": "raspberrypi"
+    },
+    "sample_count": 154,
+    "first": {
+      "t_s": 0.0,
+      "sequence": 1,
+      "distance_m": 0.0,
+      "estimated_gap_m": null,
+      "lidar": {
+        "valid": true,
+        "stale": false,
+        "gap_m": 0.96,
+        "scan_age_s": 0.054
+      },
+      "esp32_age_s": 0.0212,
+      "v2v_age_s": 0.0,
+      "pwm": 0,
+      "state": "STANDBY",
+      "reason": "Waiting for predecessor",
+      "battery_v": 10.8,
+      "tilt_deg": 0.27,
+      "uart_rx_error": null
+    },
+    "last": {
+      "t_s": 15.303,
+      "sequence": 154,
+      "distance_m": 3.0773,
+      "estimated_gap_m": 0.8371,
+      "lidar": {
+        "valid": true,
+        "stale": false,
+        "gap_m": 1.113,
+        "scan_age_s": 0.029
+      },
+      "esp32_age_s": -0.0029,
+      "v2v_age_s": 0.0657,
+      "pwm": 0,
+      "state": "STOP",
+      "reason": "REQUESTED_STOP",
+      "battery_v": 10.57,
+      "tilt_deg": 0.12,
+      "uart_rx_error": null
+    }
+  },
+  "R3": {
+    "meta": {
+      "rover_id": "R3",
+      "distance_target_m": 2.0,
+      "initial_gap_assumption_m": 0.9,
+      "target_gap_m": 0.85,
+      "gap_tolerance_m": 0.15,
+      "tilt_guard_enabled": false,
+      "warning": "Initial spacing is an operator-measured assumption; forward LiDAR return is not proof of predecessor identity.",
+      "initial_lidar_forward_return_m": 0.867,
+      "start_odl": 254,
+      "start_odr": 252,
+      "uart": "/dev/ttyAMA0",
+      "host": "rasp"
+    },
+    "sample_count": 107,
+    "first": {
+      "t_s": 0.0,
+      "sequence": 1,
+      "distance_m": 0.0,
+      "estimated_gap_m": null,
+      "lidar": {
+        "valid": true,
+        "stale": false,
+        "gap_m": 0.867,
+        "scan_age_s": 0.024
+      },
+      "esp32_age_s": 0.0235,
+      "v2v_age_s": 0.0,
+      "pwm": 0,
+      "state": "STANDBY",
+      "reason": "Waiting for predecessor",
+      "battery_v": 10.37,
+      "tilt_deg": 0.49,
+      "uart_rx_error": null
+    },
+    "last": {
+      "t_s": 10.603,
+      "sequence": 107,
+      "distance_m": 1.9169,
+      "estimated_gap_m": 0.8913,
+      "lidar": {
+        "valid": true,
+        "stale": false,
+        "gap_m": 0.889,
+        "scan_age_s": 0.047
+      },
+      "esp32_age_s": 0.0112,
+      "v2v_age_s": 0.0657,
+      "pwm": 0,
+      "state": "STOP",
+      "reason": "LOW_BATTERY (10.16V < 10.2V)",
+      "battery_v": 10.16,
+      "tilt_deg": 3.2,
+      "uart_rx_error": null
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "rover_id": "R3",
+  "drive_pwm": 105,
+  "caution_pwm": 42,
+  "transitions": [
+    {
+      "t_s": 0.0,
+      "from": null,
+      "to": "NOMINAL",
+      "reason": "P3.3 Approach",
+      "gap_m": 2.05,
+      "scan_age_ms": 28.0,
+      "cmd_pwm": 105,
+      "dist_traveled_m": 0.0
+    },
+    {
+      "t_s": 3.7487,
+      "from": "NOMINAL",
+      "to": "CAUTION",
+      "reason": "LIDAR_CAUTION (0.57m < 0.60m: speed scaled to 40%)",
+      "gap_m": 0.572,
+      "scan_age_ms": 24.0,
+      "cmd_pwm": 42,
+      "dist_traveled_m": 1.519
+    },
+    {
+      "t_s": 5.3805,
+      "from": "CAUTION",
+      "to": "STOP",
+      "reason": "LIDAR_EMERGENCY_STOP (0.30m < 0.30m)",
+      "gap_m": 0.299,
+      "scan_age_ms": 40.0,
+      "cmd_pwm": 0,
+      "dist_traveled_m": 1.7616
+    }
+  ],
+  "stop_triggered": true,
+  "trigger_gap_m": 0.299,
+  "settled_gap_m": 0.275,
+  "total_dist_m": 1.7713,
+  "disp_after_trigger_m": 0.0097,
+  "fault_remained_latched": true,
+  "final_speed_L_mps": 0,
+  "final_speed_R_mps": 0
+}

@@ -1,0 +1,39 @@
+{
+  "rover_id": "R1",
+  "drive_pwm": 55,
+  "test_a_stale_t11": {
+    "start_odl": 0,
+    "start_odr": 0,
+    "last_odom_advance_s": 3.07,
+    "t1001_lr_zero_s": 0.001,
+    "end_odl_after_4s": 80,
+    "end_odr_after_4s": 86,
+    "delta_ticks_during_4s": [
+      80,
+      86
+    ],
+    "resumed_on_new_cmd": true,
+    "resume_delta_ticks": [
+      11,
+      11
+    ]
+  },
+  "test_b_serial_loss": {
+    "start_odl": 91,
+    "start_odr": 97,
+    "after_4s_blackout_odl": 176,
+    "after_4s_blackout_odr": 187,
+    "delta_ticks_during_blackout": [
+      85,
+      90
+    ],
+    "settled_after_reopen_lr": [
+      0,
+      0
+    ],
+    "post_reopen_drift_ticks": [
+      0,
+      0
+    ]
+  }
+}

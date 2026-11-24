@@ -1,0 +1,71 @@
+{
+  "R1": {
+    "rover_id": "R1",
+    "unit_state_transitions_ok": true,
+    "p3_4_esp32_watchdog": {
+      "phase_a_hz": 16.0,
+      "phase_b_silence_hz": 20.0,
+      "phase_c_resume_hz": 20.0,
+      "zero_motion_during_silence": true,
+      "max_speed_during_silence_mps": 0.0
+    },
+    "p3_2_live_lidar_watchdog": {
+      "lidar_started": true,
+      "live_frames_before": 418,
+      "gap_m_before": 3.01,
+      "mode_before": "NOMINAL",
+      "stale_detect_latency_ms": 486.41,
+      "stall_reason": "LIDAR_STALE (Driver communication lost, age=0.51s)",
+      "latched_mode_after_lidar_restart": "STOP",
+      "latched_reason": "FAULT_LATCHED (LIDAR_STALE (Driver communication lost, age=0.51s))",
+      "mode_after_explicit_reset": "NOMINAL",
+      "gap_m_after": 3.198
+    }
+  },
+  "R3": {
+    "rover_id": "R3",
+    "unit_state_transitions_ok": true,
+    "p3_4_esp32_watchdog": {
+      "phase_a_hz": 13.33,
+      "phase_b_silence_hz": 14.8,
+      "phase_c_resume_hz": 15.0,
+      "zero_motion_during_silence": true,
+      "max_speed_during_silence_mps": 0.0
+    },
+    "p3_2_live_lidar_watchdog": {
+      "lidar_started": true,
+      "live_frames_before": 418,
+      "gap_m_before": 2.02,
+      "mode_before": "NOMINAL",
+      "stale_detect_latency_ms": 465.03,
+      "stall_reason": "LIDAR_STALE (Driver communication lost, age=0.52s)",
+      "latched_mode_after_lidar_restart": "STOP",
+      "latched_reason": "FAULT_LATCHED (LIDAR_STALE (Driver communication lost, age=0.52s))",
+      "mode_after_explicit_reset": "NOMINAL",
+      "gap_m_after": 2.015
+    }
+  },
+  "R2": {
+    "rover_id": "R2",
+    "unit_state_transitions_ok": true,
+    "p3_4_esp32_watchdog": {
+      "phase_a_hz": 15.33,
+      "phase_b_silence_hz": 20.0,
+      "phase_c_resume_hz": 20.0,
+      "zero_motion_during_silence": true,
+      "max_speed_during_silence_mps": 0.0
+    },
+    "p3_2_live_lidar_watchdog": {
+      "lidar_started": true,
+      "live_frames_before": 418,
+      "gap_m_before": 2.61,
+      "mode_before": "NOMINAL",
+      "stale_detect_latency_ms": 504.42,
+      "stall_reason": "LIDAR_STALE (Driver communication lost, age=0.51s)",
+      "latched_mode_after_lidar_restart": "STOP",
+      "latched_reason": "FAULT_LATCHED (LIDAR_STALE (Driver communication lost, age=0.51s))",
+      "mode_after_explicit_reset": "NOMINAL",
+      "gap_m_after": 2.613
+    }
+  }
+}
