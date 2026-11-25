@@ -9,7 +9,7 @@
 
 | Subsystem | Specification / Verified Parameter |
 | :--- | :--- |
-| **Onboard SBC** | Raspberry Pi 4B (Linux, Python 3 `ugv-env`) |
+| **Onboard SBC** | Raspberry Pi 5 Model B Rev 1.0 (4 GB RAM, verified live on R1 & R2; R3 offline/timed out on port `8888` during probe) |
 | **Low-Level Controller** | Waveshare ESP32 Chassis Controller |
 | **SBC ↔ ESP32 Interface** | UART `/dev/ttyAMA0` @ `115200` baud, JSON line protocol |
 | **ESP32 Init Command** | `{"T": 900, "main": 2, "module": 0}` |
@@ -70,3 +70,4 @@
 | **Yaw Heading-Hold** | `KP = 2.5 PWM/deg` | Differential trim clamped to `±12 PWM`; `0, 0` on `STOP` |
 | **LiDAR Safety Thresholds** | `STOP < 0.35 m`, `CAUTION < 0.65 m` | `CAUTION` scales PWM to `40%`; `STOP` latches until restart |
 | **Watchdog Timeouts** | ESP32 `0.25 s`, LiDAR `0.50 s`, V2V `0.60 s`, Loop `0.25 s` | Fail-closed `SafetyGuard(latch_faults=True)`; in P7, V2V loss switches to LiDAR `SensorACC` while LiDAR remains valid |
+
