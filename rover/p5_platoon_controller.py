@@ -153,8 +153,9 @@ def validate_params(
     h0: float,
     cruise_speed: float,
     tolerance: float,
+    stop_lidar_m: float = 0.0,
 ) -> None:
-    vals = (distance, initial_gap, d0, h0, cruise_speed, tolerance)
+    vals = (distance, initial_gap, d0, h0, cruise_speed, tolerance, stop_lidar_m)
     if not all(finite_number(v) for v in vals):
         raise ValueError("All numeric parameters must be finite numbers")
     if not 0.10 <= distance <= 15.0:
@@ -163,6 +164,8 @@ def validate_params(
         raise ValueError(f"--initial-gap-m must be > {EMERGENCY_GAP} and <= 3.0 m")
     if not EMERGENCY_GAP < d0 <= 2.5:
         raise ValueError(f"--d0 must be > {EMERGENCY_GAP} and <= 2.5 m")
+    if stop_lidar_m != 0.0 and not (LIDAR_STOP < stop_lidar_m <= 3.0):
+        raise ValueError(f"--stop-lidar-m must be 0 or between {LIDAR_STOP} and 3.0 m")
     if not 0.10 <= h0 <= 2.0:
         raise ValueError("--h0 must be between 0.10 and 2.0 s")
     if not 0.08 <= cruise_speed <= 0.40:
@@ -564,11 +567,12 @@ def run_node(
     inject_delay_s: float,
     inject_blackout_start_s: float,
     inject_blackout_dur_s: float,
+    stop_lidar_m: float,
     uart: str,
 ) -> None:
     from lidar_module import LidarModule
 
-    validate_params(distance_m, initial_gap_m, d0, h0, cruise_speed, gap_tol_m)
+    validate_params(distance_m, initial_gap_m, d0, h0, cruise_speed, gap_tol_m, stop_lidar_m)
     params = build_rover_params(stage, cruise_speed=cruise_speed, d0=d0, h0=h0)
 
     me = ROVER_NUM[rover_id]
@@ -786,7 +790,13 @@ def run_node(
 
             if me == 0:
                 traveled = odo.x - odo.x0
-                if not math.isfinite(traveled) or traveled >= distance_m:
+                lidar_stop_hit = (
+                    stop_lidar_m > 0.0
+                    and bool(lidar_info.get("valid", False))
+                    and finite_number(lidar_info.get("gap_m"))
+                    and float(lidar_info["gap_m"]) <= stop_lidar_m
+                )
+                if not math.isfinite(traveled) or traveled >= distance_m or lidar_stop_hit:
                     desired_pwm, requested = 0, "STOP"
                 else:
                     assert lead is not None
@@ -1007,6 +1017,7 @@ def main() -> None:
     ap.add_argument("--inject-delay-s", type=float, default=0.0, help="Software V2V RX delay (s) for P5b/P6")
     ap.add_argument("--inject-blackout-start-s", type=float, default=0.0, help="V2V blackout start after MOVE (s)")
     ap.add_argument("--inject-blackout-dur-s", type=float, default=0.0, help="V2V blackout duration (s) for P7")
+    ap.add_argument("--stop-lidar-m", type=float, default=0.0, help="R1 safe LiDAR stop threshold (m; 0 disables)")
     ap.add_argument("--uart", default=UART)
     ap.add_argument("--enable-tilt-guard", action="store_true")
     args = ap.parse_args()
@@ -1030,6 +1041,7 @@ def main() -> None:
             inject_delay_s=args.inject_delay_s,
             inject_blackout_start_s=args.inject_blackout_start_s,
             inject_blackout_dur_s=args.inject_blackout_dur_s,
+            stop_lidar_m=args.stop_lidar_m,
             uart=args.uart,
         )
 

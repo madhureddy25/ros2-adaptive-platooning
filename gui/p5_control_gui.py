@@ -80,9 +80,10 @@ class PlatoonP5ControlApp:
 
         self.stage_var = tk.StringVar(value="p5")
         self.strat_var = tk.StringVar(value="baseline")
-        self.dist_var = tk.StringVar(value="1.3")
-        self.init_gap_var = tk.StringVar(value="1.13")
+        self.dist_var = tk.StringVar(value="3.0")
+        self.init_gap_var = tk.StringVar(value="1.00")
         self.min_batt_var = tk.StringVar(value="8.5")
+        self.stop_lidar_var = tk.StringVar(value="0.55")
 
         tk.Label(cfg, text="Stage:", fg="#e5e7eb", bg="#1f2937", font=("Segoe UI", 9)).grid(row=0, column=0, padx=(10, 4), pady=8, sticky="e")
         ttk.Combobox(cfg, textvariable=self.stage_var, values=STAGES, state="readonly", width=7).grid(row=0, column=1, padx=(0, 12), pady=8)
@@ -93,11 +94,14 @@ class PlatoonP5ControlApp:
         tk.Label(cfg, text="Min Batt (V):", fg="#e5e7eb", bg="#1f2937", font=("Segoe UI", 9)).grid(row=0, column=4, padx=(4, 4), pady=8, sticky="e")
         tk.Entry(cfg, textvariable=self.min_batt_var, width=6, font=("Consolas", 10)).grid(row=0, column=5, padx=(0, 10), pady=8)
 
-        tk.Label(cfg, text="R1 Distance (m):", fg="#e5e7eb", bg="#1f2937", font=("Segoe UI", 9)).grid(row=1, column=0, padx=(10, 4), pady=(0, 8), sticky="e")
+        tk.Label(cfg, text="Max Dist (m):", fg="#e5e7eb", bg="#1f2937", font=("Segoe UI", 9)).grid(row=1, column=0, padx=(10, 4), pady=(0, 8), sticky="e")
         tk.Entry(cfg, textvariable=self.dist_var, width=7, font=("Consolas", 10)).grid(row=1, column=1, padx=(0, 12), pady=(0, 8))
 
         tk.Label(cfg, text="Initial Gap (m):", fg="#e5e7eb", bg="#1f2937", font=("Segoe UI", 9)).grid(row=1, column=2, padx=(4, 4), pady=(0, 8), sticky="e")
         tk.Entry(cfg, textvariable=self.init_gap_var, width=7, font=("Consolas", 10)).grid(row=1, column=3, padx=(0, 12), pady=(0, 8))
+
+        tk.Label(cfg, text="Stop LiDAR (m):", fg="#e5e7eb", bg="#1f2937", font=("Segoe UI", 9)).grid(row=1, column=4, padx=(4, 4), pady=(0, 8), sticky="e")
+        tk.Entry(cfg, textvariable=self.stop_lidar_var, width=6, font=("Consolas", 10)).grid(row=1, column=5, padx=(0, 10), pady=(0, 8))
 
         # Action Buttons
         act_row = tk.Frame(root, bg="#111827")
@@ -237,15 +241,16 @@ class PlatoonP5ControlApp:
             dist = float(self.dist_var.get())
             igap = float(self.init_gap_var.get())
             min_batt = float(self.min_batt_var.get())
+            stop_lidar = float(self.stop_lidar_var.get())
         except ValueError:
             self.log("Invalid numeric parameters!")
             return
         self.running_platoon = True
         self.start_btn.configure(state="disabled")
         self.status_lbl.config(text=f"RUNNING {stage.upper()} ({strat}) — SPACE/ESC TO E-STOP", fg="#fbbf24")
-        threading.Thread(target=self._platoon_worker, args=(stage, strat, dist, igap, min_batt), daemon=True).start()
+        threading.Thread(target=self._platoon_worker, args=(stage, strat, dist, igap, min_batt, stop_lidar), daemon=True).start()
 
-    def _platoon_worker(self, stage: str, strat: str, dist: float, igap: float, min_batt: float):
+    def _platoon_worker(self, stage: str, strat: str, dist: float, igap: float, min_batt: float, stop_lidar: float):
         r3_ready = threading.Event()
         r3_done = threading.Event()
         ssh1 = ssh2 = None
@@ -314,13 +319,13 @@ class PlatoonP5ControlApp:
             if not r2_ok:
                 self.log(f"ABORT: R2 failed startup gate! {r2_out}")
                 return
-            self.log(f"R2 Ready! Launching R1 (--distance {dist})...")
+            self.log(f"R2 Ready! Launching R1 (max_dist={dist}m, stop_lidar={stop_lidar}m)...")
 
             ssh1 = paramiko.SSHClient(); ssh1.set_missing_host_key_policy(paramiko.AutoAddPolicy())
             ssh1.connect(ROVERS["R1"], port=22, username="ws", password="REMOVED", timeout=5)
             _, out1, _ = ssh1.exec_command(
                 f"cd /home/ws/ugv_rpi && /home/ws/ugv_rpi/ugv-env/bin/python3 -u p5_platoon_controller.py R1 "
-                f"--stage {stage} --strategy {strat} --distance {dist} --min-battery-v {min_batt}"
+                f"--stage {stage} --strategy {strat} --distance {dist} --stop-lidar-m {stop_lidar} --min-battery-v {min_batt}"
             )
             self.log(out1.read().decode().strip())
 
@@ -365,3 +370,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
