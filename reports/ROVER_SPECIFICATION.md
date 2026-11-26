@@ -9,7 +9,7 @@
 
 | Subsystem | Specification / Verified Parameter |
 | :--- | :--- |
-| **Onboard SBC** | Raspberry Pi 5 Model B Rev 1.0 (4 GB RAM, verified live on R1 & R2; R3 offline/timed out on port `8888` during probe) |
+| **Onboard SBC** | Raspberry Pi 5 Model B Rev 1.0 (4 GB RAM, verified live on R1, R2 & R3) |
 | **Low-Level Controller** | Waveshare ESP32 Chassis Controller |
 | **SBC ↔ ESP32 Interface** | UART `/dev/ttyAMA0` @ `115200` baud, JSON line protocol |
 | **ESP32 Init Command** | `{"T": 900, "main": 2, "module": 0}` |
