@@ -79,9 +79,9 @@ ROVER_CPM: Dict[str, float] = {"R1": 104.00, "R2": 103.50, "R3": 103.03}
 # Calibrated stationary gyro Z bias (LSB @ 16.4 LSB/(deg/s))
 GYRO_Z_BIAS_LSB: Dict[str, float] = {"R1": -18.3574, "R2": -5.4588, "R3": 4.7229}
 GYRO_SENS_LSB_PER_DPS = 16.4
-GYRO_DEADBAND_DPS = 0.50
-KP_YAW_PWM_PER_DEG = 2.5
-MAX_STEER_PWM = 12
+GYRO_DEADBAND_DPS = 0.15
+KP_YAW_PWM_PER_DEG = 3.5
+MAX_STEER_PWM = 14
 
 # Empirical linear PWM maps fitted from logs/p2_3_to_6_motion_calibration.json:
 #   PWM = pwm_deadband + pwm_per_mps * v
@@ -281,11 +281,17 @@ def ramp_pwm(previous: int, target: int) -> int:
     return min(target, previous + PWM_RAMP_UP)
 
 
-def update_yaw_deg(yaw_deg: float, tel: Optional[Dict[str, Any]], rover_id: str, dt_s: float) -> float:
+def update_yaw_deg(
+    yaw_deg: float,
+    tel: Optional[Dict[str, Any]],
+    rover_id: str,
+    dt_s: float,
+    bias_override: Optional[float] = None,
+) -> float:
     """Integrates bias-corrected gz (positive=CCW/Left) with noise deadband."""
     if not isinstance(tel, dict) or not finite_number(tel.get("gz")) or dt_s <= 0.0 or dt_s > 0.5:
         return yaw_deg
-    bias = GYRO_Z_BIAS_LSB.get(rover_id, 0.0)
+    bias = bias_override if bias_override is not None else GYRO_Z_BIAS_LSB.get(rover_id, 0.0)
     rate_dps = (float(tel["gz"]) - bias) / GYRO_SENS_LSB_PER_DPS
     if abs(rate_dps) <= GYRO_DEADBAND_DPS:
         return yaw_deg
@@ -297,8 +303,9 @@ def apply_yaw_hold(base_pwm: int, yaw_deg: float, max_pwm: int = MAX_FOLLOW_PWM)
     if base_pwm <= 0:
         return 0, 0
     trim = max(-MAX_STEER_PWM, min(MAX_STEER_PWM, int(round(KP_YAW_PWM_PER_DEG * yaw_deg))))
-    pwm_l = max(0, min(max_pwm, base_pwm + trim))
-    pwm_r = max(0, min(max_pwm, base_pwm - trim))
+    adj_base = min(base_pwm, max_pwm - abs(trim))
+    pwm_l = max(0, min(max_pwm, adj_base + trim))
+    pwm_r = max(0, min(max_pwm, adj_base - trim))
     return pwm_l, pwm_r
 
 
@@ -687,6 +694,22 @@ def run_node(
         if not finite_number(tel.get("odl")) or not finite_number(tel.get("odr")):
             raise RuntimeError("Initial odometry ticks missing/invalid")
 
+        # Live stationary gyro Z bias calibration (~0.6 s while wheels are stopped)
+        gz_samples: List[float] = []
+        cal_end = time.monotonic() + 0.6
+        last_cal_rx = 0.0
+        while time.monotonic() < cal_end:
+            ctel, crx, _ = link.snapshot()
+            if ctel is not None and crx != last_cal_rx and finite_number(ctel.get("gz")):
+                gz_samples.append(float(ctel["gz"]))
+                last_cal_rx = crx
+            time.sleep(0.02)
+        live_gyro_bias = (
+            sum(gz_samples) / len(gz_samples)
+            if len(gz_samples) >= 5
+            else GYRO_Z_BIAS_LSB.get(rover_id, 0.0)
+        )
+
         t0 = last_tick = time.monotonic()
         next_tick = t0
         now_clk = time.time() if clock_mode == "wall" else 0.0
@@ -697,6 +720,7 @@ def run_node(
             "initial_lidar_gap_m": json_float(lidar_info.get("gap_m")),
             "start_odl": int(tel["odl"]),
             "start_odr": int(tel["odr"]),
+            "gyro_bias_lsb": round(live_gyro_bias, 3),
             "host": socket.gethostname(),
         })
         print(
@@ -859,7 +883,7 @@ def run_node(
             cmd = 0 if effective == "STOP" else ramp_pwm(previous_pwm, pwm)
             previous_pwm = cmd
             if cmd > 0:
-                yaw_deg = update_yaw_deg(yaw_deg, tel, rover_id, loop_dt)
+                yaw_deg = update_yaw_deg(yaw_deg, tel, rover_id, loop_dt, bias_override=live_gyro_bias)
             cmd_l, cmd_r = apply_yaw_hold(cmd, yaw_deg)
             link.send({"T": 11, "L": int(cmd_l), "R": int(cmd_r)})
 
