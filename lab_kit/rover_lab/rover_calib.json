@@ -1,0 +1,38 @@
+{
+  "R1": {
+    "_notes": [
+      "Pre-filled from P2 calibration (logs/p2_3_to_6_motion_calibration.json); refine with C5 and T4b"
+    ],
+    "lidar_backend": "lab",
+    "lab_lidar_module": "lidar_module",
+    "lab_lidar_path": "/home/ws/ugv_rpi",
+    "lidar_offset_m": 0.0,
+    "lidar_scale": 1.0,
+    "pwm_deadband": 25.23,
+    "pwm_per_mps": 209.6
+  },
+  "R2": {
+    "_notes": [
+      "Pre-filled from P2 calibration (logs/p2_3_to_6_motion_calibration.json); refine with C5 and T4b"
+    ],
+    "lidar_backend": "lab",
+    "lab_lidar_module": "lidar_module",
+    "lab_lidar_path": "/home/ws/ugv_rpi",
+    "lidar_offset_m": 0.0,
+    "lidar_scale": 1.0,
+    "pwm_deadband": 9.18,
+    "pwm_per_mps": 208.25
+  },
+  "R3": {
+    "_notes": [
+      "Pre-filled from P2 calibration (logs/p2_3_to_6_motion_calibration.json); refine with C5 and T4b"
+    ],
+    "lidar_backend": "lab",
+    "lab_lidar_module": "lidar_module",
+    "lab_lidar_path": "/home/ragul",
+    "lidar_offset_m": 0.0,
+    "lidar_scale": 1.0,
+    "pwm_deadband": 28.48,
+    "pwm_per_mps": 170.23
+  }
+}

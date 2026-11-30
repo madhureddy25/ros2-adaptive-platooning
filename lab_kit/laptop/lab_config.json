@@ -1,0 +1,33 @@
+{
+  "ssh_user": "ws",
+  "ssh_users": {
+    "R1": "ws",
+    "R2": "ws",
+    "R3": "ragul"
+  },
+  "remote_dir": "platoonx_lab",
+  "python": "/home/ws/ugv_rpi/ugv-env/bin/python3",
+  "pythons": {
+    "R1": "/home/ws/ugv_rpi/ugv-env/bin/python3",
+    "R2": "/home/ws/ugv_rpi/ugv-env/bin/python3",
+    "R3": "/home/ragul/ugv_env/bin/python3"
+  },
+  "ssh_opts": [
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=6",
+    "-o",
+    "ServerAliveInterval=2",
+    "-o",
+    "ServerAliveCountMax=4"
+  ],
+  "rovers": {
+    "R1": "172.17.80.170",
+    "R2": "172.17.80.126",
+    "R3": "172.17.80.171"
+  },
+  "op_port": 5005,
+  "status_port": 5010,
+  "distance": 3.0
+}
