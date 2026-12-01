@@ -3,9 +3,7 @@
     "_notes": [
       "Pre-filled from P2 calibration (logs/p2_3_to_6_motion_calibration.json); refine with C5 and T4b"
     ],
-    "lidar_backend": "lab",
-    "lab_lidar_module": "lidar_module",
-    "lab_lidar_path": "/home/ws/ugv_rpi",
+    "lidar_backend": "ld19",
     "lidar_offset_m": 0.0,
     "lidar_scale": 1.0,
     "pwm_deadband": 25.23,
@@ -15,9 +13,7 @@
     "_notes": [
       "Pre-filled from P2 calibration (logs/p2_3_to_6_motion_calibration.json); refine with C5 and T4b"
     ],
-    "lidar_backend": "lab",
-    "lab_lidar_module": "lidar_module",
-    "lab_lidar_path": "/home/ws/ugv_rpi",
+    "lidar_backend": "ld19",
     "lidar_offset_m": 0.0,
     "lidar_scale": 1.0,
     "pwm_deadband": 9.18,
@@ -27,9 +23,7 @@
     "_notes": [
       "Pre-filled from P2 calibration (logs/p2_3_to_6_motion_calibration.json); refine with C5 and T4b"
     ],
-    "lidar_backend": "lab",
-    "lab_lidar_module": "lidar_module",
-    "lab_lidar_path": "/home/ragul",
+    "lidar_backend": "ld19",
     "lidar_offset_m": 0.0,
     "lidar_scale": 1.0,
     "pwm_deadband": 28.48,
