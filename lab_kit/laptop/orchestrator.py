@@ -81,12 +81,6 @@ class Operator:
         self.addrs = {n: (ip, int(ports.get(n, cfg["op_port"]))) for n, ip in cfg["rovers"].items()}
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         self.sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-        if os.name == "nt":
-            try:
-                # Disable Windows SIO_UDP_CONNRESET (10054) on ICMP Port Unreachable
-                self.sock.ioctl(0x9800000C, False)
-            except OSError:
-                pass
         self.sock.bind((cfg.get("bind_ip", "0.0.0.0"), cfg["status_port"]))
         self.sock.settimeout(0.1)
         self.status: Dict[str, dict] = {}
