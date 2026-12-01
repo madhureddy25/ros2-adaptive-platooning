@@ -1,0 +1,101 @@
+{
+  "R3": {
+    "sample_count": 1191,
+    "duration_s": 60.018,
+    "sample_rate_hz": 19.84,
+    "temp_start_c": 51.25,
+    "temp_end_c": 50.7,
+    "gz_lsb": {
+      "mean": 4.7229,
+      "std": 2.6574,
+      "min": -3.0,
+      "max": 12.0
+    },
+    "gx_lsb": {
+      "mean": 12.4769,
+      "std": 3.0109,
+      "min": 3.0,
+      "max": 22.0
+    },
+    "gy_lsb": {
+      "mean": -7.3913,
+      "std": 3.2813,
+      "min": -16.0,
+      "max": 3.0
+    },
+    "odometry_60s_stationary": {
+      "start_odl": 0,
+      "end_odl": 0,
+      "delta_odl": 0,
+      "start_odr": -2,
+      "end_odr": -2,
+      "delta_odr": 0
+    }
+  },
+  "R2": {
+    "sample_count": 1188,
+    "duration_s": 60.023,
+    "sample_rate_hz": 19.79,
+    "temp_start_c": 48.5,
+    "temp_end_c": 47.4,
+    "gz_lsb": {
+      "mean": -5.4588,
+      "std": 2.6075,
+      "min": -14.0,
+      "max": 2.0
+    },
+    "gx_lsb": {
+      "mean": -10.5631,
+      "std": 2.5529,
+      "min": -20.0,
+      "max": -3.0
+    },
+    "gy_lsb": {
+      "mean": 23.3872,
+      "std": 2.76,
+      "min": 16.0,
+      "max": 32.0
+    },
+    "odometry_60s_stationary": {
+      "start_odl": 1,
+      "end_odl": 1,
+      "delta_odl": 0,
+      "start_odr": 0,
+      "end_odr": 0,
+      "delta_odr": 0
+    }
+  },
+  "R1": {
+    "sample_count": 1189,
+    "duration_s": 60.048,
+    "sample_rate_hz": 19.8,
+    "temp_start_c": 50.7,
+    "temp_end_c": 51.8,
+    "gz_lsb": {
+      "mean": -18.3574,
+      "std": 2.3311,
+      "min": -26.0,
+      "max": -11.0
+    },
+    "gx_lsb": {
+      "mean": -27.9899,
+      "std": 2.6203,
+      "min": -36.0,
+      "max": -19.0
+    },
+    "gy_lsb": {
+      "mean": 7.2649,
+      "std": 2.62,
+      "min": -2.0,
+      "max": 15.0
+    },
+    "odometry_60s_stationary": {
+      "start_odl": 0,
+      "end_odl": 0,
+      "delta_odl": 0,
+      "start_odr": 5,
+      "end_odr": 5,
+      "delta_odr": 0
+    }
+  }
+}

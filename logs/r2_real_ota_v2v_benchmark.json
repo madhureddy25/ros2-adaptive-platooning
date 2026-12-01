@@ -1,0 +1,35 @@
+{
+  "test": "Real_Over_The_Air_V2V_Benchmark",
+  "timestamp": "20261023_134700",
+  "leader_ip": "172.17.80.170",
+  "follower_ip": "172.17.80.126",
+  "summary": {
+    "packets_received": 101,
+    "total_expected": 101,
+    "packet_loss_rate_pct": 0.0,
+    "mean_interval_ms": 100.96,
+    "actual_rate_hz": 9.9,
+    "jitter_ms": 7.79,
+    "timeout_measured_ms": 612.196296000036
+  },
+  "timeout_events": [
+    {
+      "last_seq": 60,
+      "detect_time": 415.514195953,
+      "measured_timeout_ms": 612.196296000036,
+      "overshoot_ms": 12.196296000036021
+    },
+    {
+      "last_seq": 101,
+      "detect_time": 421.566461616,
+      "measured_timeout_ms": 602.0838510000317,
+      "overshoot_ms": 2.0838510000317223
+    }
+  ],
+  "recovery_events": [
+    {
+      "resumed_seq": 61,
+      "recovery_latency_ms": 1406.4868879999608
+    }
+  ]
+}

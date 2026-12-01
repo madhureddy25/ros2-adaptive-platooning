@@ -1,0 +1,197 @@
+{
+  "R3": {
+    "samples": 596,
+    "duration_s": 30.02,
+    "rate_hz": 19.86,
+    "temp_start_c": 51.25,
+    "temp_end_c": 50.7,
+    "battery": {
+      "raw_adc": {
+        "mean": 1087.552,
+        "std": 0.6012,
+        "min": 1086.0,
+        "max": 1088.0
+      },
+      "mean_volts": 10.876,
+      "min_volts": 10.86,
+      "max_volts": 10.88
+    },
+    "imu_accel_lsb": {
+      "ax": {
+        "mean": -14.1342,
+        "std": 27.4668,
+        "min": -92.0,
+        "max": 48.0
+      },
+      "ay": {
+        "mean": -63.0436,
+        "std": 25.0699,
+        "min": -136.0,
+        "max": 14.0
+      },
+      "az": {
+        "mean": 8143.0034,
+        "std": 22.1758,
+        "min": 8088.0,
+        "max": 8194.0
+      },
+      "norm_1g_lsb": 8143.26,
+      "implied_accel_fs": "+-4g (8192 LSB/g)"
+    },
+    "imu_gyro_lsb": {
+      "gx": {
+        "mean": 12.3792,
+        "std": 2.7091,
+        "min": 4.0,
+        "max": 19.0
+      },
+      "gy": {
+        "mean": -7.5419,
+        "std": 3.4408,
+        "min": -18.0,
+        "max": 2.0
+      },
+      "gz": {
+        "mean": 4.8708,
+        "std": 2.4656,
+        "min": -1.0,
+        "max": 12.0
+      }
+    },
+    "gz_repeatability": {
+      "session1_mean_lsb": 4.7229,
+      "session2_mean_lsb": 4.8708,
+      "delta_lsb": 0.1479
+    }
+  },
+  "R2": {
+    "samples": 594,
+    "duration_s": 30.03,
+    "rate_hz": 19.78,
+    "temp_start_c": 48.5,
+    "temp_end_c": 47.95,
+    "battery": {
+      "raw_adc": {
+        "mean": 1142.165,
+        "std": 0.5533,
+        "min": 1141.0,
+        "max": 1143.0
+      },
+      "mean_volts": 11.422,
+      "min_volts": 11.41,
+      "max_volts": 11.43
+    },
+    "imu_accel_lsb": {
+      "ax": {
+        "mean": 9.1717,
+        "std": 28.5478,
+        "min": -68.0,
+        "max": 102.0
+      },
+      "ay": {
+        "mean": -64.3535,
+        "std": 25.1627,
+        "min": -132.0,
+        "max": 10.0
+      },
+      "az": {
+        "mean": 8190.1785,
+        "std": 30.8777,
+        "min": 8098.0,
+        "max": 8292.0
+      },
+      "norm_1g_lsb": 8190.44,
+      "implied_accel_fs": "+-4g (8192 LSB/g)"
+    },
+    "imu_gyro_lsb": {
+      "gx": {
+        "mean": -10.2795,
+        "std": 2.4862,
+        "min": -21.0,
+        "max": -1.0
+      },
+      "gy": {
+        "mean": 23.4832,
+        "std": 2.8303,
+        "min": 15.0,
+        "max": 32.0
+      },
+      "gz": {
+        "mean": -5.1818,
+        "std": 2.5094,
+        "min": -12.0,
+        "max": 1.0
+      }
+    },
+    "gz_repeatability": {
+      "session1_mean_lsb": -5.4588,
+      "session2_mean_lsb": -5.1818,
+      "delta_lsb": 0.277
+    }
+  },
+  "R1": {
+    "samples": 595,
+    "duration_s": 30.03,
+    "rate_hz": 19.81,
+    "temp_start_c": 51.8,
+    "temp_end_c": 50.7,
+    "battery": {
+      "raw_adc": {
+        "mean": 998.2756,
+        "std": 0.5603,
+        "min": 997.0,
+        "max": 999.0
+      },
+      "mean_volts": 9.983,
+      "min_volts": 9.97,
+      "max_volts": 9.99
+    },
+    "imu_accel_lsb": {
+      "ax": {
+        "mean": -26.2992,
+        "std": 29.0931,
+        "min": -110.0,
+        "max": 82.0
+      },
+      "ay": {
+        "mean": -29.3714,
+        "std": 26.5553,
+        "min": -108.0,
+        "max": 56.0
+      },
+      "az": {
+        "mean": 8554.0941,
+        "std": 25.2776,
+        "min": 8490.0,
+        "max": 8634.0
+      },
+      "norm_1g_lsb": 8554.18,
+      "implied_accel_fs": "+-4g (8192 LSB/g)"
+    },
+    "imu_gyro_lsb": {
+      "gx": {
+        "mean": -28.0168,
+        "std": 2.6397,
+        "min": -36.0,
+        "max": -20.0
+      },
+      "gy": {
+        "mean": 7.3311,
+        "std": 2.7279,
+        "min": 0.0,
+        "max": 15.0
+      },
+      "gz": {
+        "mean": -18.3008,
+        "std": 2.3122,
+        "min": -24.0,
+        "max": -12.0
+      }
+    },
+    "gz_repeatability": {
+      "session1_mean_lsb": -18.3574,
+      "session2_mean_lsb": -18.3008,
+      "delta_lsb": 0.0566
+    }
+  }
+}

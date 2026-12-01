@@ -1,0 +1,149 @@
+[R1] run smoke_baseline_cruise_s1: role leader, strategy baseline, profile cruise
+[R1] READY x0=+0.000 m, start gap 2.12 m, battery 11.69 V, clock wall
+READY R1 smoke_baseline_cruise_s1
+[R2] run smoke_baseline_cruise_s1: role follower, strategy baseline, profile cruise
+[R3] run smoke_baseline_cruise_s1: role follower, strategy baseline, profile cruise
+[R2] READY x0=-0.851 m, start gap 0.851 m, battery 11.74 V, clock ping
+READY R2 smoke_baseline_cruise_s1
+[R3] READY x0=-1.721 m, start gap 0.87 m, battery 11.43 V, clock ping
+READY R3 smoke_baseline_cruise_s1
+[R2] RUN
+[R2] t=  0.0s x=-0.85 v=0.000 gap=0.8502 mode=CACC h=0.5 band=NORMAL age=0.0733 pwm=0 MOVE OK
+[R3] RUN
+[R1] RUN
+[R3] t=  0.0s x=-1.72 v=0.000 gap=0.8682 mode=CACC h=0.5 band=NORMAL age=0.0332 pwm=0 MOVE OK
+[R1] t=  0.0s x=+0.00 v=0.000 gap=2.1172 mode= h= band= age= pwm=15 MOVE OK
+[R2] t=  0.1s x=-0.85 v=0.000 gap=0.8522 mode=CACC h=0.5 band=NORMAL age=0.0523 pwm=0 MOVE OK
+[R3] t=  0.1s x=-1.72 v=0.000 gap=0.8702 mode=CACC h=0.5 band=NORMAL age=0.0361 pwm=0 MOVE OK
+[R1] t=  0.1s x=+0.00 v=0.000 gap=2.1232 mode= h= band= age= pwm=25 MOVE OK
+[R2] t=  1.1s x=-0.85 v=0.000 gap=0.8602 mode=CACC h=0.5 band=NORMAL age=0.0632 pwm=0 MOVE OK
+[R3] t=  1.1s x=-1.72 v=0.000 gap=0.8642 mode=CACC h=0.5 band=NORMAL age=0.0361 pwm=0 MOVE OK
+[R1] t=  1.1s x=+0.00 v=0.016 gap=2.1172 mode= h= band= age= pwm=46 MOVE OK
+SUMMARY {"run_id": "smoke_baseline_cruise_s1", "rover": "R3", "role": "follower", "strategy": "baseline", "profile": "cruise", "exit_code": 2, "outcome": "STOP", "reason": "OPERATOR_ESTOP", "first_latch": "OPERATOR_ESTOP", "t_run_s": 3.55, "x0": -1.7214, "gap0": 0.8702000000000001, "distance_m": 0.0049, "min_lidar_gap_m": 0.8642, "cycles": 38, "overruns": 0, "max_period_s": 0.1, "loop_ms_p50": 7.84, "loop_ms_p99": 11.84, "loop_ms_max": 11.85, "tx": 38, "tx_opportunities": 0, "battery_start_v": 11.43, "battery_end_v": 11.38, "ticks0": [0.0, 1.0], "ticks_end": [0.0, 2.0], "clock": {"mode": "ping", "age_source": "synchronised", "offset_s": -3325048.707546711, "uncert_ms": 0.6301403045654297, "chrony": {"ok": false, "error": "chronyc not installed"}, "server": ["172.17.80.170", 5007], "syncs": [{"t": 1796124852.0963998, "offset_s": -3325048.707546711, "rtt_min_ms": 1.2602806091308594, "replies": 30}]}, "link": {"rx": 84, "accepted": 84, "stale_or_dup": 0, "old_epoch": 0, "bad": 0, "tx": 76, "tx_err": 0}, "safety_events": [{"t": 589.600013719, "event": "LATCH", "reason": "OPERATOR_ESTOP"}], "events": [{"t": 588.116, "event": "START", "via": "operator"}, {"t": 589.62, "event": "STOP", "reason": "OPERATOR_ESTOP"}], "estop_rx_to_zero_s": null, "esp32": {"lines": 109, "t1001": 101, "bad": 5, "rx_err": 0, "tx": 52, "tx_err": 0}, "breakaway_pwm": null, "estop": {"src": "172.17.80.107", "rx_to_zero_ms": 5.63}}
+SUMMARY {"run_id": "smoke_baseline_cruise_s1", "rover": "R2", "role": "follower", "strategy": "baseline", "profile": "cruise", "exit_code": 2, "outcome": "STOP", "reason": "OPERATOR_ESTOP", "first_latch": "OPERATOR_ESTOP", "t_run_s": 3.66, "x0": -0.8512000000000001, "gap0": 0.8512000000000001, "distance_m": 0.0, "min_lidar_gap_m": 0.8492, "cycles": 40, "overruns": 0, "max_period_s": 0.1, "loop_ms_p50": 11.81, "loop_ms_p99": 11.9, "loop_ms_max": 14.1, "tx": 40, "tx_opportunities": 0, "battery_start_v": 11.74, "battery_end_v": 11.74, "ticks0": [0.0, 3.0], "ticks_end": [0.0, 3.0], "clock": {"mode": "ping", "age_source": "synchronised", "offset_s": -49337.4621887207, "uncert_ms": 0.6051063537597656, "chrony": {"ok": false, "error": "chronyc not installed"}, "server": ["172.17.80.170", 5007], "syncs": [{"t": 1792849140.8216295, "offset_s": -49337.4621887207, "rtt_min_ms": 1.2102127075195312, "replies": 30}]}, "link": {"rx": 84, "accepted": 84, "stale_or_dup": 0, "old_epoch": 0, "bad": 0, "tx": 80, "tx_err": 0}, "safety_events": [{"t": 586.08401376, "event": "LATCH", "reason": "OPERATOR_ESTOP"}], "events": [{"t": 584.56, "event": "START", "via": "operator"}, {"t": 586.16, "event": "STOP", "reason": "OPERATOR_ESTOP"}], "estop_rx_to_zero_s": null, "esp32": {"lines": 112, "t1001": 104, "bad": 5, "rx_err": 0, "tx": 53, "tx_err": 0}, "breakaway_pwm": null, "estop": {"src": "172.17.80.107", "rx_to_zero_ms": 11.17}}
+SUMMARY {"run_id": "smoke_baseline_cruise_s1", "rover": "R1", "role": "leader", "strategy": "baseline", "profile": "cruise", "exit_code": 2, "outcome": "STOP", "reason": "OPERATOR_ESTOP", "first_latch": "OPERATOR_ESTOP", "t_run_s": 3.56, "x0": 0.0, "gap0": 2.1202, "distance_m": 0.0625, "min_lidar_gap_m": 1.8132, "cycles": 55, "overruns": 0, "max_period_s": 0.1, "loop_ms_p50": 10.87, "loop_ms_p99": 11.96, "loop_ms_max": 12.24, "tx": 55, "tx_opportunities": 0, "battery_start_v": 11.69, "battery_end_v": 11.69, "ticks0": [0.0, 0.0], "ticks_end": [6.0, 7.0], "clock": {"mode": "wall", "age_source": "synchronised", "offset_s": 0.0, "uncert_ms": 0.0, "chrony": {"ok": false, "error": "chronyc not installed"}, "server": null, "syncs": []}, "link": {"rx": 76, "accepted": 76, "stale_or_dup": 0, "old_epoch": 0, "bad": 0, "tx": 110, "tx_err": 0}, "safety_events": [{"t": 588.404011481, "event": "LATCH", "reason": "OPERATOR_ESTOP"}], "events": [{"t": 586.92, "event": "START", "via": "operator"}, {"t": 588.42, "event": "STOP", "reason": "OPERATOR_ESTOP"}], "estop_rx_to_zero_s": null, "esp32": {"lines": 123, "t1001": 115, "bad": 5, "rx_err": 0, "tx": 64, "tx_err": 0}, "breakaway_pwm": null, "estop": {"src": "172.17.80.107", "rx_to_zero_ms": 9.34}}
+[R1] run smoke_baseline_cruise_s1: role leader, strategy baseline, profile cruise
+[R1] READY x0=+0.000 m, start gap 2.062 m, battery 11.64 V, clock wall
+READY R1 smoke_baseline_cruise_s1
+[R2] run smoke_baseline_cruise_s1: role follower, strategy baseline, profile cruise
+[R3] run smoke_baseline_cruise_s1: role follower, strategy baseline, profile cruise
+[R2] READY x0=-0.923 m, start gap 0.923 m, battery 11.7 V, clock ping
+READY R2 smoke_baseline_cruise_s1
+[R3] READY x0=-1.790 m, start gap 0.867 m, battery 11.35 V, clock ping
+READY R3 smoke_baseline_cruise_s1
+[R3] RUN
+[R1] RUN
+[R3] t=  0.0s x=-1.79 v=0.000 gap=0.8672 mode=CACC h=0.5 band=NORMAL age=0.0722 pwm=0 MOVE OK
+[R1] t=  0.0s x=+0.00 v=0.000 gap=2.3112 mode= h= band= age= pwm=15 MOVE OK
+[R2] RUN
+[R2] t=  0.0s x=-0.92 v=0.000 gap=0.9242 mode=CACC h=0.5 band=NORMAL age=0.0399 pwm=9 MOVE OK
+[R3] t=  0.1s x=-1.79 v=0.000 gap=0.8652 mode=CACC h=0.5 band=NORMAL age=0.0518 pwm=0 MOVE OK
+[R1] t=  0.1s x=+0.00 v=0.000 gap=2.0762 mode= h= band= age= pwm=25 MOVE OK
+[R2] t=  0.1s x=-0.92 v=0.000 gap=0.9232 mode=CACC h=0.5 band=NORMAL age=0.0402 pwm=9 MOVE OK
+[R1] t=  1.1s x=+0.01 v=0.018 gap=2.0582 mode= h= band= age= pwm=41 MOVE OK
+[R3] t=  1.1s x=-1.79 v=0.000 gap=0.8702 mode=CACC h=0.5 band=NORMAL age=0.064 pwm=30 MOVE OK
+[R2] t=  1.1s x=-0.92 v=0.000 gap=0.9322 mode=CACC h=0.5 band=NORMAL age=0.0402 pwm=21 MOVE OK
+SUMMARY {"run_id": "smoke_baseline_cruise_s1", "rover": "R3", "role": "follower", "strategy": "baseline", "profile": "cruise", "exit_code": 2, "outcome": "STOP", "reason": "OPERATOR_ESTOP", "first_latch": "OPERATOR_ESTOP", "t_run_s": 3.65, "x0": -1.7904, "gap0": 0.8672000000000001, "distance_m": 0.0, "min_lidar_gap_m": 0.8642, "cycles": 39, "overruns": 0, "max_period_s": 0.1, "loop_ms_p50": 7.89, "loop_ms_p99": 8.07, "loop_ms_max": 8.11, "tx": 39, "tx_opportunities": 0, "battery_start_v": 11.35, "battery_end_v": 11.35, "ticks0": [0.0, 2.0], "ticks_end": [0.0, 2.0], "clock": {"mode": "ping", "age_source": "synchronised", "offset_s": -3325048.7071977854, "uncert_ms": 0.6006956100463867, "chrony": {"ok": false, "error": "chronyc not installed"}, "server": ["172.17.80.170", 5007], "syncs": [{"t": 1796125065.8948903, "offset_s": -3325048.7071977854, "rtt_min_ms": 1.2013912200927734, "replies": 30}]}, "link": {"rx": 83, "accepted": 83, "stale_or_dup": 0, "old_epoch": 0, "bad": 0, "tx": 78, "tx_err": 0}, "safety_events": [{"t": 803.296013337, "event": "LATCH", "reason": "OPERATOR_ESTOP"}], "events": [{"t": 801.768, "event": "START", "via": "operator"}, {"t": 803.368, "event": "STOP", "reason": "OPERATOR_ESTOP"}], "estop_rx_to_zero_s": null, "esp32": {"lines": 106, "t1001": 98, "bad": 5, "rx_err": 0, "tx": 52, "tx_err": 0}, "breakaway_pwm": null, "estop": {"src": "172.17.80.107", "rx_to_zero_ms": 6.04}}
+SUMMARY {"run_id": "smoke_baseline_cruise_s1", "rover": "R2", "role": "follower", "strategy": "baseline", "profile": "cruise", "exit_code": 2, "outcome": "STOP", "reason": "OPERATOR_ESTOP", "first_latch": "OPERATOR_ESTOP", "t_run_s": 3.57, "x0": -0.9232, "gap0": 0.9232, "distance_m": 0.0048, "min_lidar_gap_m": 0.9202, "cycles": 39, "overruns": 0, "max_period_s": 0.1, "loop_ms_p50": 11.92, "loop_ms_p99": 12.23, "loop_ms_max": 16.09, "tx": 39, "tx_opportunities": 0, "battery_start_v": 11.7, "battery_end_v": 11.66, "ticks0": [0.0, 3.0], "ticks_end": [0.0, 4.0], "clock": {"mode": "ping", "age_source": "synchronised", "offset_s": -49337.460570812225, "uncert_ms": 0.5962848663330078, "chrony": {"ok": false, "error": "chronyc not installed"}, "server": ["172.17.80.170", 5007], "syncs": [{"t": 1792849354.5519192, "offset_s": -49337.460570812225, "rtt_min_ms": 1.1925697326660156, "replies": 30}]}, "link": {"rx": 83, "accepted": 83, "stale_or_dup": 0, "old_epoch": 0, "bad": 0, "tx": 78, "tx_err": 0}, "safety_events": [{"t": 799.776016762, "event": "LATCH", "reason": "OPERATOR_ESTOP"}], "events": [{"t": 798.284, "event": "START", "via": "operator"}, {"t": 799.788, "event": "STOP", "reason": "OPERATOR_ESTOP"}], "estop_rx_to_zero_s": null, "esp32": {"lines": 107, "t1001": 99, "bad": 5, "rx_err": 0, "tx": 52, "tx_err": 0}, "breakaway_pwm": null, "estop": {"src": "172.17.80.107", "rx_to_zero_ms": 9.88}}
+SUMMARY {"run_id": "smoke_baseline_cruise_s1", "rover": "R1", "role": "leader", "strategy": "baseline", "profile": "cruise", "exit_code": 2, "outcome": "STOP", "reason": "OPERATOR_ESTOP", "first_latch": "OPERATOR_ESTOP", "t_run_s": 3.66, "x0": 0.0, "gap0": 2.0622000000000003, "distance_m": 0.0673, "min_lidar_gap_m": 2.0262, "cycles": 53, "overruns": 0, "max_period_s": 0.1, "loop_ms_p50": 12.31, "loop_ms_p99": 12.33, "loop_ms_max": 16.45, "tx": 53, "tx_opportunities": 0, "battery_start_v": 11.64, "battery_end_v": 11.4, "ticks0": [6.0, 7.0], "ticks_end": [13.0, 14.0], "clock": {"mode": "wall", "age_source": "synchronised", "offset_s": 0.0, "uncert_ms": 0.0, "chrony": {"ok": false, "error": "chronyc not installed"}, "server": null, "syncs": []}, "link": {"rx": 77, "accepted": 77, "stale_or_dup": 0, "old_epoch": 0, "bad": 0, "tx": 106, "tx_err": 0}, "safety_events": [{"t": 802.10001302, "event": "LATCH", "reason": "OPERATOR_ESTOP"}], "events": [{"t": 800.568, "event": "START", "via": "operator"}, {"t": 802.168, "event": "STOP", "reason": "OPERATOR_ESTOP"}], "estop_rx_to_zero_s": null, "esp32": {"lines": 119, "t1001": 111, "bad": 5, "rx_err": 0, "tx": 62, "tx_err": 0}, "breakaway_pwm": null, "estop": {"src": "172.17.80.107", "rx_to_zero_ms": 10.44}}
+[R1] run smoke_baseline_cruise_s1: role leader, strategy baseline, profile cruise
+[R1] READY x0=+0.000 m, start gap 2.018 m, battery 11.55 V, clock wall
+READY R1 smoke_baseline_cruise_s1
+[R2] run smoke_baseline_cruise_s1: role follower, strategy baseline, profile cruise
+[R3] run smoke_baseline_cruise_s1: role follower, strategy baseline, profile cruise
+[R2] READY x0=-0.995 m, start gap 0.995 m, battery 11.64 V, clock ping
+READY R2 smoke_baseline_cruise_s1
+[R3] READY x0=-1.868 m, start gap 0.873 m, battery 11.34 V, clock ping
+READY R3 smoke_baseline_cruise_s1
+[R2] RUN
+[R2] t=  0.0s x=-1.00 v=0.000 gap=2.7542 mode=CACC h=0.5 band=NORMAL age=0.0468 pwm=9 MOVE OK
+[R1] RUN
+[R3] RUN
+[R1] t=  0.0s x=+0.00 v=0.000 gap=2.0622 mode= h= band= age= pwm=15 MOVE OK
+[R3] t=  0.0s x=-1.87 v=0.000 gap=0.8732 mode=CACC h=0.5 band=NORMAL age=0.066 pwm=0 MOVE OK
+[R2] t=  0.1s x=-1.00 v=0.000 gap=2.6272 mode=ACC h=0.5 band=NORMAL age=0.026 pwm=13 MOVE OK
+[R3] t=  0.1s x=-1.87 v=0.000 gap=0.8732 mode=CACC h=0.5 band=NORMAL age=0.0659 pwm=0 MOVE OK
+[R1] t=  0.1s x=+0.00 v=0.000 gap=2.0562 mode= h= band= age= pwm=26 MOVE OK
+[R2] t=  1.1s x=-1.00 v=0.000 gap=2.5612 mode=ACC h=0.5 band=NORMAL age=0.0346 pwm=14 MOVE OK
+[R3] t=  1.1s x=-1.86 v=0.002 gap=0.8742 mode=CACC h=0.5 band=NORMAL age=0.0659 pwm=0 MOVE OK
+[R1] t=  1.1s x=+0.02 v=0.044 gap=2.0392 mode= h= band= age= pwm=37 MOVE OK
+[R2] t=  2.1s x=-1.00 v=0.000 gap=2.6202 mode=ACC h=0.5 band=NORMAL age=0.0346 pwm=24 MOVE OK
+[R3] t=  2.1s x=-1.84 v=0.048 gap=0.8632 mode=CACC h=0.5 band=NORMAL age=0.0659 pwm=41 MOVE OK
+[R1] t=  2.1s x=+0.13 v=0.125 gap=1.9352 mode= h= band= age= pwm=48 MOVE OK
+[R2] t=  3.1s x=-1.00 v=0.000 gap=1.2432 mode=ACC h=0.5 band=NORMAL age=0.0346 pwm=0 MOVE OK
+[R3] t=  3.1s x=-1.77 v=0.056 gap=0.7842 mode=CACC h=0.5 band=NORMAL age=0.0659 pwm=0 MOVE OK
+[R1] t=  3.1s x=+0.28 v=0.160 gap=1.8002 mode= h= band= age= pwm=48 MOVE OK
+[R2] t=  4.1s x=-0.98 v=0.028 gap=1.3832 mode=ACC h=0.5 band=NORMAL age=0.0346 pwm=45 MOVE OK
+[R3] t=  4.1s x=-1.77 v=0.001 gap=0.7912 mode=CACC h=0.5 band=NORMAL age=0.0659 pwm=15 MOVE OK
+[R1] t=  4.1s x=+0.44 v=0.148 gap=1.6502 mode= h= band= age= pwm=51 MOVE OK
+[R2] t=  5.1s x=-0.83 v=0.165 gap=1.4062 mode=ACC h=0.5 band=NORMAL age=0.0346 pwm=9 MOVE OK
+[R3] t=  5.1s x=-1.74 v=0.066 gap=0.9142 mode=CACC h=0.5 band=NORMAL age=0.0659 pwm=42 MOVE OK
+[R1] t=  5.1s x=+0.60 v=0.173 gap=1.4952 mode= h= band= age= pwm=53 MOVE OK
+[R2] t=  6.1s x=-0.77 v=0.107 gap=1.5332 mode=ACC h=0.5 band=NORMAL age=0.0346 pwm=42 MOVE OK
+[R1] t=  6.1s x=+0.79 v=0.191 gap=1.3502 mode= h= band= age= pwm=61 MOVE OK
+[R3] t=  6.1s x=-1.64 v=0.085 gap=0.8792 mode=CACC h=0.5 band=NORMAL age=0.0659 pwm=29 MOVE OK
+[R2] t=  7.1s x=-0.61 v=0.184 gap=1.5842 mode=BLEND h=0.5 band=NORMAL age=0.0346 pwm=54 MOVE OK
+[R3] t=  7.1s x=-1.56 v=0.108 gap=0.9542 mode=CACC h=0.5 band=NORMAL age=0.0659 pwm=46 MOVE OK
+[R1] t=  7.1s x=+1.00 v=0.206 gap=1.1782 mode= h= band= age= pwm=62 MOVE OK
+[R2] t=  8.1s x=-0.40 v=0.223 gap=2.0732 mode=CACC h=0.5 band=NORMAL age=0.0346 pwm=60 MOVE OK
+[R3] t=  8.1s x=-1.41 v=0.139 gap=1.0392 mode=CACC h=0.5 band=NORMAL age=0.0659 pwm=59 MOVE OK
+[R1] t=  8.1s x=+1.22 v=0.221 gap=1.0642 mode= h= band= age= pwm=60 MOVE OK
+[R2] t=  9.1s x=-0.17 v=0.199 gap=1.5762 mode=ACC h=0.5 band=NORMAL age=0.0346 pwm=11 MOVE OK
+[R1] t=  9.1s x=+1.43 v=0.207 gap=0.8632 mode= h= band= age= pwm=64 MOVE OK
+[R3] t=  9.1s x=-1.21 v=0.197 gap=1.0552 mode=CACC h=0.5 band=NORMAL age=0.0659 pwm=60 MOVE OK
+[R2] t= 10.1s x=-0.13 v=0.031 gap=1.7312 mode=ACC h=0.5 band=NORMAL age=0.0346 pwm=9 MOVE OK
+[R3] t= 10.1s x=-1.02 v=0.164 gap=0.9152 mode=CACC h=0.5 band=NORMAL age=0.0659 pwm=36 MOVE OK
+[R1] t= 10.1s x=+1.66 v=0.233 gap=1.4532 mode= h= band= age= pwm=59 MOVE OK
+[R2] t= 11.1s x=-0.08 v=0.090 gap=1.9122 mode=ACC h=0.5 band=NORMAL age=0.0346 pwm=43 MOVE OK
+[R3] t= 11.1s x=-0.95 v=0.045 gap=0.8782 mode=CACC h=0.5 band=NORMAL age=0.0659 pwm=23 MOVE OK
+[R2] t= 12.1s x=+0.08 v=0.171 gap=1.9712 mode=BLEND h=0.5 band=NORMAL age=0.0346 pwm=56 MOVE OK
+[R3] t= 12.1s x=-0.89 v=0.087 gap=0.9912 mode=CACC h=0.5 band=NORMAL age=0.0659 pwm=38 MOVE OK
+[R1] t= 12.1s x=+2.10 v=0.236 gap=2.6442 mode= h= band= age= pwm=58 MOVE OK
+[R2] t= 13.1s x=+0.29 v=0.213 gap=1.9882 mode=CACC h=0.5 band=NORMAL age=0.0346 pwm=62 MOVE OK
+[R3] t= 13.1s x=-0.82 v=0.023 gap=1.1202 mode=ACC h=0.5 band=NORMAL age=0.0659 pwm=30 MOVE OK
+[R1] t= 13.1s x=+2.31 v=0.225 gap=2.4372 mode= h= band= age= pwm=59 MOVE OK
+[R2] t= 14.1s x=+0.53 v=0.250 gap=1.8092 mode=ACC h=0.5 band=NORMAL age=0.0346 pwm=63 MOVE OK
+[R3] t= 14.1s x=-0.72 v=0.134 gap=1.2682 mode=ACC h=0.5 band=NORMAL age=0.0659 pwm=47 MOVE OK
+[R1] t= 14.1s x=+2.53 v=0.215 gap=2.0262 mode= h= band= age= pwm=60 MOVE OK
+[R2] t= 15.1s x=+0.78 v=0.235 gap=1.5842 mode=ACC h=0.5 band=NORMAL age=0.0347 pwm=66 MOVE OK
+[R3] t= 15.1s x=-0.56 v=0.171 gap=1.3532 mode=BLEND h=0.5 band=NORMAL age=0.0654 pwm=59 MOVE OK
+[R1] t= 15.1s x=+2.75 v=0.218 gap=1.7852 mode= h= band= age= pwm=61 MOVE OK
+[R2] t= 16.1s x=+1.03 v=0.262 gap=1.8272 mode=ACC h=0.5 band=NORMAL age=0.0347 pwm=63 MOVE OK
+[R3] t= 16.1s x=-0.34 v=0.240 gap=2.1302 mode=ACC h=0.5 band=NORMAL age=0.0654 pwm=46 MOVE OK
+[R1] t= 16.1s x=+2.96 v=0.195 gap=1.7972 mode= h= band= age= pwm=51 MOVE OK
+[R2] t= 17.1s x=+1.24 v=0.148 gap=1.6132 mode=ACC h=0.5 band=NORMAL age=0.0347 pwm=18 MOVE OK
+[R3] t= 17.1s x=-0.19 v=0.121 gap=1.4402 mode=ACC h=0.5 band=NORMAL age=0.0654 pwm=0 MOVE OK
+[R1] t= 17.1s x=+3.07 v=0.055 gap=1.6902 mode= h= band= age= pwm=21 MOVE OK
+[R2] t= 18.1s x=+1.26 v=0.045 gap=1.6002 mode=ACC h=0.5 band=NORMAL age=0.0347 pwm=41 MOVE OK
+[R3] t= 18.1s x=-0.14 v=0.098 gap=1.4102 mode=ACC h=0.5 band=NORMAL age=0.0654 pwm=0 MOVE OK
+[R1] t= 18.1s x=+3.08 v=0.003 gap=1.6822 mode= h= band= age= pwm=0 MOVE OK
+[R2] t= 19.1s x=+1.39 v=0.127 gap=1.4762 mode=ACC h=0.5 band=NORMAL age=0.0261 pwm=43 MOVE OK
+[R3] t= 19.1s x=-0.10 v=0.084 gap=1.5042 mode=ACC h=0.5 band=NORMAL age=0.0654 pwm=43 MOVE OK
+[R2] t= 20.1s x=+1.55 v=0.184 gap=1.5032 mode=ACC h=0.5 band=NORMAL age=0.0261 pwm=56 MOVE OK
+[R3] t= 20.1s x=+0.03 v=0.109 gap=1.5112 mode=ACC h=0.5 band=NORMAL age=0.0654 pwm=29 MOVE OK
+[R2] t= 21.1s x=+1.76 v=0.201 gap=1.3062 mode=ACC h=0.5 band=NORMAL age=0.0261 pwm=43 MOVE OK
+[R3] t= 21.1s x=+0.09 v=0.077 gap=1.6772 mode=ACC h=0.5 band=NORMAL age=0.0654 pwm=40 MOVE OK
+[R2] t= 22.1s x=+1.90 v=0.123 gap=1.1662 mode=BLEND h=0.5 band=NORMAL age=0.0261 pwm=30 MOVE OK
+[R3] t= 22.1s x=+0.22 v=0.143 gap=2.0142 mode=ACC h=0.5 band=NORMAL age=0.0654 pwm=51 MOVE OK
+[R2] t= 23.1s x=+2.00 v=0.100 gap=1.0682 mode=CACC h=0.5 band=NORMAL age=0.0261 pwm=13 MOVE OK
+[R3] t= 23.1s x=+0.30 v=0.024 gap=1.6912 mode=ACC h=0.5 band=NORMAL age=0.0654 pwm=42 MOVE OK
+[R2] t= 24.1s x=+2.00 v=0.003 gap=1.0512 mode=ACC h=0.5 band=NORMAL age=0.0261 pwm=0 MOVE OK
+[R3] t= 24.1s x=+0.43 v=0.145 gap=1.5982 mode=ACC h=0.5 band=NORMAL age=0.0654 pwm=50 MOVE OK
+[R2] t= 25.1s x=+2.02 v=0.036 gap=1.0332 mode=ACC h=0.5 band=NORMAL age=0.0261 pwm=0 MOVE OK
+[R3] t= 25.1s x=+0.56 v=0.091 gap=1.8462 mode=ACC h=0.5 band=NORMAL age=0.0654 pwm=38 MOVE OK
+[R2] t= 26.1s x=+2.02 v=0.001 gap=1.0292 mode=ACC h=0.5 band=NORMAL age=0.0261 pwm=0 MOVE OK
+[R3] t= 26.1s x=+0.64 v=0.077 gap=1.4072 mode=ACC h=0.5 band=NORMAL age=0.0654 pwm=0 MOVE OK
+[R3] t= 27.1s x=+0.67 v=0.067 gap=1.7432 mode=ACC h=0.5 band=NORMAL age=0.0531 pwm=41 MOVE OK
+[R3] t= 28.1s x=+0.72 v=0.011 gap=1.3022 mode=ACC h=0.5 band=NORMAL age=0.053 pwm=37 MOVE OK
+[R3] t= 29.1s x=+0.82 v=0.123 gap=1.2132 mode=ACC h=0.5 band=NORMAL age=0.053 pwm=38 MOVE OK
+[R3] t= 30.1s x=+0.93 v=0.099 gap=1.1132 mode=CACC h=0.5 band=NORMAL age=0.0525 pwm=33 MOVE OK
+[R3] t= 31.1s x=+1.02 v=0.091 gap=1.0442 mode=CACC h=0.5 band=NORMAL age=0.0525 pwm=26 MOVE OK
+SUMMARY {"run_id": "smoke_baseline_cruise_s1", "rover": "R1", "role": "leader", "strategy": "baseline", "profile": "cruise", "exit_code": 0, "outcome": "DONE", "reason": "DONE", "first_latch": "", "t_run_s": 31.06, "x0": 0.0, "gap0": 2.0182, "distance_m": 3.0817, "min_lidar_gap_m": 0.8632, "cycles": 329, "overruns": 0, "max_period_s": 0.1, "loop_ms_p50": 12.47, "loop_ms_p99": 12.54, "loop_ms_max": 12.68, "tx": 329, "tx_opportunities": 0, "battery_start_v": 11.55, "battery_end_v": 11.54, "ticks0": [13.0, 14.0], "ticks_end": [336.0, 332.0], "clock": {"mode": "wall", "age_source": "synchronised", "offset_s": 0.0, "uncert_ms": 0.0, "chrony": {"ok": false, "error": "chronyc not installed"}, "server": null, "syncs": []}, "link": {"rx": 624, "accepted": 624, "stale_or_dup": 0, "old_epoch": 0, "bad": 0, "tx": 658, "tx_err": 0}, "safety_events": [], "events": [{"t": 1095.812, "event": "START", "via": "operator"}, {"t": 1114.812, "event": "DONE"}], "estop_rx_to_zero_s": null, "esp32": {"lines": 660, "t1001": 652, "bad": 5, "rx_err": 0, "tx": 337, "tx_err": 0}, "breakaway_pwm": null}
+[R3] t= 32.1s x=+1.08 v=0.066 gap=0.9682 mode=CACC h=0.5 band=NORMAL age=0.0525 pwm=0 MOVE OK
+[R3] t= 33.1s x=+1.10 v=0.025 gap=0.9442 mode=CACC h=0.5 band=NORMAL age=0.0525 pwm=0 MOVE OK
+[R3] t= 34.1s x=+1.11 v=0.014 gap=0.9232 mode=CACC h=0.5 band=NORMAL age=0.0525 pwm=0 MOVE OK
+[R3] t= 35.1s x=+1.12 v=0.002 gap=0.9182 mode=CACC h=0.5 band=NORMAL age=0.0525 pwm=15 MOVE OK
+[R3] t= 36.1s x=+1.13 v=0.003 gap=0.9082 mode=CACC h=0.5 band=NORMAL age=0.0525 pwm=0 MOVE OK
+[R3] t= 37.1s x=+1.13 v=0.000 gap=0.9092 mode=CACC h=0.5 band=NORMAL age=0.0525 pwm=0 MOVE OK
+SUMMARY {"run_id": "smoke_baseline_cruise_s1", "rover": "R2", "role": "follower", "strategy": "baseline", "profile": "cruise", "exit_code": 0, "outcome": "DONE", "reason": "DONE", "first_latch": "", "t_run_s": 37.47, "x0": -0.9952, "gap0": 0.9952, "distance_m": 3.0193, "min_lidar_gap_m": 0.9862, "cycles": 378, "overruns": 0, "max_period_s": 0.1, "loop_ms_p50": 12.14, "loop_ms_p99": 12.21, "loop_ms_max": 12.33, "tx": 378, "tx_opportunities": 0, "battery_start_v": 11.64, "battery_end_v": 11.6, "ticks0": [0.0, 4.0], "ticks_end": [315.0, 314.0], "clock": {"mode": "ping", "age_source": "synchronised", "offset_s": -49337.45803499222, "uncert_ms": 0.6043910980224609, "chrony": {"ok": false, "error": "chronyc not installed"}, "server": ["172.17.80.170", 5007], "syncs": [{"t": 1792849649.6848483, "offset_s": -49337.458272218704, "rtt_min_ms": 1.1715888977050781, "replies": 30}, {"t": 1792849665.0360565, "offset_s": -49337.45816028118, "rtt_min_ms": 1.2438297271728516, "replies": 30}, {"t": 1792849680.403973, "offset_s": -49337.45803499222, "rtt_min_ms": 1.2087821960449219, "replies": 30}]}, "link": {"rx": 698, "accepted": 698, "stale_or_dup": 0, "old_epoch": 0, "bad": 0, "tx": 756, "tx_err": 0}, "safety_events": [], "events": [{"t": 1093.424, "event": "START", "via": "operator"}, {"t": 1120.524, "event": "DONE"}], "estop_rx_to_zero_s": null, "esp32": {"lines": 777, "t1001": 769, "bad": 5, "rx_err": 0, "tx": 391, "tx_err": 0}, "breakaway_pwm": null}
+SUMMARY {"run_id": "smoke_baseline_cruise_s1", "rover": "R3", "role": "follower", "strategy": "baseline", "profile": "cruise", "exit_code": 0, "outcome": "DONE", "reason": "DONE", "first_latch": "", "t_run_s": 38.36, "x0": -1.8684, "gap0": 0.8732000000000001, "distance_m": 2.9943, "min_lidar_gap_m": 0.7752, "cycles": 387, "overruns": 0, "max_period_s": 0.1, "loop_ms_p50": 8.14, "loop_ms_p99": 12.15, "loop_ms_max": 12.2, "tx": 387, "tx_opportunities": 0, "battery_start_v": 11.34, "battery_end_v": 11.31, "ticks0": [0.0, 2.0], "ticks_end": [311.0, 308.0], "clock": {"mode": "ping", "age_source": "synchronised", "offset_s": -3325048.7117273808, "uncert_ms": 0.6060600280761719, "chrony": {"ok": false, "error": "chronyc not installed"}, "server": ["172.17.80.170", 5007], "syncs": [{"t": 1796125361.1330476, "offset_s": -3325048.7108820677, "rtt_min_ms": 1.1322498321533203, "replies": 30}, {"t": 1796125376.4928906, "offset_s": -3325048.711341977, "rtt_min_ms": 1.2867450714111328, "replies": 30}, {"t": 1796125391.8530314, "offset_s": -3325048.7117273808, "rtt_min_ms": 1.2121200561523438, "replies": 30}]}, "link": {"rx": 697, "accepted": 697, "stale_or_dup": 0, "old_epoch": 0, "bad": 0, "tx": 774, "tx_err": 0}, "safety_events": [], "events": [{"t": 1097.02, "event": "START", "via": "operator"}, {"t": 1134.316, "event": "DONE"}], "estop_rx_to_zero_s": null, "esp32": {"lines": 793, "t1001": 785, "bad": 5, "rx_err": 0, "tx": 399, "tx_err": 0}, "breakaway_pwm": null}

@@ -1,0 +1,77 @@
+{
+ "run_id": "smoke_baseline_cruise_s1",
+ "rover": "R1",
+ "role": "leader",
+ "strategy": "baseline",
+ "profile": "cruise",
+ "exit_code": 0,
+ "outcome": "DONE",
+ "reason": "DONE",
+ "first_latch": "",
+ "t_run_s": 31.06,
+ "x0": 0.0,
+ "gap0": 2.0182,
+ "distance_m": 3.0817,
+ "min_lidar_gap_m": 0.8632,
+ "cycles": 329,
+ "overruns": 0,
+ "max_period_s": 0.1,
+ "loop_ms_p50": 12.47,
+ "loop_ms_p99": 12.54,
+ "loop_ms_max": 12.68,
+ "tx": 329,
+ "tx_opportunities": 0,
+ "battery_start_v": 11.55,
+ "battery_end_v": 11.54,
+ "ticks0": [
+  13.0,
+  14.0
+ ],
+ "ticks_end": [
+  336.0,
+  332.0
+ ],
+ "clock": {
+  "mode": "wall",
+  "age_source": "synchronised",
+  "offset_s": 0.0,
+  "uncert_ms": 0.0,
+  "chrony": {
+   "ok": false,
+   "error": "chronyc not installed"
+  },
+  "server": null,
+  "syncs": []
+ },
+ "link": {
+  "rx": 624,
+  "accepted": 624,
+  "stale_or_dup": 0,
+  "old_epoch": 0,
+  "bad": 0,
+  "tx": 658,
+  "tx_err": 0
+ },
+ "safety_events": [],
+ "events": [
+  {
+   "t": 1095.812,
+   "event": "START",
+   "via": "operator"
+  },
+  {
+   "t": 1114.812,
+   "event": "DONE"
+  }
+ ],
+ "estop_rx_to_zero_s": null,
+ "esp32": {
+  "lines": 660,
+  "t1001": 652,
+  "bad": 5,
+  "rx_err": 0,
+  "tx": 337,
+  "tx_err": 0
+ },
+ "breakaway_pwm": null
+}

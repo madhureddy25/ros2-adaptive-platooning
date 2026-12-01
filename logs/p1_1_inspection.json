@@ -1,0 +1,143 @@
+{
+  "R1": {
+    "packets_in_1s": 21,
+    "sample_t1001": {
+      "T": 1001,
+      "L": 0,
+      "R": 0,
+      "ax": -70,
+      "ay": -40,
+      "az": 8560,
+      "gx": -28,
+      "gy": 10,
+      "gz": -20,
+      "mx": -176,
+      "my": 480,
+      "mz": 1575,
+      "odl": 0,
+      "odr": 5,
+      "v": 1005
+    },
+    "keys": [
+      "L",
+      "R",
+      "T",
+      "ax",
+      "ay",
+      "az",
+      "gx",
+      "gy",
+      "gz",
+      "mx",
+      "my",
+      "mz",
+      "odl",
+      "odr",
+      "v"
+    ],
+    "base_config": {
+      "add_osd": false,
+      "extra_sensor": false,
+      "main_type": 2,
+      "module_type": 0,
+      "robot_name": "UGV Rover",
+      "sbc_version": 0.93,
+      "use_lidar": true
+    },
+    "base_ctrl_sha256_12": "7d20b18f0a45"
+  },
+  "R2": {
+    "packets_in_1s": 21,
+    "sample_t1001": {
+      "T": 1001,
+      "L": 0,
+      "R": 0,
+      "ax": -8,
+      "ay": -8,
+      "az": 8196,
+      "gx": -12,
+      "gy": 25,
+      "gz": -5,
+      "mx": -1,
+      "my": 101,
+      "mz": 1502,
+      "odl": 1,
+      "odr": 0,
+      "v": 1151
+    },
+    "keys": [
+      "L",
+      "R",
+      "T",
+      "ax",
+      "ay",
+      "az",
+      "gx",
+      "gy",
+      "gz",
+      "mx",
+      "my",
+      "mz",
+      "odl",
+      "odr",
+      "v"
+    ],
+    "base_config": {
+      "add_osd": false,
+      "extra_sensor": false,
+      "main_type": 2,
+      "module_type": 0,
+      "robot_name": "UGV Rover",
+      "sbc_version": 0.93,
+      "use_lidar": false
+    },
+    "base_ctrl_sha256_12": "7d20b18f0a45"
+  },
+  "R3": {
+    "packets_in_1s": 21,
+    "sample_t1001": {
+      "T": 1001,
+      "L": 0,
+      "R": 0,
+      "ax": 88,
+      "ay": -142,
+      "az": 8170,
+      "gx": 15,
+      "gy": -4,
+      "gz": 0,
+      "mx": 99,
+      "my": 505,
+      "mz": 1510,
+      "odl": 0,
+      "odr": -2,
+      "v": 1095
+    },
+    "keys": [
+      "L",
+      "R",
+      "T",
+      "ax",
+      "ay",
+      "az",
+      "gx",
+      "gy",
+      "gz",
+      "mx",
+      "my",
+      "mz",
+      "odl",
+      "odr",
+      "v"
+    ],
+    "base_config": {
+      "add_osd": false,
+      "extra_sensor": false,
+      "main_type": 2,
+      "module_type": 0,
+      "robot_name": "UGV Rover",
+      "sbc_version": 0.93,
+      "use_lidar": false
+    },
+    "base_ctrl_sha256_12": "acd71a6c9aad"
+  }
+}

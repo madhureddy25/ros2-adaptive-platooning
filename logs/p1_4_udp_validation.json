@@ -1,0 +1,507 @@
+{
+  "R2": {
+    "rover_id": "R2",
+    "duration_s": 66.12,
+    "tx_packets": 660,
+    "own_sample_state": {
+      "schema_version": 1,
+      "rover_id": "R2",
+      "sequence": 660,
+      "timestamp_monotonic_ns": 3850509764074,
+      "velocity": {
+        "left_mps": 0.0,
+        "right_mps": 0.0,
+        "valid": true
+      },
+      "imu": {
+        "ax_lsb": 26,
+        "ay_lsb": -54,
+        "az_lsb": 8158,
+        "gx_raw_lsb": -10,
+        "gy_raw_lsb": 23,
+        "gz_raw_lsb": -6,
+        "gz_bias_lsb": -5.4588,
+        "gz_corrected_lsb": -0.5412,
+        "gz_rad_s": null,
+        "valid": true
+      },
+      "odometry": {
+        "left_ticks": 1,
+        "right_ticks": 0,
+        "valid": true
+      },
+      "lidar": {
+        "front_distance_m": 0.761,
+        "valid": true
+      },
+      "health": {
+        "battery_raw_adc": 1146,
+        "battery_v": 11.46,
+        "pi_temp_c": 46.85,
+        "esp32_connected": true,
+        "lidar_connected": true,
+        "oakd_connected": true
+      }
+    },
+    "peers": {
+      "R1": {
+        "rx_total": 640,
+        "rx_steady_60s": 600,
+        "receive_rate_hz": 9.999,
+        "seq_gaps": 0,
+        "missing_seqs": 0,
+        "duplicates": 0,
+        "out_of_order": 0,
+        "inter_arrival": {
+          "mean_ms": 100.01,
+          "jitter_std_ms": 10.947,
+          "min_ms": 70.805,
+          "max_ms": 133.486
+        },
+        "timeout_events": [
+          {
+            "elapsed_s": 60.588,
+            "age_at_trigger_ms": 603.07
+          }
+        ],
+        "recovery_events": [
+          {
+            "elapsed_s": 62.091,
+            "seq": 601,
+            "downtime_since_timeout_ms": 1503.26
+          }
+        ],
+        "sample_state": {
+          "schema_version": 1,
+          "rover_id": "R1",
+          "sequence": 640,
+          "timestamp_monotonic_ns": 3009836606426,
+          "velocity": {
+            "left_mps": 0.0,
+            "right_mps": 0.0,
+            "valid": true
+          },
+          "imu": {
+            "ax_lsb": -44,
+            "ay_lsb": -70,
+            "az_lsb": 8604,
+            "gx_raw_lsb": -27,
+            "gy_raw_lsb": 11,
+            "gz_raw_lsb": -13,
+            "gz_bias_lsb": -18.3574,
+            "gz_corrected_lsb": 5.3574,
+            "gz_rad_s": null,
+            "valid": true
+          },
+          "odometry": {
+            "left_ticks": 0,
+            "right_ticks": 5,
+            "valid": true
+          },
+          "lidar": {
+            "front_distance_m": 0.586,
+            "valid": true
+          },
+          "health": {
+            "battery_raw_adc": 1003,
+            "battery_v": 10.03,
+            "pi_temp_c": 50.15,
+            "esp32_connected": true,
+            "lidar_connected": true,
+            "oakd_connected": true
+          }
+        }
+      },
+      "R3": {
+        "rx_total": 660,
+        "rx_steady_60s": 600,
+        "receive_rate_hz": 10.003,
+        "seq_gaps": 0,
+        "missing_seqs": 0,
+        "duplicates": 0,
+        "out_of_order": 0,
+        "inter_arrival": {
+          "mean_ms": 99.965,
+          "jitter_std_ms": 10.412,
+          "min_ms": 72.615,
+          "max_ms": 129.678
+        },
+        "timeout_events": [],
+        "recovery_events": [],
+        "sample_state": {
+          "schema_version": 1,
+          "rover_id": "R3",
+          "sequence": 660,
+          "timestamp_monotonic_ns": 1449466842357,
+          "velocity": {
+            "left_mps": 0.0,
+            "right_mps": 0.0,
+            "valid": true
+          },
+          "imu": {
+            "ax_lsb": 126,
+            "ay_lsb": -110,
+            "az_lsb": 8164,
+            "gx_raw_lsb": 15,
+            "gy_raw_lsb": -4,
+            "gz_raw_lsb": 5,
+            "gz_bias_lsb": 4.7229,
+            "gz_corrected_lsb": 0.2771,
+            "gz_rad_s": null,
+            "valid": true
+          },
+          "odometry": {
+            "left_ticks": 0,
+            "right_ticks": -2,
+            "valid": true
+          },
+          "lidar": {
+            "front_distance_m": 4.067,
+            "valid": true
+          },
+          "health": {
+            "battery_raw_adc": 1090,
+            "battery_v": 10.9,
+            "pi_temp_c": 51.8,
+            "esp32_connected": true,
+            "lidar_connected": true,
+            "oakd_connected": true
+          }
+        }
+      }
+    }
+  },
+  "R3": {
+    "rover_id": "R3",
+    "duration_s": 66.11,
+    "tx_packets": 660,
+    "own_sample_state": {
+      "schema_version": 1,
+      "rover_id": "R3",
+      "sequence": 660,
+      "timestamp_monotonic_ns": 1449466842357,
+      "velocity": {
+        "left_mps": 0.0,
+        "right_mps": 0.0,
+        "valid": true
+      },
+      "imu": {
+        "ax_lsb": 126,
+        "ay_lsb": -110,
+        "az_lsb": 8164,
+        "gx_raw_lsb": 15,
+        "gy_raw_lsb": -4,
+        "gz_raw_lsb": 5,
+        "gz_bias_lsb": 4.7229,
+        "gz_corrected_lsb": 0.2771,
+        "gz_rad_s": null,
+        "valid": true
+      },
+      "odometry": {
+        "left_ticks": 0,
+        "right_ticks": -2,
+        "valid": true
+      },
+      "lidar": {
+        "front_distance_m": 4.067,
+        "valid": true
+      },
+      "health": {
+        "battery_raw_adc": 1090,
+        "battery_v": 10.9,
+        "pi_temp_c": 51.8,
+        "esp32_connected": true,
+        "lidar_connected": true,
+        "oakd_connected": true
+      }
+    },
+    "peers": {
+      "R1": {
+        "rx_total": 640,
+        "rx_steady_60s": 600,
+        "receive_rate_hz": 9.998,
+        "seq_gaps": 0,
+        "missing_seqs": 0,
+        "duplicates": 0,
+        "out_of_order": 0,
+        "inter_arrival": {
+          "mean_ms": 100.018,
+          "jitter_std_ms": 11.06,
+          "min_ms": 66.507,
+          "max_ms": 139.717
+        },
+        "timeout_events": [
+          {
+            "elapsed_s": 60.546,
+            "age_at_trigger_ms": 605.33
+          }
+        ],
+        "recovery_events": [
+          {
+            "elapsed_s": 62.046,
+            "seq": 601,
+            "downtime_since_timeout_ms": 1500.52
+          }
+        ],
+        "sample_state": {
+          "schema_version": 1,
+          "rover_id": "R1",
+          "sequence": 640,
+          "timestamp_monotonic_ns": 3009836606426,
+          "velocity": {
+            "left_mps": 0.0,
+            "right_mps": 0.0,
+            "valid": true
+          },
+          "imu": {
+            "ax_lsb": -44,
+            "ay_lsb": -70,
+            "az_lsb": 8604,
+            "gx_raw_lsb": -27,
+            "gy_raw_lsb": 11,
+            "gz_raw_lsb": -13,
+            "gz_bias_lsb": -18.3574,
+            "gz_corrected_lsb": 5.3574,
+            "gz_rad_s": null,
+            "valid": true
+          },
+          "odometry": {
+            "left_ticks": 0,
+            "right_ticks": 5,
+            "valid": true
+          },
+          "lidar": {
+            "front_distance_m": 0.586,
+            "valid": true
+          },
+          "health": {
+            "battery_raw_adc": 1003,
+            "battery_v": 10.03,
+            "pi_temp_c": 50.15,
+            "esp32_connected": true,
+            "lidar_connected": true,
+            "oakd_connected": true
+          }
+        }
+      },
+      "R2": {
+        "rx_total": 659,
+        "rx_steady_60s": 600,
+        "receive_rate_hz": 10.004,
+        "seq_gaps": 0,
+        "missing_seqs": 0,
+        "duplicates": 0,
+        "out_of_order": 0,
+        "inter_arrival": {
+          "mean_ms": 99.959,
+          "jitter_std_ms": 12.406,
+          "min_ms": 46.884,
+          "max_ms": 179.101
+        },
+        "timeout_events": [],
+        "recovery_events": [],
+        "sample_state": {
+          "schema_version": 1,
+          "rover_id": "R2",
+          "sequence": 660,
+          "timestamp_monotonic_ns": 3850509764074,
+          "velocity": {
+            "left_mps": 0.0,
+            "right_mps": 0.0,
+            "valid": true
+          },
+          "imu": {
+            "ax_lsb": 26,
+            "ay_lsb": -54,
+            "az_lsb": 8158,
+            "gx_raw_lsb": -10,
+            "gy_raw_lsb": 23,
+            "gz_raw_lsb": -6,
+            "gz_bias_lsb": -5.4588,
+            "gz_corrected_lsb": -0.5412,
+            "gz_rad_s": null,
+            "valid": true
+          },
+          "odometry": {
+            "left_ticks": 1,
+            "right_ticks": 0,
+            "valid": true
+          },
+          "lidar": {
+            "front_distance_m": 0.761,
+            "valid": true
+          },
+          "health": {
+            "battery_raw_adc": 1146,
+            "battery_v": 11.46,
+            "pi_temp_c": 46.85,
+            "esp32_connected": true,
+            "lidar_connected": true,
+            "oakd_connected": true
+          }
+        }
+      }
+    }
+  },
+  "R1": {
+    "rover_id": "R1",
+    "duration_s": 66.12,
+    "tx_packets": 640,
+    "own_sample_state": {
+      "schema_version": 1,
+      "rover_id": "R1",
+      "sequence": 640,
+      "timestamp_monotonic_ns": 3009836606426,
+      "velocity": {
+        "left_mps": 0.0,
+        "right_mps": 0.0,
+        "valid": true
+      },
+      "imu": {
+        "ax_lsb": -44,
+        "ay_lsb": -70,
+        "az_lsb": 8604,
+        "gx_raw_lsb": -27,
+        "gy_raw_lsb": 11,
+        "gz_raw_lsb": -13,
+        "gz_bias_lsb": -18.3574,
+        "gz_corrected_lsb": 5.3574,
+        "gz_rad_s": null,
+        "valid": true
+      },
+      "odometry": {
+        "left_ticks": 0,
+        "right_ticks": 5,
+        "valid": true
+      },
+      "lidar": {
+        "front_distance_m": 0.586,
+        "valid": true
+      },
+      "health": {
+        "battery_raw_adc": 1003,
+        "battery_v": 10.03,
+        "pi_temp_c": 50.15,
+        "esp32_connected": true,
+        "lidar_connected": true,
+        "oakd_connected": true
+      }
+    },
+    "peers": {
+      "R2": {
+        "rx_total": 659,
+        "rx_steady_60s": 600,
+        "receive_rate_hz": 10.004,
+        "seq_gaps": 0,
+        "missing_seqs": 0,
+        "duplicates": 0,
+        "out_of_order": 0,
+        "inter_arrival": {
+          "mean_ms": 99.964,
+          "jitter_std_ms": 12.928,
+          "min_ms": 47.328,
+          "max_ms": 179.055
+        },
+        "timeout_events": [],
+        "recovery_events": [],
+        "sample_state": {
+          "schema_version": 1,
+          "rover_id": "R2",
+          "sequence": 660,
+          "timestamp_monotonic_ns": 3850509764074,
+          "velocity": {
+            "left_mps": 0.0,
+            "right_mps": 0.0,
+            "valid": true
+          },
+          "imu": {
+            "ax_lsb": 26,
+            "ay_lsb": -54,
+            "az_lsb": 8158,
+            "gx_raw_lsb": -10,
+            "gy_raw_lsb": 23,
+            "gz_raw_lsb": -6,
+            "gz_bias_lsb": -5.4588,
+            "gz_corrected_lsb": -0.5412,
+            "gz_rad_s": null,
+            "valid": true
+          },
+          "odometry": {
+            "left_ticks": 1,
+            "right_ticks": 0,
+            "valid": true
+          },
+          "lidar": {
+            "front_distance_m": 0.761,
+            "valid": true
+          },
+          "health": {
+            "battery_raw_adc": 1146,
+            "battery_v": 11.46,
+            "pi_temp_c": 46.85,
+            "esp32_connected": true,
+            "lidar_connected": true,
+            "oakd_connected": true
+          }
+        }
+      },
+      "R3": {
+        "rx_total": 659,
+        "rx_steady_60s": 600,
+        "receive_rate_hz": 9.999,
+        "seq_gaps": 0,
+        "missing_seqs": 0,
+        "duplicates": 0,
+        "out_of_order": 0,
+        "inter_arrival": {
+          "mean_ms": 100.013,
+          "jitter_std_ms": 10.992,
+          "min_ms": 70.921,
+          "max_ms": 131.816
+        },
+        "timeout_events": [],
+        "recovery_events": [],
+        "sample_state": {
+          "schema_version": 1,
+          "rover_id": "R3",
+          "sequence": 660,
+          "timestamp_monotonic_ns": 1449466842357,
+          "velocity": {
+            "left_mps": 0.0,
+            "right_mps": 0.0,
+            "valid": true
+          },
+          "imu": {
+            "ax_lsb": 126,
+            "ay_lsb": -110,
+            "az_lsb": 8164,
+            "gx_raw_lsb": 15,
+            "gy_raw_lsb": -4,
+            "gz_raw_lsb": 5,
+            "gz_bias_lsb": 4.7229,
+            "gz_corrected_lsb": 0.2771,
+            "gz_rad_s": null,
+            "valid": true
+          },
+          "odometry": {
+            "left_ticks": 0,
+            "right_ticks": -2,
+            "valid": true
+          },
+          "lidar": {
+            "front_distance_m": 4.067,
+            "valid": true
+          },
+          "health": {
+            "battery_raw_adc": 1090,
+            "battery_v": 10.9,
+            "pi_temp_c": 51.8,
+            "esp32_connected": true,
+            "lidar_connected": true,
+            "oakd_connected": true
+          }
+        }
+      }
+    }
+  }
+}

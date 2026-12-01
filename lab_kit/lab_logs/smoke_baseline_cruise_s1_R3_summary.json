@@ -1,0 +1,99 @@
+{
+ "run_id": "smoke_baseline_cruise_s1",
+ "rover": "R3",
+ "role": "follower",
+ "strategy": "baseline",
+ "profile": "cruise",
+ "exit_code": 0,
+ "outcome": "DONE",
+ "reason": "DONE",
+ "first_latch": "",
+ "t_run_s": 38.36,
+ "x0": -1.8684,
+ "gap0": 0.8732000000000001,
+ "distance_m": 2.9943,
+ "min_lidar_gap_m": 0.7752,
+ "cycles": 387,
+ "overruns": 0,
+ "max_period_s": 0.1,
+ "loop_ms_p50": 8.14,
+ "loop_ms_p99": 12.15,
+ "loop_ms_max": 12.2,
+ "tx": 387,
+ "tx_opportunities": 0,
+ "battery_start_v": 11.34,
+ "battery_end_v": 11.31,
+ "ticks0": [
+  0.0,
+  2.0
+ ],
+ "ticks_end": [
+  311.0,
+  308.0
+ ],
+ "clock": {
+  "mode": "ping",
+  "age_source": "synchronised",
+  "offset_s": -3325048.7117273808,
+  "uncert_ms": 0.6060600280761719,
+  "chrony": {
+   "ok": false,
+   "error": "chronyc not installed"
+  },
+  "server": [
+   "172.17.80.170",
+   5007
+  ],
+  "syncs": [
+   {
+    "t": 1796125361.1330476,
+    "offset_s": -3325048.7108820677,
+    "rtt_min_ms": 1.1322498321533203,
+    "replies": 30
+   },
+   {
+    "t": 1796125376.4928906,
+    "offset_s": -3325048.711341977,
+    "rtt_min_ms": 1.2867450714111328,
+    "replies": 30
+   },
+   {
+    "t": 1796125391.8530314,
+    "offset_s": -3325048.7117273808,
+    "rtt_min_ms": 1.2121200561523438,
+    "replies": 30
+   }
+  ]
+ },
+ "link": {
+  "rx": 697,
+  "accepted": 697,
+  "stale_or_dup": 0,
+  "old_epoch": 0,
+  "bad": 0,
+  "tx": 774,
+  "tx_err": 0
+ },
+ "safety_events": [],
+ "events": [
+  {
+   "t": 1097.02,
+   "event": "START",
+   "via": "operator"
+  },
+  {
+   "t": 1134.316,
+   "event": "DONE"
+  }
+ ],
+ "estop_rx_to_zero_s": null,
+ "esp32": {
+  "lines": 793,
+  "t1001": 785,
+  "bad": 5,
+  "rx_err": 0,
+  "tx": 399,
+  "tx_err": 0
+ },
+ "breakaway_pwm": null
+}

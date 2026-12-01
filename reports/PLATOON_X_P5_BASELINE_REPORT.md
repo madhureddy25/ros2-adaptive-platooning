@@ -40,3 +40,4 @@
 3. **Launch Transient & PWM Ramp:** Followers start stationary (`PWM_RAMP_UP = 18`) while R1 launches first, briefly widening the gap to `1.12 m` before CACC closes it back to `1.01 m`.
 4. **Discrete Odometry & Real Wi-Fi Jitter:** `~9.7 mm/tick` wheel encoders and variable campus Wi-Fi latency (`up to 125 ms`) add measurement/phase noise absent in the point-mass simulation.
 5. **2D Heading & Chassis Pull:** Simulation is strictly 1D along `x`; real rovers require active IMU `gz` heading-hold (`0.15 deg/s` deadband + startup bias calibration) to hold yaw within `±0.45°`.
+
