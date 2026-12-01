@@ -71,3 +71,18 @@
 | **LiDAR Safety Thresholds** | `STOP < 0.35 m`, `CAUTION < 0.65 m` | `CAUTION` scales PWM to `40%`; `STOP` latches until restart |
 | **Watchdog Timeouts** | ESP32 `0.25 s`, LiDAR `0.50 s`, V2V `0.60 s`, Loop `0.25 s` | Fail-closed `SafetyGuard(latch_faults=True)`; in P7, V2V loss switches to LiDAR `SensorACC` while LiDAR remains valid |
 
+---
+
+## 5. Mechanical Dimensions (From CAD Drawing)
+
+| Dimension | Measurement |
+| :--- | :---: |
+| **Overall Length (tire-to-tire)** | `252.4 mm` (`0.252 m`) |
+| **Chassis Plate Length** | `243.18 mm` |
+| **Overall Width** | `230.42 mm` (`0.230 m`) |
+| **Overall Height (with pan-tilt tower)** | `254.33 mm` (`0.254 m`) |
+| **Deck Height / Ground Clearance** | `89.74 mm` / `25.13 mm` |
+| **Track Width / Wheelbase (outer axles)** | `159.98 mm` / `168.22 mm` |
+| **Inner Wheel-to-Wheel Clearance** | `126 mm` |
+| **Clear-Gap Frame (`vehicle_length`)** | `0 m` (all gaps are bumper-to-bumper via `T4b` `lidar_offset_m`) |
+
