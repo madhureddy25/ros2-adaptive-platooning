@@ -84,5 +84,6 @@
 | **Deck Height / Ground Clearance** | `89.74 mm` / `25.13 mm` |
 | **Track Width / Wheelbase (outer axles)** | `159.98 mm` / `168.22 mm` |
 | **Inner Wheel-to-Wheel Clearance** | `126 mm` |
-| **Clear-Gap Frame (`vehicle_length`)** | `0 m` (all gaps are bumper-to-bumper via `T4b` `lidar_offset_m`) |
+| **LiDAR-to-Front-Bumper Offset** | `61.8 mm` (`0.0618 m`, set as `lidar_offset_m` in `rover_calib.json`) |
+| **Clear-Gap Frame (`vehicle_length`)** | `0 m` (all gaps are bumper-to-bumper: `gap_clear = lid.gap - 0.0618`) |
 

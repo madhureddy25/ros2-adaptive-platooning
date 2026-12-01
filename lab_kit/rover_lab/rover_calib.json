@@ -1,30 +1,30 @@
 {
   "R1": {
     "_notes": [
-      "Pre-filled from P2 calibration (logs/p2_3_to_6_motion_calibration.json); refine with C5 and T4b"
+      "Pre-filled from P2 calibration (logs/p2_3_to_6_motion_calibration.json) + CAD LiDAR-to-bumper offset 61.8 mm"
     ],
     "lidar_backend": "ld19",
-    "lidar_offset_m": 0.0,
+    "lidar_offset_m": 0.0618,
     "lidar_scale": 1.0,
     "pwm_deadband": 25.23,
     "pwm_per_mps": 209.6
   },
   "R2": {
     "_notes": [
-      "Pre-filled from P2 calibration (logs/p2_3_to_6_motion_calibration.json); refine with C5 and T4b"
+      "Pre-filled from P2 calibration (logs/p2_3_to_6_motion_calibration.json) + CAD LiDAR-to-bumper offset 61.8 mm"
     ],
     "lidar_backend": "ld19",
-    "lidar_offset_m": 0.0,
+    "lidar_offset_m": 0.0618,
     "lidar_scale": 1.0,
     "pwm_deadband": 9.18,
     "pwm_per_mps": 208.25
   },
   "R3": {
     "_notes": [
-      "Pre-filled from P2 calibration (logs/p2_3_to_6_motion_calibration.json); refine with C5 and T4b"
+      "Pre-filled from P2 calibration (logs/p2_3_to_6_motion_calibration.json) + CAD LiDAR-to-bumper offset 61.8 mm"
     ],
     "lidar_backend": "ld19",
-    "lidar_offset_m": 0.0,
+    "lidar_offset_m": 0.0618,
     "lidar_scale": 1.0,
     "pwm_deadband": 28.48,
     "pwm_per_mps": 170.23
