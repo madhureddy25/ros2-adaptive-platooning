@@ -29,12 +29,17 @@ from typing import Dict, List, Optional, Tuple
 import platoonx_ctrl as P
 
 from .clock import TimeServer, choose_clock
-from .config import HZ, RoverConfig
+from .config import HZ, ORDER, RoverConfig
 from .esp32 import battery_voltage, ticks, tilt_deg
-from .heading import apply_yaw_hold, update_yaw_deg
+from .fault_monitor import LiftMonitor
+from .heading import YawIntegral, apply_yaw_hold, update_yaw_deg
+from .join import JoinAdmitter, JoinCandidate
+from .road_events import RoadEvents
 from .operator import OperatorChannel
 from .profiles import Profile
+from .rawlog import archive_previous, close_run_recorders, open_run_recorders
 from .safety import SafetyCore, SafetyInputs
+from .topology import Announcement, ElectionAgent, promoted_lane_end
 
 EXIT_DONE, EXIT_SAFETY, EXIT_GATE, EXIT_ABORT = 0, 2, 3, 4
 SW_FAULTS = ("lidar_freeze", "esp_freeze", "loop_stall", "battery_low", "v2v_mute")
@@ -97,6 +102,22 @@ class RunSpec:
     event_eps_v: float = 0.02
     event_eps_a: float = 0.03
     event_silence: float = 0.30
+    hdot_max: Optional[float] = None    # 2026-12-07 (W2): adaptive-gap rate limit (s/s); None = params default 0.2
+    envelope_start: str = "legacy"      # 2026-12-07: "first-msg" = leader grades its link only after the first message
+    # 2026-12-14 (Group C, add-on, OFF by default): leader election (topology.py) and sender-side V2V mute windows
+    election: bool = False
+    mute_windows: List[Tuple[float, float]] = field(default_factory=list)   # (t_run, duration); duration <= 0: to end
+    # 2026-12-21 (Group C option, OFF by default): integral part of the heading hold (heading.YawIntegral)
+    yaw_ki: float = 0.0                 # PWM per (deg * s); 0 = P-only hold exactly as before
+    yaw_i_max: float = 8.0              # PWM, limit of the I trim
+    # 2026-12-21 (Group C scenario 9A, OFF by default): lift-fault monitor (fault_monitor.LiftMonitor, followers only)
+    lift_monitor: bool = False
+    # 2026-12-21 (Group C scenarios 7 / 2, OFF by default): platoon order front to back (empty = R1, R2, R3 as before)
+    # and the join handshake role ("off", "candidate": join at the rear, "admit": the leader answers join requests)
+    order: List[str] = field(default_factory=list)
+    join: str = "off"
+    # 2026-12-21 (Group C road events, OFF by default): the leader's policy for a stop line, a speed zone and a box
+    road_events: str = "off"            # "off" | "rule" (rule-aware) | "scripted" (the current leader, logged as such)
 
     @property
     def injecting(self) -> bool:
@@ -107,9 +128,12 @@ class RunSpec:
 def build_params(spec: RunSpec, rcfg: RoverConfig) -> P.PlatoonParams:
     base = P.ROVER_V3 if spec.config == "rover_v3" else P.ROVER
     p = replace(base, d0=spec.d0, h0=spec.h0, cruise_speed=spec.v_cruise, use_adaptive_gap=spec.adaptive,
-                use_envelope=(spec.envelope and not spec.solo), use_fallback=spec.fallback, use_delay_comp=spec.comp)
+                use_envelope=(spec.envelope and not spec.solo), use_fallback=spec.fallback, use_delay_comp=spec.comp,
+                leader_wait_first_msg=(spec.envelope_start == "first-msg"))
     if spec.strategy == "sscacc" and p.ss_cfg is None:
         p = replace(p, ss_cfg=P.SSCACCConfig.rover())
+    if spec.hdot_max is not None:                 # 2026-12-07 (W2): headway switching test; default unchanged
+        p = replace(p, hdot_max=float(spec.hdot_max))
     return p
 
 
@@ -161,9 +185,20 @@ class RoverNode:
         self.bind_ip = bind_ip
         self._print = print_fn
         self.name, self.me = rcfg.name, rcfg.id
-        self.role = "solo" if spec.solo else ("leader" if self.me == 0 else "follower")
-        self.pred_id = self.me - 1 if self.role == "follower" else None
-        lead = next((c for c in peer_cfgs.values() if c.id == 0), None)
+        # Platoon order front to back (2026-12-21, Group C --order; default R1, R2, R3 = ids 0, 1, 2 as before)
+        ids = {c.name: c.id for c in peer_cfgs.values()}
+        ids[self.name] = self.me
+        order = list(spec.order) or [n for n in ORDER if n in ids]
+        if spec.order and (sorted(order) != sorted(ids) or (spec.election and order != [n for n in ORDER if n in ids])):
+            raise ValueError(f"--order {','.join(order)}: must list the platoon's rovers {sorted(ids)} once each and "
+                             f"cannot be combined with --election")
+        pos = order.index(self.name)
+        self.order_ids = [ids[n] for n in order]
+        self._behind_ids = self.order_ids[pos + 1:]
+        self._first_fol = self.order_ids[1] if len(self.order_ids) > 1 else None
+        self.role = "solo" if spec.solo else ("leader" if pos == 0 else "follower")
+        self.pred_id = self.order_ids[pos - 1] if self.role == "follower" else None
+        lead = next((c for c in peer_cfgs.values() if c.name == order[0]), None)
         self.leader_addr = (leader_ip or (lead.ip if lead else rcfg.ip), (lead.time_port if lead else rcfg.time_port))
         s = rcfg.safety
         if spec.min_battery is not None:
@@ -179,6 +214,8 @@ class RoverNode:
         self.tserver = None
         self.clock = None
         self.logger = None
+        self.raw_recs: Dict[str, object] = {}
+        self.raw_info: Dict[str, dict] = {}
         self.events: List[dict] = []
         self.seq = 0
         self.yaw = 0.0
@@ -192,6 +229,24 @@ class RoverNode:
         self._loop_ms: List[float] = []
         self._min_gap = math.inf
         self._phase = "GATE"
+        # Group C election state (stays at these values when spec.election is off: leader = R1, nobody promoted)
+        self.leader_id = self.order_ids[0]
+        self.elect: Optional[ElectionAgent] = None
+        self.promoted = False
+        self.lead_profile: Optional[Profile] = None
+        # Group C heading option (None when --yaw-ki is 0: the hold is the P-only P4 function, nothing logged)
+        self.yaw_i: Optional[YawIntegral] = (YawIntegral(spec.yaw_ki, spec.yaw_i_max) if spec.yaw_ki > 0 else None)
+        # Group C lift monitor (None when --lift-monitor is off: nothing computed, nothing logged)
+        self.lift: Optional[LiftMonitor] = LiftMonitor() if spec.lift_monitor else None
+        # Group C join handshake (None when --join is off; candidate = follower joining at the rear, admit = leader)
+        self.jcand = JoinCandidate(self.me) if (spec.join == "candidate" and self.role == "follower") else None
+        self.jadm = (JoinAdmitter(self.me, platoon_size=len(self.order_ids))
+                     if (spec.join == "admit" and self.role == "leader") else None)
+        self._join_extra: dict = {}
+        # Group C road events (leader only; None when --road-events is off)
+        self.road: Optional[RoadEvents] = (RoadEvents(spec.road_events)
+                                           if (spec.road_events in ("rule", "scripted") and self.role == "leader")
+                                           else None)
 
     # ------------------------------------------------------------------------------------------------ utilities
     def log(self, *a) -> None:
@@ -255,6 +310,10 @@ class RoverNode:
             self.esp.stop()
         except Exception:
             pass
+        try:
+            self.raw_info = close_run_recorders(self.raw_recs, dict(esp32=self.esp, lidar=self.lidar))
+        except Exception as e:
+            self.log("could not close the raw sensor files:", e)
         summ = self._summary(code, why)
         self.result = summ
         try:
@@ -279,6 +338,32 @@ class RoverNode:
         self._print("SUMMARY " + json.dumps(summ, default=str), flush=True)
 
     # ------------------------------------------------------------------------------------------------ gate
+    def _measure_gyro_bias(self, seed: List[float], window: float = 0.6, need: int = 12,
+                           t_max: float = 1.2) -> Tuple[float, str]:
+        """P5's stationary gyro calibration, at the end of the gate (wheels stopped, before READY): one gz sample per
+        new T:1001 packet for at least 0.6 s and 12 samples (at most 1.2 s), median. Falls back to the gate-loop
+        samples (>= 5), then to the configured bias. (2026-12-01: the gate loop alone usually passed after 3-4
+        cycles, i.e. with < 5 samples, so the configured bias was used.)"""
+        samples: List[float] = []
+        t_last = -math.inf
+        t0 = time.monotonic()
+        while time.monotonic() - t0 < t_max and (time.monotonic() - t0 < window or len(samples) < need):
+            if self.op.estop:
+                break
+            tel, age = self.esp.latest()
+            t_arr = (time.monotonic() - age) if math.isfinite(age) else None
+            g = tel.get("gz") if isinstance(tel, dict) else None
+            if (t_arr is not None and t_arr > t_last + 0.005 and isinstance(g, (int, float))
+                    and not isinstance(g, bool) and math.isfinite(g)):
+                t_last = t_arr
+                samples.append(float(g))
+            time.sleep(0.02)
+        if len(samples) >= 5:
+            return statistics.median(samples), f"gate window ({len(samples)} samples)"
+        if len(seed) >= 5:
+            return sum(seed) / len(seed), f"gate loop ({len(seed)} samples)"
+        return self.cfg.gyro_bias, "config"
+
     def _gate(self) -> Tuple[bool, str]:
         spec, sc = self.spec, self.cfg.safety
         if not self.esp.start():
@@ -325,7 +410,7 @@ class RoverNode:
                     g = (lid.gap - self.cfg.hw.lidar_offset_m) / self.cfg.hw.lidar_scale
                     gaps = (gaps + [g])[-5:]
                 if self.role in ("leader", "solo"):
-                    self._live_gyro_bias = (sum(gzs) / len(gzs)) if len(gzs) >= 5 else self.cfg.gyro_bias
+                    self._live_gyro_bias, self._gyro_bias_src = self._measure_gyro_bias(gzs)
                     self.x0, self.gap0 = 0.0, (statistics.median(gaps) if gaps else None)
                     return True, "ok"
                 pm = self._msg(self.pred_id, now)
@@ -340,7 +425,7 @@ class RoverNode:
                         why = (f"start gap {g0:.3f} m is not {spec.initial_gap:.2f} +- {spec.gap_tol:.2f} m "
                                f"(re-place the rover)")
                     else:
-                        self._live_gyro_bias = (sum(gzs) / len(gzs)) if len(gzs) >= 5 else self.cfg.gyro_bias
+                        self._live_gyro_bias, self._gyro_bias_src = self._measure_gyro_bias(gzs)
                         self.x0, self.gap0 = pm.x - g0, g0
                         return True, "ok"
             time.sleep(1.0 / HZ)
@@ -372,7 +457,10 @@ class RoverNode:
                                brake_decel=spec.brake_decel, hold_pwm=spec.hold_pwm, pwm_levels=spec.pwm_levels,
                                step_s=spec.step_s, seed=spec.seed, duration=spec.duration)
         self.inj = None
-        if spec.injecting and self.role == "follower":
+        # 2026-12-07: the leader also degrades what it RECEIVES when its own command line has injection options
+        # (plan P7: the link-aware speed cap of the leader needs the degraded link, as in the simulation). The plans
+        # that inject only on the followers (P6, P8, P9NL) give the leader no such options: unchanged for them.
+        if spec.injecting and self.role in ("follower", "leader"):
             self.inj = P.DisturbanceInjector(seed=spec.seed, delay=spec.inj_delay, jitter=spec.inj_jitter,
                                              loss=spec.inj_loss, burst_p_enter=spec.inj_burst[0],
                                              burst_p_exit=spec.inj_burst[1], keep_every=spec.inj_keep,
@@ -386,7 +474,23 @@ class RoverNode:
                     code=code_hash(), host=platform.node(), python=platform.python_version(), x0=self.x0,
                     gap0=self.gap0, ticks0=self.tick0, battery_start_v=self.batt0, esp32_rate_hz=self.esp.rate_hz(),
                     lidar=dict(backend=cfg.hw.lidar_backend, port=getattr(self.lidar, "port", None)))
-        self.logger = P.RunLogger(os.path.join(spec.log_dir, f"{spec.run_id}_{self.name}"), meta=meta)
+        base = f"{spec.run_id}_{self.name}"
+        moved = archive_previous(spec.log_dir, base)          # a repeated run id never overwrites an earlier attempt
+        if moved:
+            self.log(f"earlier attempt of {base} kept in {os.path.dirname(moved[0])}")
+        self.raw_recs = open_run_recorders(spec.log_dir, base, dict(esp32=self.esp, lidar=self.lidar))
+        meta["raw_files"] = {k: os.path.basename(r.path) for k, r in self.raw_recs.items()}
+        if spec.election and self.role != "solo":
+            self.elect = ElectionAgent(self.me, [c.id for c in self.peers.values()])
+            meta["election"] = dict(lost_after_s=self.elect.cfg.lost_after, miss_threshold=self.elect.cfg.miss_threshold,
+                                    period_s=self.elect.cfg.period)
+        extra_cols = (("leader_id", "epoch", "elect") if self.elect is not None else ()) + \
+                     (("yaw_i",) if self.yaw_i is not None else ()) + \
+                     (("lift_r",) if self.lift is not None else ()) + \
+                     (("join",) if (self.jcand is not None or self.jadm is not None) else ()) + \
+                     (("road",) if self.road is not None else ())
+        self.logger = (P.RunLogger(os.path.join(spec.log_dir, base), meta=meta, extra_columns=extra_cols)
+                       if extra_cols else P.RunLogger(os.path.join(spec.log_dir, base), meta=meta))
         self.log(f"READY x0={self.x0:+.3f} m, start gap {self.gap0 if self.gap0 is None else round(self.gap0, 3)} m, "
                  f"battery {self.batt0} V, clock {self.clock.mode}")
         self._print(f"READY {self.name} {spec.run_id}", flush=True)
@@ -396,9 +500,18 @@ class RoverNode:
         t_ready = time.monotonic()
         next_t = time.monotonic()
         last_warn = 0.0
+        gz_win: List[float] = []                  # fresh gyro-z samples while standing still (bias used at START)
+        t_gz = -math.inf
         self._phase = "STANDBY"
         while True:
             self._cycle("STANDBY", None)
+            tel_s, age_s = self.esp.latest()
+            t_arr = (time.monotonic() - age_s) if math.isfinite(age_s) else None
+            g_s = tel_s.get("gz") if isinstance(tel_s, dict) else None
+            if (t_arr is not None and t_arr > t_gz + 0.005 and age_s <= cfg.safety.esp_timeout
+                    and isinstance(g_s, (int, float)) and not isinstance(g_s, bool) and math.isfinite(g_s)):
+                t_gz = t_arr                      # one sample per cycle that sees a new T:1001 packet; last 40 (~4 s)
+                gz_win = (gz_win + [float(g_s)])[-40:]
             if self.safety.latched:
                 return self._linger("STOP"), self.safety.latch_reason
             started = self.op.start_evt.is_set() or (spec.autostart is not None and
@@ -416,11 +529,25 @@ class RoverNode:
             next_t = self._sleep(next_t)
 
         # ---------------- RUN
+        # Heading hold starts from the heading at START (2026-12-01). With the 0.15 deg/s gyro deadband a bias error
+        # above ~2.5 LSB integrates while the rover waits in STANDBY, and the rover would steer that phantom heading
+        # off at START. So: bias = the gate calibration, refined by the last ~4 s of STANDBY samples when STANDBY
+        # was long enough (>= 10 samples), and yaw = 0 at START.
+        bias_src = getattr(self, "_gyro_bias_src", "config")
+        if len(gz_win) >= 10:
+            self._live_gyro_bias = statistics.median(gz_win)
+            bias_src = f"standby ({len(gz_win)} samples)"
+        yaw_standby = self.yaw
+        self.yaw = 0.0
+        if self.yaw_i is not None:
+            self.yaw_i.reset()
         self.t_start = time.monotonic()
         if self.link is not None:
             self.link.t_run0 = self.clock.now()
             self.link.injector = self.inj
-        self._event("START", via=("operator" if self.op.start_evt.is_set() else "upstream/autostart"))
+        self._event("START", via=("operator" if self.op.start_evt.is_set() else "upstream/autostart"),
+                    gyro_bias=round(getattr(self, "_live_gyro_bias", cfg.gyro_bias), 3), gyro_bias_src=bias_src,
+                    yaw_standby_deg=round(yaw_standby, 2))
         self.log("RUN")
         self._phase = "RUN"
         still_since = None
@@ -431,10 +558,11 @@ class RoverNode:
                 self._event("STOP", reason=self.safety.latch_reason)
                 return self._linger("STOP"), self.safety.latch_reason
             if self.role in ("leader", "solo"):
-                if self.profile.finished(self.odo.v, time.monotonic()):
+                if (self._profile().finished(self.odo.v, time.monotonic())
+                        or (self.road is not None and self.road.finished)):     # rule-aware stop behind the box
                     break
             else:
-                ld = self._st(0, self.clock.now())
+                ld = self._st(self.leader_id, self.clock.now())
                 pd = self._st(self.pred_id, self.clock.now())
                 if "DONE" in (ld, pd) or t_run > spec.duration + 15.0:
                     if abs(self.odo.v) < 0.01:
@@ -451,6 +579,53 @@ class RoverNode:
         self._event("DONE")
         return self._linger("DONE"), "DONE"
 
+    def _profile(self) -> Profile:
+        """The motion profile in force: the run's own, or the promoted leader's (Group C election)."""
+        return self.lead_profile if self.promoted and self.lead_profile is not None else self.profile
+
+    def _muted(self, t_run: Optional[float]) -> bool:
+        """Group C: sender-side V2V mute windows (scenario 1 / 5 dropout, scenario 6 flapping). Off by default."""
+        if t_run is None or not self.spec.mute_windows:
+            return False
+        return any(t_run >= t0 and (d <= 0 or t_run < t0 + d) for t0, d in self.spec.mute_windows)
+
+    def _election_step(self, now: float, t_run: Optional[float], lidar_ok: bool) -> str:
+        """Group C: one election update per RUN cycle (only when spec.election is on). Returns the event name."""
+        if self.elect is None or t_run is None or self.safety.latched or self.link is None:
+            return ""
+        ann = {}
+        for c in self.peers.values():
+            if self.link.latest(c.id) is not None:
+                ex = self.link.latest_extra(c.id)
+                ldr = ex.get("ldr")
+                ann[c.id] = Announcement(int(ex.get("epoch", 0) or 0), int(ldr) if ldr is not None else None)
+        d = self.elect.update(lambda i: self.link.receive_age(i, now), ann, lidar_ok=lidar_ok)
+        if d.event == "NONE":
+            return ""
+        info = dict(d.detail)                       # detail keys never override the three fields below
+        info.update(event_t_run=round(t_run, 3), new_leader=f"R{d.leader_id + 1}", epoch=d.epoch)
+        info.pop("event", None)
+        info.pop("t", None)
+        if d.event == "PROMOTE":
+            self.role = "leader"
+            self.leader_id = self.me
+            self.promoted = True
+            self.link.epoch = d.epoch
+            if self.lctrl is None:
+                self.lctrl = P.LeaderController(self.params)
+            s = self.spec
+            self.lead_profile = Profile("cruise", v_cruise=s.v_cruise,
+                                        distance=promoted_lane_end(s.distance, self.me, s.d0),
+                                        duration=s.duration)
+            info["lane_end_m"] = round(self.lead_profile.D, 3)
+        elif d.event in ("RETARGET", "ADOPT"):
+            self.leader_id = d.leader_id
+            if d.event == "ADOPT":
+                self.link.epoch = d.epoch
+        self._event(f"ELECTION_{d.event}", **{k: (str(v) if isinstance(v, dict) else v) for k, v in info.items()})
+        self.log(f"ELECTION {d.event}: leader {info['new_leader']}, epoch {d.epoch}, t={t_run:.2f}s {d.detail}")
+        return d.event
+
     def _linger(self, phase: str) -> int:
         """Keep broadcasting the final state with the motors at 0. STOP: 2 s, so the rovers behind latch it too.
         DONE: until every rover BEHIND this one reports DONE / STOP (or is silent), at most 12 s - a rover that left
@@ -458,7 +633,7 @@ class RoverNode:
         self._phase = phase
         t0 = time.monotonic()
         next_t = t0
-        behind = [c for c in self.peers.values() if c.id > self.me] if self.role != "solo" else []
+        behind = [c for c in self.peers.values() if c.id in self._behind_ids] if self.role != "solo" else []
         limit = 12.0 if (phase == "DONE" and behind) else 2.0
         while time.monotonic() - t0 < limit:
             self._cycle(phase, None)
@@ -518,45 +693,99 @@ class RoverNode:
             self._min_gap = min(self._min_gap, gap)
         # ---------------- V2V
         pred = lead = fol = None
+        elect_ev = ""
         if self.link is not None:
             self.link.poll(now)
+            if phase == "RUN" and self.elect is not None:          # Group C: may change role / leader this cycle
+                elect_ev = self._election_step(now, t_run, lidar_ok)
             if self.role == "follower":
-                pred, lead = self._msg(self.pred_id, now), self._msg(0, now)
+                pred, lead = self._msg(self.pred_id, now), self._msg(self.leader_id, now)
             elif self.role == "leader":
-                fol = self._msg(1, now)
+                fol = self._msg(self._first_fol, now) if self._first_fol is not None else None
         pred_age = P.info_age(pred, now)
         lead_age = P.info_age(lead, now)
         upstream, up_stop = "", ""
         if self.role == "follower":
-            ps, ls = self._st(self.pred_id, now), self._st(0, now)
+            ps, ls = self._st(self.pred_id, now), self._st(self.leader_id, now)
             upstream = f"{ps}/{ls}"
-            for who, st in ((f"R{self.pred_id + 1}", ps), ("R1", ls)):
+            for who, st in ((f"R{self.pred_id + 1}", ps), (f"R{self.leader_id + 1}", ls)):
                 if st == "STOP":
                     up_stop = f"{who} STOP"
+        # ---------------- Group C lift monitor (scenario 9A, --lift-monitor; followers only, see fault_monitor.py)
+        if self.lift is not None and phase == "RUN" and hasattr(self, "odo") and not self.lift.reason:
+            body_x = None
+            if self.role == "follower" and lidar_ok and pred is not None and pred_age <= 0.30:
+                body_x = pred.x + pred.velocity * pred_age - gap  # predecessor's position now - clear gap
+            if self.lift.update(mono, self.odo.x, body_x) and not self.safety.latched:
+                self.safety.latch(self.lift.reason, mono)          # the safety layer stops the motors this cycle
+                self._event("LIFT_FAULT", event_t_run=round(t_run, 3), reason=self.lift.reason)
+        # ---------------- Group C join handshake (scenarios 7 / 2, --join; see join.py). Off: nothing runs.
+        join_ev = ""
+        if phase == "RUN" and self.link is not None and hasattr(self, "odo"):
+            if self.jcand is not None:
+                self._join_extra, ev = self.jcand.update(
+                    mono, gap if lidar_ok else None, lidar_ok, self.odo.v,
+                    pred.velocity if pred is not None else None, pred_age if pred is not None else None,
+                    self.link.latest_extra(self.leader_id))
+                evs = [ev] if ev else []
+            elif self.jadm is not None:
+                self._join_extra, evs = self.jadm.update(
+                    mono, {c.id: self.link.latest_extra(c.id) for c in self.peers.values()})
+            else:
+                evs = []
+            for name, info in evs:
+                join_ev = name
+                self._event(name, event_t_run=round(t_run, 3), **info)
+                if name == "JOIN_ADMITTED":                    # CACC from now on, at the admitted time gap
+                    self.params = replace(self.params, h0=float(info["h"]))
+                    self.fctrl = P.FollowerController(self.params, spec.strategy)
         # ---------------- control
         ego = P.EgoState(self.odo.x, self.odo.v, self.odo.a) if hasattr(self, "odo") else None
         out = None
         kind, val, ph = "v", 0.0, phase.lower()
         a_des, pwm_des, v_target = 0.0, 0, None
+        lead_band, lead_cap = "", None
         if ego is not None and self.role == "follower":
-            out = self.fctrl.step(now, dt, ego, pred, lead, gap if lidar_ok else None, lidar_ok, lidar_new)
+            out = self.fctrl.step(now, dt, ego, pred, lead, gap if lidar_ok else None, lidar_ok, lidar_new,
+                                  force_acc=(self.jcand is not None and not self.jcand.member))
             a_des = out.a_des
             if self.op.stop_req and phase == "RUN":
                 a_des = min(a_des, -0.20)
             kind = "a"
         elif ego is not None:
+            prof = self._profile()
             if phase == "RUN":
-                kind, val, ph = self.profile.target(t_run, self.odo.x, self.odo.v)
+                kind, val, ph = prof.target(t_run, self.odo.x, self.odo.v)
                 if self.op.stop_req:
                     kind, val, ph = "v", 0.0, "operator-stop"
-                    self.profile.final = True
+                    prof.final = True
+                elif self.road is not None and kind == "v":        # Group C road events: brake or cap, never faster
+                    dm = self.road.demand(mono, self.odo.x, self.odo.v, gap if lidar_ok else None, lidar_ok,
+                                          v_ref=(self.drive.v_ref if hasattr(self, "drive") else None))
+                    if dm is not None and dm[0] == "a":
+                        kind, val, ph = "a", dm[1], f"{ph}+{self.road.tag}"
+                    elif dm is not None and dm[1] < val:
+                        val, ph = dm[1], f"{ph}+{self.road.tag}"
+                    for name, info in self.road.events:
+                        self._event(name, event_t_run=round(t_run, 3), **info)
+                    self.road.events.clear()
             if kind == "v":
                 v_target = val
                 a_des = self.lctrl.step(now, dt, self.odo.v, val, fol)
+                if self.promoted and phase == "RUN":
+                    # Group C: the promoted leader still has the old leader (or the wall) ahead of it on the lane:
+                    # its speed law is capped by the ACC law on its own LiDAR (no V2V needed), braking kept in full
+                    track = self.fctrl.trk.update(gap if lidar_ok else None, lidar_ok, now, lidar_new)
+                    a_acc = self.fctrl.acc.command(self.odo.v, track, max(self.params.acc_h0, self.params.h0))
+                    ph = f"promoted-{ph}"
+                    if a_acc < a_des:
+                        a_des, ph = a_acc, ph + "+acc"
             elif kind == "a":
                 a_des = float(val)
             else:
                 pwm_des = int(val)
+            if self.role == "leader" and self.params.use_envelope:     # 2026-12-07: leader band + cap logged (P7)
+                lead_band, lead_cap = self.lctrl.est.band, self.lctrl.cap.v_cap
         if phase != "RUN" or ego is None:
             if hasattr(self, "drive"):
                 self.drive.reset(self.odo.v if ego is not None else 0.0)
@@ -585,13 +814,18 @@ class RoverNode:
         if sstate == "STOP" and hasattr(self, "drive"):
             self.drive.reset(0.0)
         self._pwm_prev = pwm
-        pl, pr = apply_yaw_hold(pwm, self.yaw, dc.kp_yaw, dc.max_steer, dc.max_pwm, headroom=True)
+        if self.yaw_i is None:
+            pl, pr = apply_yaw_hold(pwm, self.yaw, dc.kp_yaw, dc.max_steer, dc.max_pwm, headroom=True)
+        else:                                   # Group C option --yaw-ki: P + I (integrates only moving forward in RUN)
+            moving = phase == "RUN" and pwm > 0 and hasattr(self, "odo") and self.odo.v > 0.05
+            i_trim = self.yaw_i.update(self.yaw, dt, moving, dc.kp_yaw * self.yaw, dc.max_steer)
+            pl, pr = apply_yaw_hold(pwm, self.yaw, dc.kp_yaw, dc.max_steer, dc.max_pwm, headroom=True, i_trim=i_trim)
         self.esp.drive(pl, pr)
         # ---------------- V2V send
         st = "STOP" if self.safety.latched else {"STANDBY": "READY", "RUN": "RUN", "DONE": "DONE"}.get(phase, phase)
         tx = 0
         a_tx = None
-        if self.link is not None and ego is not None and "v2v_mute" not in sw:
+        if self.link is not None and ego is not None and "v2v_mute" not in sw and not self._muted(t_run):
             x_tx, v_tx = self.odo.x, self.odo.v
             if (self.role == "leader" and spec.fault != "none" and phase == "RUN"
                     and spec.fault_start <= t_run < spec.fault_start + spec.fault_len):
@@ -607,8 +841,12 @@ class RoverNode:
                 send = self.trigger.should_send(v_tx, a_tx, now)
             if send:
                 self.seq += 1
-                self.link.send_state(P.V2VMessage(self.me, self.seq, now, x_tx, v_tx, a_tx),
-                                     extra=dict(st=st, rs=(self.safety.latch_reason[:40] if self.safety.latched else "")))
+                extra = dict(st=st, rs=(self.safety.latch_reason[:40] if self.safety.latched else ""))
+                if self.elect is not None:                  # Group C: announce the leader this rover follows
+                    extra["ldr"] = self.leader_id
+                if self._join_extra:                        # Group C join handshake fields (jq / jc / jm / jr / ja)
+                    extra.update(self._join_extra)
+                self.link.send_state(P.V2VMessage(self.me, self.seq, now, x_tx, v_tx, a_tx), extra=extra)
                 tx = 1
                 self.stats["tx"] += 1
             self._last_st = st
@@ -629,8 +867,9 @@ class RoverNode:
                    lead_age=(round(lead_age, 4) if math.isfinite(lead_age) else ""),
                    clock_offset_ms=self.clock.offset_ms_for_log(),
                    mode=(out.mode if out else ""),          # leader / solo: empty (rover_evidence convention)
-                   h=(round(out.h, 4) if out else ""), band=(out.band if out else ""),
-                   v_cap=(round(out.v_cap, 4) if out else ""), a_law=(round(out.a_law, 4) if out else ""),
+                   h=(round(out.h, 4) if out else ""), band=(out.band if out else lead_band),
+                   v_cap=(round(out.v_cap, 4) if out else (round(lead_cap, 4) if lead_cap is not None else "")),
+                   a_law=(round(out.a_law, 4) if out else ""),
                    a_des=round(a_des, 4), limited_by=(out.limited_by if out else ""),
                    tracked_gap=(round(out.tracked_gap, 4) if out and out.tracked_gap is not None else ""),
                    pwm_desired=pwm_des, pwm_final=pwm, pwm_l=pl, pwm_r=pr, safety_state=sstate,
@@ -642,6 +881,18 @@ class RoverNode:
                    v_ref=round(self.drive.v_ref, 4) if hasattr(self, "drive") else "",
                    v_target=(round(v_target, 4) if v_target is not None else ""), tx=tx, upstream=upstream,
                    phase=(f"{phase}:{ph}" if self.role != "follower" else phase))
+        if self.elect is not None:
+            row.update(leader_id=f"R{self.leader_id + 1}", epoch=(self.link.epoch if self.link else ""), elect=elect_ev)
+        if self.yaw_i is not None:
+            row.update(yaw_i=round(self.yaw_i.value, 3))
+        if self.lift is not None:
+            row.update(lift_r=(round(self.lift.ratio, 3) if self.lift.ratio is not None else ""))
+        if self.jcand is not None:
+            row.update(join=(join_ev or self.jcand.state))
+        elif self.jadm is not None:
+            row.update(join=join_ev)
+        if self.road is not None:
+            row.update(road=self.road.tag if self.road.policy == "rule" else "scripted")
         self.logger.row(**row)
         if self.stats["cycles"] % 2 == 0:
             self.op.send_status(dict(type="STATUS", rover=self.name, run_id=spec.run_id, phase=phase, st=st,
@@ -681,7 +932,8 @@ class RoverNode:
                  link=(self.link.stats if self.link else None), safety_events=self.safety.events,
                  events=self.events, estop_rx_to_zero_s=None,
                  esp32=(dict(self.esp.stats) if hasattr(self.esp, "stats") else None),
-                 breakaway_pwm=getattr(getattr(self, "profile", None), "moved_pwm", None))
+                 breakaway_pwm=getattr(getattr(self, "profile", None), "moved_pwm", None),
+                 raw_files=self.raw_info or None)
         if getattr(self, "inj", None) is not None:
             drops = {}
             for e in self.inj.log:

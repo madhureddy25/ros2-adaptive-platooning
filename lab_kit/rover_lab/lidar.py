@@ -172,6 +172,7 @@ class LD19:
         self._reading = LidarReading(None, False, math.inf, 0.0)
         self._scan_times: List[float] = []
         self.parser = LD19Parser()
+        self.recorder = None                   # rawlog.RawRecorder while a run is logged: every full scan
 
     def start(self, wait_s: float = 2.0) -> bool:
         import serial
@@ -200,16 +201,23 @@ class LD19:
                 time.sleep(0.05)
                 continue
             for scan in self.parser.feed(data):
-                now = time.monotonic()
-                g, n = cone_gap(scan, h.fwd_center_deg, h.fwd_half_deg, h.min_range_m, h.max_range_m,
-                                h.min_intensity, h.gap_estimator)
-                rg, _ = cone_gap(scan, h.rear_center_deg, h.rear_half_deg, h.min_range_m, h.max_range_m,
-                                 h.min_intensity, h.gap_estimator)
-                self._scan_times = (self._scan_times + [now])[-20:]
-                ts = self._scan_times
-                hz = (len(ts) - 1) / (ts[-1] - ts[0]) if len(ts) > 2 and ts[-1] > ts[0] else 0.0
-                with self._lock:
-                    self._reading = LidarReading(g, g is not None, 0.0, now, n, rg, hz)
+                self._on_scan(scan, time.monotonic())
+
+    def _on_scan(self, scan, now: float) -> None:
+        h = self.hw
+        g, n = cone_gap(scan, h.fwd_center_deg, h.fwd_half_deg, h.min_range_m, h.max_range_m,
+                        h.min_intensity, h.gap_estimator)
+        rg, _ = cone_gap(scan, h.rear_center_deg, h.rear_half_deg, h.min_range_m, h.max_range_m,
+                         h.min_intensity, h.gap_estimator)
+        self._scan_times = (self._scan_times + [now])[-20:]
+        ts = self._scan_times
+        hz = (len(ts) - 1) / (ts[-1] - ts[0]) if len(ts) > 2 and ts[-1] > ts[0] else 0.0
+        with self._lock:
+            self._reading = LidarReading(g, g is not None, 0.0, now, n, rg, hz)
+        rec = self.recorder
+        if rec is not None:
+            rec.write({"tm": round(now, 4), "tw": round(time.time(), 4), "gap": g, "rear": rg, "n": n,
+                       "pts": [[round(a, 2), int(round(d * 1000)), i] for a, d, i in scan]})
 
     def read(self) -> LidarReading:
         with self._lock:
@@ -242,6 +250,7 @@ class LabLidar:
         self.max_staleness = max_staleness
         self._last = None
         self._stamp = 0.0
+        self._t_scan: Optional[float] = None      # completion time of the current revolution (from 'scan_age')
 
     def start(self, wait_s: float = 2.0) -> bool:
         ok = self.m.start()
@@ -261,10 +270,22 @@ class LabLidar:
         except (TypeError, ValueError):
             g, ok = None, False
         ts = info.get("timestamp", info.get("ts", info.get("t")))
-        key = ts if ts is not None else g
+        sa = info.get("scan_age")                 # P3 LidarModule: s since its last completed revolution
+        if ts is None and isinstance(sa, (int, float)) and not isinstance(sa, bool) and math.isfinite(sa):
+            # One process, one monotonic clock: now - scan_age is the revolution's completion time. It moves by
+            # ~0.1 s per revolution (10 Hz) and by < 2 ms between reads of the same one (scan_age is rounded to
+            # 1 ms), so a new revolution counts as new even when its gap repeats to the millimetre (2026-12-01:
+            # before, a repeated gap looked like no new scan - the preflight rate check and the follower's range
+            # tracker both saw too few scans with a stationary target).
+            t_scan = now - float(sa)
+            if self._t_scan is None or abs(t_scan - self._t_scan) > 0.02:
+                self._t_scan = t_scan
+            key = ("scan", self._t_scan)
+        else:
+            key = ts if ts is not None else g
         if key != self._last:
             self._last, self._stamp = key, now
-        age = info.get("age_s", info.get("age"))
+        age = info.get("age_s", info.get("age", sa))
         try:
             age = float(age)
         except (TypeError, ValueError):

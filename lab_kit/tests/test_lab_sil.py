@@ -13,6 +13,7 @@ whose plant is deliberately NOT the controller's calibration. Checks:
   7  C5: PWM steps + analyze_runs pwmfit recovers the simulated motor map (k 275, deadband 12) within 10 %
   8  analyze_runs builds the per-run table and the mean +- CI summary from these logs
   9  orchestrator SSH plumbing with a fake ssh / scp (Linux / macOS only): tagged lines + log fetch
+ 10  gyro bias off by 6 LSB from the configured one: re-measured at standstill, yaw = 0 at START, no heading drift
     python tests/test_lab_sil.py
 """
 from __future__ import annotations
@@ -199,9 +200,35 @@ def t9():
     shutil.rmtree(tmp, ignore_errors=True)
 
 
+def t10():
+    """The gyro bias drifts with temperature; with the 0.15 deg/s deadband a few LSB of error would integrate while
+    the rover waits in STANDBY. The node re-measures the bias at standstill and starts the heading from 0."""
+    w = S.SimWorld(names=["R2"])
+    true_bias = w.r["R2"].bias + 6.0                     # 6 LSB = 0.37 deg/s away from rover_lab/config.py
+    w.r["R2"].bias = true_bias
+    c = ["--run-id", "sil_t10_gyro", "--log-dir", LOG, "--quiet", "--solo", "--profile", "hold", "--hold-pwm", "35",
+         "--duration", "6", "--heartbeat", "off", "--autostart", "3"]
+    res = S.run({"R2": c}, world=w, heartbeat=False, timeout=40)
+    s = res["summaries"]["R2"] or {}
+    ev = next((e for e in s.get("events", []) if e.get("event") == "START"), {})
+    rows = RE.read_log(os.path.join(LOG, "sil_t10_gyro_R2.csv"))["rows"]
+    yaw_end = rows[-1].get("yaw_deg") if rows else None
+    ok = s.get("outcome") == "DONE" and str(ev.get("gyro_bias_src", "")).startswith(("gate window", "standby"))
+    # 2026-12-21: limit 1.5 -> 3.0 LSB (test only; node.py unchanged). The SIL starts after ~0.5 s of STANDBY, so the
+    # 12-13-sample gate-window median is used; with the sim's 3-LSB gyro noise its error has SD ~1.04 LSB (measured
+    # 1.02 LSB over 38 seeded runs), so 1.5 LSB (~1.5 SD) failed by chance (3 of 41 runs, deployed kit and dev copy
+    # alike). 3.0 LSB = half the injected 6-LSB offset (the estimate is nearer the true bias than the stale config
+    # value) and ~3 SD (expected chance failure ~0.5 % per run). The yaw-drift limit below is unchanged.
+    ok &= ev.get("gyro_bias") is not None and abs(ev["gyro_bias"] - true_bias) < 3.0
+    ok &= yaw_end is not None and abs(yaw_end) < 2.0
+    check("10 gyro bias 6 LSB off: re-measured at standstill (gate window), yaw 0 at START, no heading drift", ok,
+          f"(bias used {ev.get('gyro_bias')} LSB from {ev.get('gyro_bias_src')}, true {true_bias:.2f}; "
+          f"yaw in STANDBY {ev.get('yaw_standby_deg')} deg, at the end {yaw_end} deg)")
+
+
 def main():
     t0 = time.time()
-    for t in (t1, t2, t3, t4, t5, t6, t7, t8, t9):
+    for t in (t1, t2, t3, t4, t5, t6, t7, t8, t9, t10):
         try:
             t()
         except Exception as e:                               # a crash is a FAIL, not an abort

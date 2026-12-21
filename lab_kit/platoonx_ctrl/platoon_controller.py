@@ -156,9 +156,12 @@ class LeaderController:
              follower_msg: Optional[V2VMessage] = None) -> float:
         p = self.p
         if p.use_envelope:
-            age = info_age(follower_msg, now)
-            band = self.est.update(age, now, dt)
-            v_cap = self.cap.update(band, dt, freeze=age > p.estimator.t_blackout)
-            v_target = min(v_target, v_cap)
+            if follower_msg is None and p.leader_wait_first_msg:
+                v_target = min(v_target, self.cap.v_cap)       # no follower heard yet: no link to grade (cap held)
+            else:
+                age = info_age(follower_msg, now)
+                band = self.est.update(age, now, dt)
+                v_cap = self.cap.update(band, dt, freeze=age > p.estimator.t_blackout)
+                v_target = min(v_target, v_cap)
         a = p.kp_v_leader * (v_target - v)
         return max(p.a_min, min(p.a_max, a))

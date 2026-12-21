@@ -12,7 +12,7 @@ import csv
 import json
 import os
 import time
-from typing import Optional
+from typing import Optional, Sequence
 
 COLUMNS = [
     "t", "rover", "role", "strategy",
@@ -37,22 +37,25 @@ COLUMNS = [
 
 
 class RunLogger:
-    def __init__(self, path_base: str, meta: Optional[dict] = None) -> None:
+    def __init__(self, path_base: str, meta: Optional[dict] = None, extra_columns: Sequence[str] = ()) -> None:
+        """extra_columns (2026-12-14, Group C add-on): appended after COLUMNS, only for runs that use them (election);
+        empty (default) = exactly the columns of every earlier run."""
         os.makedirs(os.path.dirname(path_base) or ".", exist_ok=True)
         self.csv_path = path_base + ".csv"
         self.meta_path = path_base + "_meta.json"
+        self.columns = list(COLUMNS) + [c for c in extra_columns if c not in COLUMNS]
         meta = dict(meta or {})
         meta.setdefault("created_unix", time.time())
-        meta.setdefault("columns", COLUMNS)
+        meta.setdefault("columns", self.columns)
         with open(self.meta_path, "w") as fh:
             json.dump(meta, fh, indent=2, default=str)
         self._fh = open(self.csv_path, "w", newline="")
-        self._w = csv.DictWriter(self._fh, fieldnames=COLUMNS, extrasaction="ignore")
+        self._w = csv.DictWriter(self._fh, fieldnames=self.columns, extrasaction="ignore")
         self._w.writeheader()
         self._n = 0
 
     def row(self, **kw) -> None:
-        self._w.writerow({k: kw.get(k, "") for k in COLUMNS})
+        self._w.writerow({k: kw.get(k, "") for k in self.columns})
         self._n += 1
         if self._n % 20 == 0:
             self._fh.flush()

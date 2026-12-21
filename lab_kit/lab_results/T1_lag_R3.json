@@ -1,0 +1,29 @@
+{
+ "files": [
+  "t1_R3_steps_s1_R3.csv",
+  "t1_R3_steps_s2_R3.csv",
+  "t1_R3_steps_s3_R3.csv",
+  "t1_R3_steps_s4_R3.csv",
+  "t1_R3_steps_s5_R3.csv",
+  "t1_R3_steps_s6_R3.csv",
+  "t1_R3_steps_s7_R3.csv",
+  "t1_R3_steps_s8_R3.csv"
+ ],
+ "results": [
+  {
+   "test": "T1 lag",
+   "rover": "R3",
+   "logs": 8,
+   "tau_s": 0.02,
+   "dead_time_s": 0.0,
+   "gain": 1.046,
+   "r2_position": 0.9409,
+   "tau_plus_dead_s": 0.02,
+   "acc_h_min_s": 0.906,
+   "sscacc_a_h_floor_s": 0.164,
+   "criterion": "tau + dead time <= 0.49 s and R^2 > 0.9",
+   "verdict": "PASS",
+   "note": "ACC with h = 1.0 s string stable for this rover (dead time counted as lag: approximation)"
+  }
+ ]
+}

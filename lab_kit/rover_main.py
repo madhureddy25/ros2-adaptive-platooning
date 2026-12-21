@@ -64,6 +64,12 @@ def build_parser() -> argparse.ArgumentParser:
     g.add_argument("--event-eps-v", type=float, default=0.02)
     g.add_argument("--event-eps-a", type=float, default=0.03)
     g.add_argument("--event-silence", type=float, default=0.30, help="s; keep below the 0.5 s fallback threshold")
+    g.add_argument("--envelope-start", default="legacy", choices=["legacy", "first-msg"],
+                   help="leader: legacy = 'nothing heard yet' counts as a dark link (the start-up cap of the P9NL "
+                        "runs); first-msg = grade the link only after the first follower message")
+    g.add_argument("--hdot-max", type=float, default=None,
+                   help="adaptive time-gap rate limit (s/s); default 0.2 (thesis). Plan W2 uses a large value to "
+                        "switch the gap in steps")
     g = ap.add_argument_group("leader / solo profile")
     g.add_argument("--profile", default="cruise", choices=PROFILES)
     g.add_argument("--v-cruise", type=float, default=0.22)
@@ -92,6 +98,29 @@ def build_parser() -> argparse.ArgumentParser:
     g.add_argument("--fault-len", type=float, default=6.0)
     g.add_argument("--fault-size", type=float, default=None)
     g.add_argument("--sw-fault", action="append", default=[], help=f"kind@t, kind in {SW_FAULTS} (T0 checks)")
+    g = ap.add_argument_group("Group C topology (add-on, off by default)")
+    g.add_argument("--election", default="off", choices=["on", "off"],
+                   help="leader election: 3 missed V2V heartbeats (0.35 s) -> the front-most survivor leads")
+    g.add_argument("--v2v-mute", action="append", default=[],
+                   help="t0,dur (repeatable): this rover sends no V2V from t0 for dur s after START; dur <= 0 = to the "
+                        "end (scenario 1 / 5 leader dropout, scenario 6 flapping)")
+    g = ap.add_argument_group("Group C heading option (off by default)")
+    g.add_argument("--yaw-ki", type=float, default=0.0,
+                   help="integral gain of the heading hold, PWM per (deg*s); 0 = P-only hold as before (R2 lane drift)")
+    g.add_argument("--yaw-i-max", type=float, default=8.0, help="limit of the integral trim, PWM")
+    g = ap.add_argument_group("Group C join / rejoin, scenarios 7 and 2 (off by default)")
+    g.add_argument("--join", default="off", choices=["off", "candidate", "admit"],
+                   help="candidate: start behind the tail, ACC until the leader admits it (handshake), then CACC; "
+                        "admit: the leader answers join requests")
+    g.add_argument("--order", default="", help="platoon order front to back, e.g. R2,R3,R1 (default R1,R2,R3); "
+                                               "not with --election on")
+    g = ap.add_argument_group("Group C road events, leader only (off by default)")
+    g.add_argument("--road-events", default="off", choices=["off", "rule", "scripted"],
+                   help="rule: stop line 1.5 m (2 s), zone 2-3 m at 0.12 m/s, stop 0.75 m before the box; "
+                        "scripted: the current leader, logged as the baseline")
+    g = ap.add_argument_group("Group C lift-fault monitor, scenario 9A (off by default)")
+    g.add_argument("--lift-monitor", default="off", choices=["on", "off"],
+                   help="followers: wheels turn but the body (V2V position ahead - LiDAR gap) does not -> STOP LIFT_FAULT")
     g = ap.add_argument_group("start / safety")
     g.add_argument("--initial-gap", type=float, default=0.90)
     g.add_argument("--gap-tol", type=float, default=0.15)
@@ -140,7 +169,13 @@ def spec_from_args(a) -> RunSpec:
                    heartbeat=_onoff(a.heartbeat), tilt_guard=a.tilt_guard, lidar_required=_onoff(a.lidar_required),
                    min_battery=a.min_battery, start_battery=a.start_battery, autostart=a.autostart,
                    start_timeout=a.start_timeout, gate_timeout=a.gate_timeout, log_dir=a.log_dir, quiet=a.quiet,
-                   event_eps_v=a.event_eps_v, event_eps_a=a.event_eps_a, event_silence=a.event_silence)
+                   event_eps_v=a.event_eps_v, event_eps_a=a.event_eps_a, event_silence=a.event_silence,
+                   hdot_max=a.hdot_max, envelope_start=a.envelope_start,
+                   election=_onoff(a.election), mute_windows=[_pairs(m) for m in a.v2v_mute],
+                   yaw_ki=max(0.0, a.yaw_ki), yaw_i_max=max(0.0, a.yaw_i_max),
+                   lift_monitor=_onoff(a.lift_monitor),
+                   order=[x.strip().upper() for x in a.order.split(",") if x.strip()], join=a.join,
+                   road_events=a.road_events)
 
 
 def hw_overrides(a) -> dict:

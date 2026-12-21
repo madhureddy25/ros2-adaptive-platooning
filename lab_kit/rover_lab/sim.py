@@ -7,6 +7,13 @@ Plant per rover (rover scale, deliberately NOT identical to the controller's def
   odometry in ticks (cpm per metre, integer), T:1001 at 20 Hz, battery slowly draining, gyro bias + noise.
 LiDAR: the clear gap to the rover ahead (the leader sees a wall), 10 Hz scans, 4 mm noise, optional sensor offset.
 Real time: a physics thread steps the world at 200 Hz; the nodes run their normal 10 Hz loops in threads.
+Optional yaw model (2026-12-21, Group C heading checks; OFF unless a test sets yaw_gain > 0 on a rover): while the
+rover is driven (moving, mean PWM above the deadband; braking at PWM ~0 turns nothing), yaw rate =
+-yaw_gain * ((PWM L - R) - steer_asym) deg/s (+ = left / CCW; the rover needs L - R =
+steer_asym to go straight), integrated to yaw and to the sideways offset y; the gyro reads it (16.4 LSB per deg/s).
+With yaw_gain = 0 nothing changes (same physics, same gyro values, same random draws).
+Lift (2026-12-21, Group C scenario 9A): world.lift(name) holds the rover's body still (no position change) while its
+wheels keep turning with the same motor model (odometry ticks advance). Off unless a test or plan lifts a rover.
 """
 from __future__ import annotations
 
@@ -35,6 +42,9 @@ class SimRover:
         self.cpm = ROVERS[name]["cpm"]
         self.battery = battery
         self.bias = ROVERS[name]["gyro_bias"]
+        self.yaw_gain, self.steer_asym = 0.0, 0.0      # optional yaw model (off): deg/s per PWM, PWM L - R to go straight
+        self.diff, self.yaw, self.yaw_rate, self.y = 0.0, 0.0, 0.0, 0.0
+        self.lifted = False                            # Group C 9A: body held still, wheels turn (same motor model)
 
 
 class SimWorld:
@@ -62,14 +72,14 @@ class SimWorld:
     def set_pwm(self, name: str, l: float, r: float) -> None:
         with self.lock:
             ro = self.r[name]
-            ro.queue.append((self.t + ro.dead, 0.5 * (float(l) + float(r))))
+            ro.queue.append((self.t + ro.dead, 0.5 * (float(l) + float(r)), float(l) - float(r)))
 
     def step(self, dt: float) -> None:
         with self.lock:
             self.t += dt
             for ro in self.r.values():
                 while ro.queue and ro.queue[0][0] <= self.t:
-                    ro.pwm = ro.queue.popleft()[1]
+                    _, ro.pwm, ro.diff = ro.queue.popleft()
                 pw = ro.pwm
                 if abs(pw) <= ro.db:
                     dv = ro.brake * dt
@@ -77,7 +87,13 @@ class SimWorld:
                 else:
                     v_ss = math.copysign((abs(pw) - ro.db) / ro.k, pw)
                     ro.v += (v_ss - ro.v) * min(1.0, dt / ro.tau)
-                ro.p += ro.v * dt
+                if not ro.lifted:                           # lifted (9A): the wheels (v, ticks) turn, the body stays
+                    ro.p += ro.v * dt
+                if ro.yaw_gain > 0.0 and not ro.lifted:     # optional yaw model (Group C heading checks)
+                    driven = abs(ro.v) > 0.005 and abs(pw) > ro.db   # braking / coasting at PWM ~0: no asymmetry
+                    ro.yaw_rate = -ro.yaw_gain * (ro.diff - ro.steer_asym) if driven else 0.0
+                    ro.yaw += ro.yaw_rate * dt
+                    ro.y += ro.v * math.sin(math.radians(ro.yaw)) * dt
                 ro.ticks += ro.v * dt * ro.cpm
                 ro.battery -= dt * (0.0004 + 0.00002 * abs(pw))
             for i, n in enumerate(self.names[1:], 1):
@@ -125,6 +141,11 @@ class SimWorld:
     def contact(self) -> bool:
         return any(self.gap_ahead(n) <= 0.0 for n in self.names[1:])
 
+    def lift(self, name: str, on: bool = True) -> None:
+        """Group C scenario 9A: hold the rover's body still while its wheels keep turning (or put it down)."""
+        with self.lock:
+            self.r[name].lifted = bool(on)
+
 
 class SimESP32:
     def __init__(self, world: SimWorld, name: str, rate: float = 20.0) -> None:
@@ -142,7 +163,8 @@ class SimESP32:
         with self.w.lock:
             ro = self.w.r[self.name]
             d = {"T": 1001, "L": round(ro.v, 3), "R": round(ro.v, 3), "odl": int(ro.ticks), "odr": int(ro.ticks),
-                 "gz": ro.bias + self._rng.gauss(0.0, 3.0), "ax": 0, "ay": 0, "az": 16384,
+                 "gz": ro.bias + self._rng.gauss(0.0, 3.0) + (ro.yaw_rate * 16.4 if ro.yaw_gain > 0.0 else 0.0),
+                 "ax": 0, "ay": 0, "az": 16384,
                  "v": round(ro.battery, 2)}
         self.stats["t1001"] += 1
         return d, now - tick

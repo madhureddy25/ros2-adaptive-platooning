@@ -26,6 +26,7 @@ import datetime
 import io
 import json
 import os
+import re
 import shlex
 import socket
 import subprocess
@@ -42,6 +43,7 @@ sys.path.insert(0, HERE)
 
 import campaigns as CP  # noqa: E402
 from rover_lab import config as C  # noqa: E402
+from rover_lab import rawlog as RL  # noqa: E402
 
 CFG_FILE = os.path.join(HERE, "lab_config.json")
 DEFAULT_CFG = {
@@ -280,6 +282,9 @@ def run_one(cfg: dict, op: Operator, run: CP.Run, yes: bool = False, extra: Opti
             return dict(run_id=run.run_id, skipped=True)
         if ans == "q":
             raise KeyboardInterrupt("quit")
+    kept = archive_local_attempt(logs, run.run_id)
+    if kept:
+        print(f"earlier attempt of {run.run_id} kept in {os.path.dirname(kept[0])}")
     op.hb_targets = None
     op.hb_on = True
     procs: Dict[str, RoverProc] = {}
@@ -349,7 +354,10 @@ def run_one(cfg: dict, op: Operator, run: CP.Run, yes: bool = False, extra: Opti
     op.hb_on = True
     summaries = {r: p.summary for r, p in procs.items()}
     for r in run.rovers:
-        fetch(cfg, r, f"{run.run_id}_{r}*", logs)
+        if not fetch(cfg, r, f"{run.run_id}_{r}*", logs):
+            print(f"WARNING: could not copy the {r} logs of {run.run_id} - they stay on the rover; "
+                  f"run 'orchestrator.py pull-all' later")
+    print(f"saved: {raw_files_line(logs, run.run_id, run.rovers)}")
     problems = run.check(summaries)
     result.update(summaries={r: dict(outcome=(s or {}).get("outcome"), reason=(s or {}).get("reason"),
                                      min_gap=(s or {}).get("min_lidar_gap_m"), dist=(s or {}).get("distance_m"),
@@ -362,6 +370,29 @@ def run_one(cfg: dict, op: Operator, run: CP.Run, yes: bool = False, extra: Opti
               f"battery {s['battery']} V")
     _session_row(cfg, run, result)
     return result
+
+
+def _run_file_re(run_id: str) -> "re.Pattern":
+    return re.compile(rf"^{re.escape(run_id)}_(R[1-9](_|\.)|console\.txt$)")
+
+
+def archive_local_attempt(logs: str, run_id: str) -> List[str]:
+    """Files of an earlier attempt with this run id go to lab_logs/_prev/ - nothing is ever overwritten."""
+    if not os.path.isdir(logs):
+        return []
+    rx = _run_file_re(run_id)
+    names = [f for f in os.listdir(logs) if rx.match(f) and os.path.isfile(os.path.join(logs, f))]
+    return RL.archive_files(logs, names, run_id)
+
+
+def raw_files_line(logs: str, run_id: str, rovers: List[str]) -> str:
+    parts = []
+    for r in rovers:
+        files = [f for f in os.listdir(logs) if f.startswith(f"{run_id}_{r}")] if os.path.isdir(logs) else []
+        kb = sum(os.path.getsize(os.path.join(logs, f)) for f in files) / 1e3
+        kinds = [k for k in ("csv", "meta", "summary", "esp32", "lidar") if any(k in f for f in files)]
+        parts.append(f"{r} {len(files)} files {kb:.0f} kB [{' '.join(kinds) or 'NONE'}]")
+    return "; ".join(parts)
 
 
 def _session_row(cfg: dict, run: CP.Run, res: dict) -> None:
@@ -384,7 +415,7 @@ def cmd_check_ssh(cfg, a) -> int:
     for r in C.ORDER:
         py = rover_python(cfg, r)
         p = subprocess.run(ssh_base(cfg, r) + [f"cd {cfg['remote_dir']} 2>/dev/null; {py} --version; "
-                                               f"hostname; ls {cfg['remote_dir']} >/dev/null 2>&1 && echo kit-ok "
+                                               f"hostname; test -f ~/{cfg['remote_dir']}/rover_main.py && echo kit-ok "
                                                f"|| echo kit-missing"], capture_output=True, text=True, timeout=20)
         ok = p.returncode == 0
         bad += not ok
@@ -394,7 +425,7 @@ def cmd_check_ssh(cfg, a) -> int:
 
 def _kit_tar() -> bytes:
     buf = io.BytesIO()
-    skip = {"logs", "lab_logs", "__pycache__", ".git", "sil_logs"}
+    skip = {"logs", "lab_logs", "lab_results", "__pycache__", ".git", "sil_logs"}   # 2026-12-07: + lab_results
 
     def filt(ti):
         parts = set(ti.name.replace("\\", "/").split("/"))
@@ -419,7 +450,8 @@ def cmd_deploy(cfg, a) -> int:
         dst = f"{ssh_user(cfg, r)}@{cfg['rovers'][r]}:/tmp/platoonx_kit.tgz"
         p1 = subprocess.run(["scp", "-q"] + list(cfg["ssh_opts"]) + [tmp, dst], capture_output=True, text=True)
         cmd = (f"mkdir -p {cfg['remote_dir']}/logs && tar -xzf /tmp/platoonx_kit.tgz -C {cfg['remote_dir']} && "
-               f"({py} -c 'import serial' 2>/dev/null || {py} -m pip install --user pyserial) "
+               f"({py} -c 'import serial' 2>/dev/null || {py} -m pip install pyserial "
+               f"|| {py} -m pip install --user pyserial) "                 # venv first: --user fails inside one
                f"&& cd {cfg['remote_dir']} && {py} tests/test_lab_units.py | tail -1")
         p2 = subprocess.run(ssh_base(cfg, r) + [cmd], capture_output=True, text=True, timeout=300)
         ok = p1.returncode == 0 and p2.returncode == 0
@@ -452,8 +484,11 @@ def cmd_preflight(cfg, a) -> int:
     procs = _parallel(cfg, rovers, lambda r: ["hw_tests/preflight.py", "--rover", r] + extra,
                       f"preflight_{datetime.date.today().isoformat()}")
     bad = 0
+    stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
     for r, p in procs.items():
         res = p.tagged.get("PREFLIGHT")
+        with open(os.path.join(cfg["logs_dir"], f"preflight_{r}_{stamp}.json"), "w") as fh:
+            json.dump(dict(rover=r, time=stamp, result=res, lines=p.lines), fh, indent=1, default=str)
         print(f"\n===== {r} =====")
         print("\n".join(line for line in p.lines if line.startswith("[")))
         bad += not (res and res.get("ok"))
@@ -517,6 +552,56 @@ def cmd_lidarcal(cfg, a) -> int:
                                 f"{f['scale']}, max residual {f['max_resid_mm']} mm")
         print(f"rover_calib.json updated for {r}; now: python laptop/orchestrator.py push-calib")
     return 0
+
+
+def cmd_pull_all(cfg, a) -> int:
+    """Back up the rovers' whole log folders (every run, also aborted ones) to lab_logs/rover_backup/<R>/."""
+    bad = 0
+    for r in (a.rovers.split(",") if a.rovers else C.ORDER):
+        dest = os.path.join(cfg["logs_dir"], "rover_backup", r)
+        os.makedirs(dest, exist_ok=True)
+        src = f"{ssh_user(cfg, r)}@{cfg['rovers'][r]}:{cfg['remote_dir']}/logs/."
+        p = subprocess.run(["scp", "-q", "-r", "-p"] + list(cfg["ssh_opts"]) + [src, dest],
+                           capture_output=True, text=True)
+        n = sum(len(fs) for _, _, fs in os.walk(dest))
+        bad += p.returncode != 0
+        print(f"[{'PASS' if p.returncode == 0 else 'FAIL'}] {r} -> {dest} ({n} files) {p.stderr.strip()[-200:]}")
+    return 1 if bad else 0
+
+
+class _Tee:
+    """Copy everything the orchestrator prints to lab_logs/orchestrator_<date>.txt."""
+
+    def __init__(self, stream, path: str) -> None:
+        self.stream = stream
+        self.fh = open(path, "a", encoding="utf-8")
+
+    def write(self, s: str) -> int:
+        self.stream.write(s)
+        try:
+            self.fh.write(s)
+            if "\n" in s:
+                self.fh.flush()
+        except (OSError, ValueError):
+            pass
+        return len(s)
+
+    def flush(self) -> None:
+        self.stream.flush()
+        try:
+            self.fh.flush()
+        except (OSError, ValueError):
+            pass
+
+    def __getattr__(self, name):
+        return getattr(self.stream, name)
+
+
+def start_transcript(logs: str, argv: List[str]) -> None:
+    os.makedirs(logs, exist_ok=True)
+    tee = _Tee(sys.stdout, os.path.join(logs, f"orchestrator_{datetime.date.today().isoformat()}.txt"))
+    tee.fh.write(f"\n##### {datetime.datetime.now():%Y-%m-%d %H:%M:%S}  orchestrator {' '.join(argv)}\n")
+    sys.stdout = tee
 
 
 def cmd_estop(cfg, a) -> int:
@@ -619,11 +704,15 @@ def main(argv=None) -> int:
     p.add_argument("--seconds", type=float, default=3.0)
     p.add_argument("--write", action="store_true")
     sp.add_parser("estop")
+    p = sp.add_parser("pull-all", help="back up every rover's whole log folder to lab_logs/rover_backup/")
+    p.add_argument("--rovers", default=None)
     a = ap.parse_args(argv)
     cfg = load_cfg()
+    if a.cmd not in ("plans",):
+        start_transcript(cfg["logs_dir"], sys.argv[1:] if argv is None else list(argv))
     fn = {"check-ssh": cmd_check_ssh, "deploy": cmd_deploy, "push-calib": cmd_push_calib, "preflight": cmd_preflight,
           "plans": cmd_plans, "plan": cmd_plan, "run": cmd_run, "probe": cmd_probe, "lidarcal": cmd_lidarcal,
-          "estop": cmd_estop}[a.cmd]
+          "estop": cmd_estop, "pull-all": cmd_pull_all}[a.cmd]
     return fn(cfg, a)
 
 

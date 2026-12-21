@@ -10,6 +10,8 @@ test_lab_units.py - fast offline checks of the rover runtime (rover_lab) - run o
   6  profiles: dip shape, distance governor, T1 steps inside 0.10-0.22 m/s, PWM steps, cut stop
   7  injector delay schedule (P7 ramp) + V2V extra fields / arrival time over UDP loopback
   8  calibration file merge (temporary file) and the campaign plans parse with rover_main's own parser
+ 11  2026-12-07 review: leader link grading from the first follower message (opt-in, legacy unchanged), new options
+     reach the parameters, P9NL command lines and run order unchanged, run states (result vs invalid vs expected)
     python tests/test_lab_units.py
 """
 from __future__ import annotations
@@ -212,6 +214,185 @@ def t8_config_campaigns():
     check("8  calibration merge / save; every plan's command line parses with rover_main", ok, f"({n} rover commands)")
 
 
+def t9_raw_recording():
+    """Raw sensor recording: every ESP32 line (rx + tx) and every full LiDAR scan lands in gzip JSON lines,
+    a bad line is counted not fatal, the file is readable while still open (sync flush), archive never overwrites."""
+    import gzip
+    import shutil
+    from rover_lab.esp32 import ESP32Link
+    from rover_lab.lidar import LD19
+    from rover_lab.rawlog import RawRecorder, archive_previous, read_records
+    d = tempfile.mkdtemp()
+    try:
+        p_esp, p_lid = os.path.join(d, "x_R2_esp32.jsonl.gz"), os.path.join(d, "x_R2_lidar.jsonl.gz")
+        esp = ESP32Link()
+        esp.recorder = RawRecorder(p_esp, flush_s=0.0)
+        esp._handle(b'{"T":1001,"L":0,"R":0,"odl":12,"odr":13,"gz":0.5,"ax":0.1,"ay":0,"az":9.8,"v":11.9}')
+        esp._handle(b"garbage{")
+        esp._handle(b'{"T":1002,"x":1}')
+        mid = read_records(p_esp)                       # readable before close
+        esp.recorder.close()
+        recs = read_records(p_esp)
+        ok = len(mid) == 2 and len(recs) == 2 and recs[0]["d"]["gz"] == 0.5 and recs[0]["dir"] == "rx"
+        ok &= recs[1]["d"]["T"] == 1002 and all("tm" in r and "tw" in r for r in recs)
+        ok &= esp.stats["bad"] == 1 and esp.latest()[0]["odl"] == 12
+        hw = C.load("R2").hw
+        lid = LD19(hw)
+        lid.recorder = RawRecorder(p_lid, flush_s=0.0)
+        scan = [(80.0 + k, 0.9, 200) for k in range(21)] + [(270.0, 1.5, 200)]
+        lid._on_scan(scan, time.monotonic())
+        lid.recorder.close()
+        ls = read_records(p_lid)
+        ok &= len(ls) == 1 and len(ls[0]["pts"]) == 22 and ls[0]["pts"][0] == [80.0, 900, 200]
+        ok &= ls[0]["gap"] is not None and lid.read().valid
+        with gzip.open(p_lid, "rb") as fh:                # a plain gzip file anyone can open
+            ok &= fh.read().count(b"\n") == 1
+        r = RawRecorder(os.path.join(d, "bad", "\0", "f.gz"))   # unopenable path: disabled, never raises
+        r.write({"a": 1})
+        r.close()
+        ok &= not r.enabled
+        for fn in ("run7_R1.csv", "run7_R1_meta.json", "run7_R10.csv", "other_R1.csv"):
+            open(os.path.join(d, fn), "w").close()
+        moved = archive_previous(d, "run7_R1")
+        left = sorted(os.listdir(d))
+        ok &= sorted(os.path.basename(m) for m in moved) == ["run7_R1.csv", "run7_R1_meta.json"]
+        ok &= "run7_R10.csv" in left and "other_R1.csv" in left and "run7_R1.csv" not in left
+        ok &= archive_previous(d, "run7_R1") == []
+        from rover_lab.rawlog import close_run_recorders, open_run_recorders
+        esp2, plain = ESP32Link(), object()
+        recs = open_run_recorders(d, "run8_R3", dict(esp32=esp2, lidar=plain))
+        esp2._handle(b'{"T":1001,"v":12.1}')
+        info = close_run_recorders(recs, dict(esp32=esp2, lidar=plain))
+        ok &= list(recs) == ["esp32"] and esp2.recorder is None and info["esp32"]["records"] == 1
+        ok &= os.path.exists(os.path.join(d, "run8_R3_esp32.jsonl.gz"))
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+    check("9  raw recording: ESP32 rx/tx + full LiDAR scans to gzip JSONL; re-runs archived, never overwritten", ok)
+
+
+FAKE_LIDAR_MODULE = '''
+import time
+class LidarModule:                      # same get_forward_gap_info() keys as rover/lidar_module.py (P3)
+    def __init__(self):
+        self.gap, self.t_scan, self.frames = 1.0, None, 0
+    def start(self):
+        return True
+    def stop(self):
+        pass
+    def get_forward_gap_info(self, max_staleness=0.5):
+        now = time.monotonic()
+        age = (now - self.t_scan) if self.t_scan else float("inf")
+        stale = age > max_staleness
+        gap = self.gap if not stale else None
+        return {"gap_m": gap, "valid": gap is not None and not stale, "stale": stale,
+                "scan_age": round(age, 3), "frames": self.frames}
+class LidarModuleTS(LidarModule):       # a module that reports a timestamp instead (older adapter path)
+    def get_forward_gap_info(self, max_staleness=0.5):
+        return {"gap_m": self.gap, "valid": True, "stale": False, "timestamp": self.t_scan}
+'''
+
+
+def t10_lab_lidar():
+    import shutil
+    import types
+    from rover_lab.lidar import LabLidar
+    d = tempfile.mkdtemp(prefix="lablidar_")
+    with open(os.path.join(d, "fake_p3_lidar_module.py"), "w") as fh:
+        fh.write(FAKE_LIDAR_MODULE)
+    try:
+        hw = types.SimpleNamespace(lab_lidar_path=d, lab_lidar_module="fake_p3_lidar_module",
+                                   lab_lidar_class="LidarModule")
+        lid = LabLidar(hw)
+        m = lid.m
+        m.t_scan = time.monotonic() - 0.15
+        r1 = lid.read()
+        r1b = lid.read()                                  # the same revolution, read again
+        m.t_scan += 0.10                                  # the next revolution, with the SAME gap to the millimetre
+        r2 = lid.read()
+        ok = r1.valid and abs(r1.gap - 1.0) < 1e-9 and 0.10 <= r1.age <= 0.30
+        ok &= r1b.stamp == r1.stamp and r2.stamp != r1.stamp and r2.valid and r2.age < r1.age
+        m.t_scan = time.monotonic() - 0.8                 # stale (> 0.5 s)
+        r3 = lid.read()
+        ok &= (not r3.valid) and r3.gap is None and r3.age > 0.5
+        m.t_scan = None                                   # no revolution yet
+        r4 = lid.read()
+        ok &= (not r4.valid) and r4.age > 0.5
+        hw2 = types.SimpleNamespace(lab_lidar_path=d, lab_lidar_module="fake_p3_lidar_module",
+                                    lab_lidar_class="LidarModuleTS")
+        lt = LabLidar(hw2)
+        lt.m.t_scan = 100.0
+        s1 = lt.read()
+        lt.m.t_scan = 100.1
+        s2 = lt.read()
+        ok &= s1.valid and s2.stamp != s1.stamp
+    finally:
+        if d in sys.path:
+            sys.path.remove(d)
+        sys.modules.pop("fake_p3_lidar_module", None)
+        shutil.rmtree(d, ignore_errors=True)
+    check("10 LabLidar on the P3 LidarModule API: age = scan_age, a new revolution counts even with a repeated gap, "
+          "stale -> invalid", ok, f"(ages {r1.age:.3f} / {r2.age:.3f} / {r3.age:.2f} s)")
+
+
+def t11_review_20261207():
+    import shutil
+    from dataclasses import replace
+    import campaigns as CP
+    import rover_main as RM
+    import seed_check as SC
+    from rover_lab.node import build_params
+    ok = True
+    caps_of = {}
+    for wait in (False, True):                      # 3 s with no follower heard, then 3 s of fresh messages
+        lc = P.LeaderController(replace(P.ROVER, leader_wait_first_msg=wait))
+        for k in range(30):
+            lc.step(k * 0.1, 0.1, 0.0, 0.22, None)
+        caps = []
+        for k in range(30, 60):
+            lc.step(k * 0.1, 0.1, 0.1, 0.22, P.V2VMessage(1, k, k * 0.1 - 0.05, 0.0, 0.1, 0.0))
+            caps.append(lc.cap.v_cap)
+        caps_of[wait] = min(caps)
+        ok &= (min(caps) >= 0.22 - 1e-9 and lc.est.band == "NORMAL") if wait else (min(caps) < 0.20)
+    a = RM.build_parser().parse_args(["--rover", "R1", "--run-id", "x", "--envelope-start", "first-msg",
+                                      "--hdot-max", "100"])
+    prm = build_params(RM.spec_from_args(a), C.load("R1"))
+    ok &= prm.leader_wait_first_msg and prm.hdot_max == 100.0
+    prm0 = build_params(RM.spec_from_args(RM.build_parser().parse_args(["--rover", "R1", "--run-id", "x"])),
+                        C.load("R1"))
+    ok &= (not prm0.leader_wait_first_msg) and prm0.hdot_max == 0.20
+    r = next(x for x in CP.plan("P9NL", seeds=[4]) if x.run_id == "p9nl_sscacc_deg_s4")
+    ok &= r.argv("R2") == ["--run-id", "p9nl_sscacc_deg_s4", "--stage", "P9NL", "--cond", "deg", "--distance", "3.0",
+                           "--profile", "dip", "--strategy", "sscacc", "--inject-delay", "0.1", "--inject-loss",
+                           "0.05", "--seed", "4", "--fallback", "off"] and r.argv("R1")[-2:] == ["--strategy", "sscacc"]
+    first = {k: CP.ordered(CP.plan("P9NL", seeds=[k]))[0].run_id for k in (1, 2, 3)}
+    ok &= first == {1: "p9nl_baseline_nom_s1", 2: "p9nl_sscacc_nom_s2", 3: "p9nl_consensus_nom_s3"}
+    ok &= all(x.arm for name in CP.PLANS for x in CP.plan(name))
+    d = tempfile.mkdtemp(prefix="states_")
+    try:
+        def put(run_id, **outs):
+            for rv, (oc, why) in outs.items():
+                with open(os.path.join(d, f"{run_id}_{rv}_summary.json"), "w") as fh:
+                    json.dump(dict(outcome=oc, reason=why), fh)
+        put("a", R1=("DONE", "DONE"), R2=("DONE", "DONE"), R3=("DONE", "DONE"))
+        put("b", R1=("DONE", "DONE"), R2=("STOP", "V2V_TIMEOUT (0.649s)"), R3=("STOP", "UPSTREAM_STOP (R2 STOP)"))
+        put("c", R1=("DONE", "DONE"), R2=("GATE_FAIL", "START_GATE: battery"), R3=("ABORT", "NO_START"))
+        put("d", R1=("STOP", "OPERATOR_ESTOP"), R2=("STOP", "OPERATOR_ESTOP"), R3=("STOP", "OPERATOR_ESTOP"))
+        put("e", R1=("DONE", "DONE"), R2=("STOP", "V2V_TIMEOUT (0.62s)"), R3=("STOP", "V2V_TIMEOUT (0.60s)"))
+        put("f", R1=("DONE", "DONE"), R2=("DONE", "DONE"))
+        put("g", R1=("DONE", "DONE"), R2=("STOP", "FAULT_LATCHED: LOW_BATTERY (9.80V < 9.90V)"), R3=("DONE", "DONE"))
+        p8 = next(x for x in CP.plan("P8", seeds=[1]) if x.run_id == "p8_fboff_bo15_s1")
+        got = {k: SC.run_state(os.path.join(d, k)) for k in "abcdfg"}
+        got["e"] = SC.run_state(os.path.join(d, "e"), p8.rovers, p8.check)
+        got["z"] = SC.run_state(os.path.join(d, "z"))
+        ok &= got == dict(a="DONE", b="STOP", c="INVALID", d="INVALID", e="AS EXPECTED", f="INCOMPLETE",
+                          g="INVALID", z="")
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+    check("11 2026-12-07 review: leader grades its link from the first follower message (opt-in), --envelope-start / "
+          "--hdot-max reach the parameters, P9NL unchanged, run states", ok,
+          f"(leader cap min: legacy {caps_of[False]:.3f}, first-msg {caps_of[True]:.3f} m/s; states {got})")
+
+
 def main():
     t1_ld19()
     t2_cone()
@@ -221,6 +402,9 @@ def main():
     t6_profiles()
     t7_injector_link()
     t8_config_campaigns()
+    t9_raw_recording()
+    t10_lab_lidar()
+    t11_review_20261207()
     print(f"\nLAB UNITS: {'ALL PASS' if all(RES) else 'SOME FAIL'} ({sum(RES)}/{len(RES)})")
     return 0 if all(RES) else 1
 

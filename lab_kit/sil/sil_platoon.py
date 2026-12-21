@@ -91,10 +91,16 @@ class SilOperator:
 def run(argv_by_rover: Dict[str, List[str]], world: Optional[SimWorld] = None, heartbeat: bool = True,
         start_delay: float = 0.5, timeout: float = 120.0, estop_at: Optional[float] = None,
         hb_stop_at: Optional[float] = None, stop_at: Optional[float] = None, echo: bool = False,
-        op_factory=None) -> dict:
+        op_factory=None, actions=None, world_spec: Optional[dict] = None) -> dict:
     """argv_by_rover: {'R1': [...rover_main args...], 'R2': [...], ...}. Returns summaries + ground truth.
-    op_factory(ov, rovers) -> operator object (default SilOperator; the tests pass the lab orchestrator's Operator)."""
+    op_factory(ov, rovers) -> operator object (default SilOperator; the tests pass the lab orchestrator's Operator).
+    actions (2026-12-21, Group C): [(t_s, fn), ...] -> fn(world) once, t_s after START (e.g. lift a rover, 9A).
+    world_spec (2026-12-21, Group C): {"names": order front to back, "gaps": clear gaps, "wall": what the leader sees
+    ahead, m from its start (road events: the box)} when no world is given."""
     rovers = [n for n in C.ORDER if n in argv_by_rover]
+    if world is None and world_spec:
+        world = SimWorld(names=list(world_spec.get("names", rovers)), gaps=tuple(world_spec.get("gaps", (0.90, 0.90))),
+                         wall=float(world_spec.get("wall", 6.0)))
     world = world or SimWorld(names=rovers)
     world.start()
     ov = sil_overrides()
@@ -129,8 +135,11 @@ def run(argv_by_rover: Dict[str, List[str]], world: Optional[SimWorld] = None, h
             time.sleep(0.02)
         t_start = time.monotonic()
         hb_stopped = estopped = stopped = False
+        pending = sorted(actions or [], key=lambda a: a[0])
         while any(th.is_alive() for th in threads.values()) and time.monotonic() - t_start < timeout:
             el = time.monotonic() - t_start
+            while pending and el >= pending[0][0]:
+                pending.pop(0)[1](world)
             if estop_at is not None and el >= estop_at and not estopped:
                 estopped = True
                 for _ in range(8):                               # same 8x burst as p4_estop_gui.py

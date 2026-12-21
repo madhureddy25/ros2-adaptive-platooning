@@ -174,7 +174,15 @@ Run times: about 20–40 s per run, plus re-placing the rovers (1–2 min). Coun
 | `<run_id>_R?_meta.json` | full configuration: arguments, controller parameters, calibration, injector profile, clock mode and offset, Wi-Fi link, code hash, start position and gap, battery |
 | `<run_id>_R?_summary.json` | outcome, first safety latch, distance, minimum LiDAR gap, loop timing, V2V statistics, injector drops |
 | `<run_id>_console.txt` | the rovers' console output |
+| `<run_id>_R?_esp32.jsonl.gz` | **raw**: every ESP32 line at its full rate (wheel ticks, gyro, accelerometer, battery, …) and every motor command sent; monotonic + wall time per line |
+| `<run_id>_R?_lidar.jsonl.gz` | **raw**: every full 360° LD19 scan (angle, mm, intensity) with the computed front / rear gap (built-in LD19 driver only) |
 | `session_<date>.csv` | one line per run: outcomes, minimum gaps, batteries, problems |
+| `orchestrator_<date>.txt` | everything the orchestrator printed that day (setup lines, live status, results) |
+| `preflight_R?_<time>.json` | each pre-flight result |
+| `_prev/<run_id>_<time>/` | earlier attempts of a repeated run id — nothing is overwritten (same on the rovers in `~/platoonx_lab/logs/_prev/`) |
+| `rover_backup/R?/` | `python laptop/orchestrator.py pull-all`: full copy of each rover's log folder, aborted runs included. Run it at the end of every lab day |
+
+Read a raw file: `from rover_lab.rawlog import read_records; recs = read_records("lab_logs/<file>.jsonl.gz")` (it also reads a file cut off by a crash). Any gzip tool opens them too.
 
 ---
 

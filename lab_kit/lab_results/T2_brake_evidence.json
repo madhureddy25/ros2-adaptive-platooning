@@ -1,0 +1,60 @@
+{
+ "files": [
+  "t2a_R1_cmd_r1_R1.csv",
+  "t2a_R1_cmd_r2_R1.csv",
+  "t2a_R1_cmd_r3_R1.csv",
+  "t2a_R1_cmd_r4_R1.csv",
+  "t2a_R1_cmd_r5_R1.csv",
+  "t2a_R2_cmd_r1_R2.csv",
+  "t2a_R2_cmd_r2_R2.csv",
+  "t2a_R2_cmd_r3_R2.csv",
+  "t2a_R2_cmd_r4_R2.csv",
+  "t2a_R2_cmd_r5_R2.csv",
+  "t2a_R3_cmd_r1_R3.csv",
+  "t2a_R3_cmd_r2_R3.csv",
+  "t2a_R3_cmd_r3_R3.csv",
+  "t2a_R3_cmd_r4_R3.csv",
+  "t2a_R3_cmd_r5_R3.csv",
+  "t2b_R1_cut_r1_R1.csv",
+  "t2b_R1_cut_r2_R1.csv",
+  "t2b_R1_cut_r3_R1.csv",
+  "t2b_R1_cut_r4_R1.csv",
+  "t2b_R1_cut_r5_R1.csv",
+  "t2b_R2_cut_r1_R2.csv",
+  "t2b_R2_cut_r2_R2.csv",
+  "t2b_R2_cut_r3_R2.csv",
+  "t2b_R2_cut_r4_R2.csv",
+  "t2b_R2_cut_r5_R2.csv",
+  "t2b_R3_cut_r1_R3.csv",
+  "t2b_R3_cut_r2_R3.csv",
+  "t2b_R3_cut_r3_R3.csv",
+  "t2b_R3_cut_r4_R3.csv",
+  "t2b_R3_cut_r5_R3.csv"
+ ],
+ "results": [
+  {
+   "test": "T2 brake",
+   "max_decel_mps2": {
+    "R1": 0.507,
+    "R2": 0.545,
+    "R3": 0.546
+   },
+   "pairs": [
+    {
+     "pair": "R1->R2",
+     "leader_over_follower": 0.93,
+     "extra_gap_needed_m": 0.0,
+     "gap_margin_m": 0.66
+    },
+    {
+     "pair": "R2->R3",
+     "leader_over_follower": 0.998,
+     "extra_gap_needed_m": 0.0,
+     "gap_margin_m": 0.66
+    }
+   ],
+   "criterion": "follower decelerates at least as hard as its predecessor, or the stopping-distance deficit fits in the gap margin above the 0.35 m stop distance",
+   "verdict": "PASS"
+  }
+ ]
+}

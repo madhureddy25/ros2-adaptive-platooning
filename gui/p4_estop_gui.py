@@ -18,12 +18,33 @@ import urllib.request
 import paramiko
 import websocket
 
+# --- Rover login details are not stored in this repository --------------------------------------------------
+# Copy gui/rover_secrets.example.json to gui/rover_secrets.json (git-ignored) and fill it in, or set the
+# environment variables PLATOONX_SSH_USER, PLATOONX_SSH_PASS and PLATOONX_R3_TOKEN.
+import json as _json
+import os as _os
+
+_SECRETS_FILE = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "rover_secrets.json")
+try:
+    with open(_SECRETS_FILE, encoding="utf-8") as _fh:
+        _SECRETS = _json.load(_fh)
+except (OSError, ValueError):
+    _SECRETS = {}
+
+
+def _cfg(env_name, key):
+    return _os.environ.get(env_name) or _SECRETS.get(key, "")
+
+
+SSH_USER = _cfg("PLATOONX_SSH_USER", "ssh_user")
+SSH_PASS = _cfg("PLATOONX_SSH_PASS", "ssh_password")
+
 ROVERS = {
     "R1": "172.17.80.170",
     "R2": "172.17.80.126",
     "R3": "172.17.80.171",
 }
-R3_TOK = "REMOVED"
+R3_TOK = _cfg("PLATOONX_R3_TOKEN", "r3_jupyter_token")
 ESTOP_PORT = 5005
 
 
@@ -162,7 +183,7 @@ class PlatoonControlApp:
         def _chk_ssh(rid):
             try:
                 ssh = paramiko.SSHClient(); ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-                ssh.connect(ROVERS[rid], port=22, username="ws", password="REMOVED", timeout=4)
+                ssh.connect(ROVERS[rid], port=22, username=SSH_USER, password=SSH_PASS, timeout=4)
                 _, out, err = ssh.exec_command(f'cd /home/ws/ugv_rpi && /home/ws/ugv_rpi/ugv-env/bin/python3 -c "{remote_cmd}"', timeout=6)
                 txt = out.read().decode() + err.read().decode()
                 ssh.close()
@@ -274,7 +295,7 @@ class PlatoonControlApp:
             self.log("R3 Ready! Starting R2...")
 
             ssh2 = paramiko.SSHClient(); ssh2.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-            ssh2.connect(ROVERS["R2"], port=22, username="ws", password="REMOVED", timeout=5)
+            ssh2.connect(ROVERS["R2"], port=22, username=SSH_USER, password=SSH_PASS, timeout=5)
             ch2 = ssh2.get_transport().open_session()
             ch2.exec_command(f"cd /home/ws/ugv_rpi && /home/ws/ugv_rpi/ugv-env/bin/python3 -u p4_distance_platoon.py R2 --initial-gap-m {igap} --target-gap-m {tgap}")
             r2_out = ""; r2_ok = False; t_w = time.time()
@@ -292,7 +313,7 @@ class PlatoonControlApp:
             self.log(f"R2 Ready! Launching R1 (--distance {dist})...")
 
             ssh1 = paramiko.SSHClient(); ssh1.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-            ssh1.connect(ROVERS["R1"], port=22, username="ws", password="REMOVED", timeout=5)
+            ssh1.connect(ROVERS["R1"], port=22, username=SSH_USER, password=SSH_PASS, timeout=5)
             _, out1, _ = ssh1.exec_command(f"cd /home/ws/ugv_rpi && /home/ws/ugv_rpi/ugv-env/bin/python3 -u p4_distance_platoon.py R1 --distance {dist}")
             self.log(out1.read().decode().strip())
 

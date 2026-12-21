@@ -13,6 +13,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "original_sim_code"))
+sys.path.insert(0, os.path.join(ROOT, "lab_kit", "original_sim_code"))   # reference simulation code lives in lab_kit/
 
 import platoonx_ctrl as P                      # noqa: E402
 from platoonx_ctrl import strategies as NS     # noqa: E402

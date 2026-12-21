@@ -72,6 +72,11 @@ class PlatoonParams:
     fallback_version: str = "v1"
     fallback_cfg: Optional[FallbackConfig] = None     # None -> FallbackConfig.sim()
     ss_cfg: Optional[SSCACCConfig] = None             # strategy "sscacc"; None -> SSCACCConfig.sim(a_min, a_max)
+    # 2026-12-07 (additive, default = previous behaviour): True = the LEADER grades its link only once it has heard its
+    # first follower. Before, "nothing heard yet" counted as a 10 s old message: the link EMA started near 10 s, the band
+    # stayed CRITICAL for ~4 s after the follower's first message, and the cap pulled the leader down to 0.75 x cruise at
+    # the start of every run (seen in all 42 P9NL runs: cap 0.165 -> 0.215 m/s from 1.7 to ~5 s after START).
+    leader_wait_first_msg: bool = False
 
 
 SIM_HMMWV = PlatoonParams()

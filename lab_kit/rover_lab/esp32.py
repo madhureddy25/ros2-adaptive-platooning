@@ -68,6 +68,7 @@ class ESP32Link:
         self._run = False
         self._th: Optional[threading.Thread] = None
         self.stats = dict(lines=0, t1001=0, bad=0, rx_err=0, tx=0, tx_err=0)
+        self.recorder = None                   # rawlog.RawRecorder while a run is logged: every rx / tx line
 
     # ------------------------------------------------------------------ lifecycle
     def start(self, wait_s: float = 2.0) -> bool:
@@ -130,8 +131,11 @@ class ESP32Link:
         except Exception:
             self.stats["bad"] += 1
             return
+        now = time.monotonic()
+        rec = self.recorder
+        if rec is not None and isinstance(d, dict):
+            rec.write({"tm": round(now, 4), "tw": round(time.time(), 4), "dir": "rx", "d": d})
         if isinstance(d, dict) and d.get("T") == 1001:
-            now = time.monotonic()
             with self._rlock:
                 self._latest, self._t_latest = d, now
             self._times.append(now)
@@ -158,6 +162,9 @@ class ESP32Link:
                 self._ser.write(data)
                 self._ser.flush()
                 self.stats["tx"] += 1
+                rec = self.recorder
+                if rec is not None:
+                    rec.write({"tm": round(time.monotonic(), 4), "tw": round(time.time(), 4), "dir": "tx", "d": cmd})
                 return True
             except Exception:
                 self.stats["tx_err"] += 1
