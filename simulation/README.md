@@ -14,7 +14,6 @@ Python 3.11 or 3.12 with numpy, scipy, matplotlib and pandas:
 
 ```bash
 cd simulation
-python paper_figures/verify_paper.py     # recomputes Tables 6 to 11: 215 values
 python paper_figures/figs_v2_a.py        # Figures 1, 2, 3, 5   -> paper_figures/figures/
 python paper_figures/figs_v2_b.py        # Figures 4, 6, 7, 8
 python paper_figures/figs_v2_c.py curved advisory   # Figures 9 and 11 (Figure 10, "rare", needs archive 2 of the Zenodo record)

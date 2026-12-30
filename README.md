@@ -90,7 +90,7 @@ Full-size vehicles are simulated with [Project Chrono](https://projectchrono.org
   <br><sub>Joining the platoon in highway traffic, in Project Chrono (sped up).</sub>
 </p>
 
-Code, stored results and the scripts behind these tables: [`simulation/`](simulation/README.md).
+Code, stored results and figure scripts: [`simulation/`](simulation/README.md).
 
 ## Hardware
 
@@ -148,12 +148,13 @@ git clone https://github.com/madhureddy25/ros2-adaptive-platooning.git
 cd ros2-adaptive-platooning
 ```
 
-**Check the simulation results.** No simulator needed:
+**Try the simulation code.** No simulator needed:
 
 ```bash
 cd simulation
 pip install numpy scipy matplotlib pandas
-python paper_figures/verify_paper.py       # recomputes 215 table values from the stored runs
+python parse_suite.py                      # rebuilds the scenario results from the stored logs
+python test_fallback3.py                   # tests the sensor fallback
 ```
 
 New Chrono runs need PyChrono 10.0.0; see [`simulation/README.md`](simulation/README.md).
