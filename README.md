@@ -14,7 +14,6 @@
   <a href="#simulation">Simulation</a> ·
   <a href="#hardware">Hardware</a> ·
   <a href="#quick-start">Quick start</a> ·
-  <a href="#known-limits">Known limits</a> ·
   <a href="#citation">Citation</a>
 </p>
 
@@ -198,16 +197,6 @@ python tests/test_lab_sil.py               # real rover program against simulate
 The GUIs in `gui/` also need `paramiko` and `websocket-client`. Rover logins are not stored in the current code. Copy `gui/rover_secrets.example.json` to `gui/rover_secrets.json` (ignored by git) and fill it in, or set `PLATOONX_SSH_USER`, `PLATOONX_SSH_PASS` and `PLATOONX_R3_TOKEN`.
 
 </details>
-
-## Known limits
-
-- **Scale.** Rover runs are indoors, a few metres long, at 0.22 m/s. They validate the control logic and its timing, not full-size vehicle dynamics.
-- **One access point.** All rover messages pass through one Wi-Fi access point. In software-in-the-loop, a network-wide outage during an election produced two leaders. Each rover still kept its distance by LiDAR, but cooperation was lost. A fix is designed, not yet built.
-- **No lateral control.** Rovers can drift sideways, by up to 27 cm while a rover was joining, towards the edge of the LiDAR's forward view.
-- **Lift detection.** Two of eight hand lifts were missed.
-- **Event-triggered V2V.** It has no margin for lost messages under the 0.6 s limit unless the longest silence is kept to 0.15 s.
-
-**Next:** the leader-election fix, direct rover-to-rover radio, lateral control, and longer and faster runs.
 
 ## Citation
 
