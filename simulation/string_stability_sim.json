@@ -1,0 +1,479 @@
+{
+ "phase1": [
+  {
+   "kind": "baseline",
+   "profile": "sine",
+   "w": 0.3,
+   "noise": 0.0,
+   "h": 0.5,
+   "l2_V1V2": 0.928,
+   "l2_V2V3": 0.898,
+   "min_gap_m": 14.21
+  },
+  {
+   "kind": "sscacc",
+   "profile": "sine",
+   "w": 0.3,
+   "noise": 0.0,
+   "h": 0.835,
+   "l2_V1V2": 0.981,
+   "l2_V2V3": 0.986,
+   "min_gap_m": 20.78
+  },
+  {
+   "kind": "baseline",
+   "profile": "sine",
+   "w": 0.6,
+   "noise": 0.0,
+   "h": 0.5,
+   "l2_V1V2": 0.898,
+   "l2_V2V3": 0.856,
+   "min_gap_m": 14.21
+  },
+  {
+   "kind": "sscacc",
+   "profile": "sine",
+   "w": 0.6,
+   "noise": 0.0,
+   "h": 0.835,
+   "l2_V1V2": 0.953,
+   "l2_V2V3": 0.979,
+   "min_gap_m": 20.78
+  },
+  {
+   "kind": "baseline",
+   "profile": "sine",
+   "w": 1.0,
+   "noise": 0.0,
+   "h": 0.5,
+   "l2_V1V2": 1.092,
+   "l2_V2V3": 0.905,
+   "min_gap_m": 14.21
+  },
+  {
+   "kind": "sscacc",
+   "profile": "sine",
+   "w": 1.0,
+   "noise": 0.0,
+   "h": 0.835,
+   "l2_V1V2": 0.921,
+   "l2_V2V3": 0.978,
+   "min_gap_m": 20.78
+  },
+  {
+   "kind": "baseline",
+   "profile": "sine",
+   "w": 1.5,
+   "noise": 0.0,
+   "h": 0.5,
+   "l2_V1V2": 1.133,
+   "l2_V2V3": 0.7,
+   "min_gap_m": 14.21
+  },
+  {
+   "kind": "sscacc",
+   "profile": "sine",
+   "w": 1.5,
+   "noise": 0.0,
+   "h": 0.835,
+   "l2_V1V2": 0.817,
+   "l2_V2V3": 0.878,
+   "min_gap_m": 20.78
+  },
+  {
+   "kind": "baseline",
+   "profile": "brake",
+   "w": null,
+   "noise": 0.0,
+   "h": 0.5,
+   "l2_V1V2": 0.969,
+   "l2_V2V3": 0.898,
+   "min_gap_m": 9.81
+  },
+  {
+   "kind": "sscacc",
+   "profile": "brake",
+   "w": null,
+   "noise": 0.0,
+   "h": 0.835,
+   "l2_V1V2": 0.951,
+   "l2_V2V3": 0.984,
+   "min_gap_m": 13.59
+  },
+  {
+   "kind": "baseline",
+   "profile": "sine",
+   "w": 0.6,
+   "noise": 0.3,
+   "h": 0.5,
+   "l2_V1V2": 0.922,
+   "l2_V2V3": 0.859,
+   "min_gap_m": 14.18
+  },
+  {
+   "kind": "sscacc",
+   "profile": "sine",
+   "w": 0.6,
+   "noise": 0.3,
+   "h": 0.835,
+   "l2_V1V2": 0.947,
+   "l2_V2V3": 0.985,
+   "min_gap_m": 20.63
+  }
+ ],
+ "phase2_rows": [
+  {
+   "fleet": "homog",
+   "strategy": "baseline",
+   "adaptive_h": true,
+   "w": 0.3,
+   "pair_l2": [
+    0.898,
+    0.914,
+    0.941,
+    0.991,
+    1.032
+   ],
+   "max_l2": 1.032,
+   "collision": false,
+   "pairs": [
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV"
+   ]
+  },
+  {
+   "fleet": "homog",
+   "strategy": "baseline",
+   "adaptive_h": true,
+   "w": 0.6,
+   "pair_l2": [
+    0.854,
+    0.863,
+    0.878,
+    0.913,
+    0.937
+   ],
+   "max_l2": 0.937,
+   "collision": false,
+   "pairs": [
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV"
+   ]
+  },
+  {
+   "fleet": "homog",
+   "strategy": "baseline",
+   "adaptive_h": true,
+   "w": 1.0,
+   "pair_l2": [
+    1.075,
+    1.08,
+    1.078,
+    1.08,
+    1.083
+   ],
+   "max_l2": 1.083,
+   "collision": false,
+   "pairs": [
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV"
+   ]
+  },
+  {
+   "fleet": "homog",
+   "strategy": "baseline",
+   "adaptive_h": true,
+   "w": 1.5,
+   "pair_l2": [
+    1.203,
+    1.209,
+    1.19,
+    1.13,
+    1.099
+   ],
+   "max_l2": 1.209,
+   "collision": false,
+   "pairs": [
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV"
+   ]
+  },
+  {
+   "fleet": "homog",
+   "strategy": "baseline",
+   "adaptive_h": false,
+   "w": 0.3,
+   "pair_l2": [
+    0.925,
+    0.926,
+    0.925,
+    0.926,
+    0.926
+   ],
+   "max_l2": 0.926,
+   "collision": false,
+   "pairs": [
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV"
+   ]
+  },
+  {
+   "fleet": "homog",
+   "strategy": "baseline",
+   "adaptive_h": false,
+   "w": 0.6,
+   "pair_l2": [
+    0.926,
+    0.927,
+    0.927,
+    0.927,
+    0.927
+   ],
+   "max_l2": 0.927,
+   "collision": false,
+   "pairs": [
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV"
+   ]
+  },
+  {
+   "fleet": "homog",
+   "strategy": "baseline",
+   "adaptive_h": false,
+   "w": 1.0,
+   "pair_l2": [
+    1.156,
+    1.157,
+    1.157,
+    1.157,
+    1.154
+   ],
+   "max_l2": 1.157,
+   "collision": false,
+   "pairs": [
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV"
+   ]
+  },
+  {
+   "fleet": "homog",
+   "strategy": "baseline",
+   "adaptive_h": false,
+   "w": 1.5,
+   "pair_l2": [
+    1.228,
+    1.227,
+    1.193,
+    1.127,
+    1.097
+   ],
+   "max_l2": 1.228,
+   "collision": false,
+   "pairs": [
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV"
+   ]
+  },
+  {
+   "fleet": "homog",
+   "strategy": "sscacc",
+   "adaptive_h": true,
+   "w": 0.3,
+   "pair_l2": [
+    0.973,
+    0.976,
+    0.973,
+    0.977,
+    0.983
+   ],
+   "max_l2": 0.983,
+   "collision": false,
+   "pairs": [
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV"
+   ]
+  },
+  {
+   "fleet": "homog",
+   "strategy": "sscacc",
+   "adaptive_h": true,
+   "w": 0.6,
+   "pair_l2": [
+    0.922,
+    0.921,
+    0.921,
+    0.923,
+    0.932
+   ],
+   "max_l2": 0.932,
+   "collision": false,
+   "pairs": [
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV"
+   ]
+  },
+  {
+   "fleet": "homog",
+   "strategy": "sscacc",
+   "adaptive_h": true,
+   "w": 1.0,
+   "pair_l2": [
+    0.812,
+    0.817,
+    0.82,
+    0.823,
+    0.82
+   ],
+   "max_l2": 0.823,
+   "collision": false,
+   "pairs": [
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV"
+   ]
+  },
+  {
+   "fleet": "homog",
+   "strategy": "sscacc",
+   "adaptive_h": true,
+   "w": 1.5,
+   "pair_l2": [
+    0.686,
+    0.689,
+    0.699,
+    0.7,
+    0.72
+   ],
+   "max_l2": 0.72,
+   "collision": false,
+   "pairs": [
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV"
+   ]
+  },
+  {
+   "fleet": "homog",
+   "strategy": "sscacc",
+   "adaptive_h": false,
+   "w": 0.3,
+   "pair_l2": [
+    0.988,
+    0.987,
+    0.988,
+    0.989,
+    0.99
+   ],
+   "max_l2": 0.99,
+   "collision": false,
+   "pairs": [
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV"
+   ]
+  },
+  {
+   "fleet": "homog",
+   "strategy": "sscacc",
+   "adaptive_h": false,
+   "w": 0.6,
+   "pair_l2": [
+    0.959,
+    0.957,
+    0.956,
+    0.955,
+    0.956
+   ],
+   "max_l2": 0.959,
+   "collision": false,
+   "pairs": [
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV"
+   ]
+  },
+  {
+   "fleet": "homog",
+   "strategy": "sscacc",
+   "adaptive_h": false,
+   "w": 1.0,
+   "pair_l2": [
+    0.892,
+    0.893,
+    0.897,
+    0.898,
+    0.895
+   ],
+   "max_l2": 0.898,
+   "collision": false,
+   "pairs": [
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV"
+   ]
+  },
+  {
+   "fleet": "homog",
+   "strategy": "sscacc",
+   "adaptive_h": false,
+   "w": 1.5,
+   "pair_l2": [
+    0.803,
+    0.801,
+    0.804,
+    0.804,
+    0.802
+   ],
+   "max_l2": 0.804,
+   "collision": false,
+   "pairs": [
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV",
+    "HMMWV->HMMWV"
+   ]
+  }
+ ],
+ "note_fleet": "Phase 2: the platoon is six identical HMMWVs."
+}

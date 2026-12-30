@@ -1,0 +1,76 @@
+{
+  "name": "CCP - continuous comms-state time-gap policy (item 4)",
+  "kind": "linear",
+  "hidden": 0,
+  "theta": [
+    -0.969946368887933,
+    -1.9961893947134477,
+    -0.10673773252437871,
+    -0.45646262058518483,
+    0.0005642503554512401,
+    -0.018776467093081062,
+    -8.117039851282028
+  ],
+  "features": [
+    "age_mean",
+    "age_peak",
+    "age_std",
+    "arrival_gap"
+  ],
+  "norm_mu": [
+    0.15,
+    0.22,
+    0.03,
+    0.12
+  ],
+  "norm_sd": [
+    0.1,
+    0.15,
+    0.04,
+    0.1
+  ],
+  "h0": 0.5,
+  "hmax": 1.2,
+  "span": 0.34671421479334,
+  "rate_up": 0.2,
+  "rate_dn": 0.02005369790095618,
+  "feature_tau_s": 1.0,
+  "peak_window_s": 1.0,
+  "formula": "h* = h0 + span*sigmoid(z); z = theta[0] + sum_i softplus(theta[1+i])*clip((f_i-mu_i)/sd_i,-4,4); span = (hmax-h0)*sigmoid(theta[-2]); rate_dn = 0.02 + 0.18*sigmoid(theta[-1])",
+  "weights_normalised": {
+    "bias": -0.969946368887933,
+    "age_mean": 0.1273830093564091,
+    "age_peak": 0.6412017567165332,
+    "age_std": 0.49073761777834746,
+    "arrival_gap": 0.6934293455349784
+  },
+  "rate_limit": "h follows h* at <= rate_up (opening) / rate_dn (closing) s/s",
+  "trained": {
+    "generations": 110,
+    "population": 10,
+    "episodes_per_generation": 96,
+    "episodes_total": 10560,
+    "final_sigma": 0.4892740952079752,
+    "cost": "ccp_twin.parity_cost",
+    "weights": {
+      "w_rms": 1.0,
+      "w_h": 2.0,
+      "w_jerk": 0.05,
+      "w_tit": 5.0,
+      "w_gap": 1.0,
+      "w_ss": 10.0,
+      "collision": 1000.0
+    },
+    "reference_link": {
+      "delay_s": 0.1,
+      "loss": 0.05,
+      "rate_hz": 500.0
+    },
+    "plant": {
+      "ou_sigma": 0.0,
+      "ou_tau": 1.0,
+      "lag_tau": "U(0.30, 0.45) s"
+    },
+    "date": "2026-11-29 09:12"
+  }
+}

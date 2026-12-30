@@ -1,0 +1,83 @@
+{
+  "collision": false,
+  "t_collision": null,
+  "min_gap_m": [
+    null,
+    4.14,
+    4.03,
+    4.0,
+    4.0,
+    4.0
+  ],
+  "max_lat_err_m": [
+    0.208,
+    0.205,
+    0.207,
+    0.211,
+    0.215,
+    0.219
+  ],
+  "rms_spacing_err_m": [
+    null,
+    1.101,
+    1.091,
+    1.087,
+    1.103,
+    1.16
+  ],
+  "max_lat_acc": [
+    2.0,
+    1.98,
+    1.98,
+    2.0,
+    2.0,
+    2.0
+  ],
+  "max_h_s": [
+    null,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2
+  ],
+  "acc_fallback_s": [
+    0.0,
+    3.19,
+    3.19,
+    3.19,
+    3.19,
+    3.19
+  ],
+  "guard_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "stuck": null,
+  "distance_m": 639.9,
+  "sim_time_s": 88.47,
+  "end": "end of road",
+  "road": {
+    "name": "hairpins (lane 1, right-hand)",
+    "source": "builtin",
+    "length_m": 730.5,
+    "closed": false,
+    "min_radius_m": 26.2,
+    "total_turning_deg": 450.0,
+    "lanes": "1+1",
+    "traffic": "right"
+  },
+  "fleet": [
+    "HMMWV",
+    "HMMWV",
+    "HMMWV",
+    "HMMWV",
+    "HMMWV",
+    "HMMWV"
+  ],
+  "wall_s": 17.5
+}

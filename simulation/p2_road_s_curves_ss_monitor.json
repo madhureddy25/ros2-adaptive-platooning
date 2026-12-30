@@ -1,0 +1,56 @@
+{
+  "scenario": "Phase 2 s_curves Chrono [sscacc]",
+  "t_settle_s": 35.0,
+  "pairs": [
+    {
+      "pair": "L:HMMWV->F1:HMMWV",
+      "seconds": 48.1,
+      "l2_ratio": 0.863,
+      "peak_ratio": 0.949,
+      "a_rms_ahead": 0.303,
+      "a_rms_behind": 0.261,
+      "meaningful": true,
+      "verdict": "attenuates"
+    },
+    {
+      "pair": "F1:HMMWV->F2:HMMWV",
+      "seconds": 48.1,
+      "l2_ratio": 0.832,
+      "peak_ratio": 0.871,
+      "a_rms_ahead": 0.261,
+      "a_rms_behind": 0.217,
+      "meaningful": true,
+      "verdict": "attenuates"
+    },
+    {
+      "pair": "F2:HMMWV->F3:HMMWV",
+      "seconds": 48.1,
+      "l2_ratio": 0.789,
+      "peak_ratio": 0.859,
+      "a_rms_ahead": 0.217,
+      "a_rms_behind": 0.172,
+      "meaningful": true,
+      "verdict": "attenuates"
+    },
+    {
+      "pair": "F3:HMMWV->F4:HMMWV",
+      "seconds": 48.1,
+      "l2_ratio": 0.734,
+      "peak_ratio": 0.897,
+      "a_rms_ahead": 0.172,
+      "a_rms_behind": 0.126,
+      "meaningful": true,
+      "verdict": "attenuates"
+    },
+    {
+      "pair": "F4:HMMWV->F5:HMMWV",
+      "seconds": 48.1,
+      "l2_ratio": 0.706,
+      "peak_ratio": 0.765,
+      "a_rms_ahead": 0.126,
+      "a_rms_behind": 0.089,
+      "meaningful": true,
+      "verdict": "attenuates"
+    }
+  ]
+}

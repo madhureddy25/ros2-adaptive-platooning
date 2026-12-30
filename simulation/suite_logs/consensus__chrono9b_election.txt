@@ -1,0 +1,36 @@
+==============================================================================================
+  CHRONO-9B  LEADER-ELECTION / PROMOTION on Chrono (frozen M5 TopologySupervisor)
+==============================================================================================
+[viz] desert texture=rock.jpg   road texture=concrete.jpg
+  controller strategy: consensus
+[INFO] platoon cruise 15 m/s. Leader V1 COMMS-DROPS at t=20s (heartbeat+V2V off, vehicle keeps moving).
+[INFO] frozen M5 TopologySupervisor.evaluate() @ 20 Hz; dropout after >=3 missed beats (0.15s).
+
+  t= 20.0  *** V1 comms lost (heartbeat + V2V off) ***
+  t= 20.1  M5: LEADER_DROPOUT V1 (missed >=3 beats, latency 0.15s)
+           -> new leader V2
+           V2: follower->leader  idx0  PURE_PURSUIT  target=None
+           V3: follower->follower  idx1  CACC  target=2
+           rationale: Leader 1 dropped (missed 3 heartbeats). Elected new leader 2 (original position_index 1).
+
+==============================================================================================
+  CHRONO-9B RESULT
+==============================================================================================
+  TIMELINE:
+    t= 20.0s  Leader V1 COMMS LOST (heartbeat + V2V frozen; vehicle continues)
+    t= 20.1s  PROMOTE V2 to leader (PURE_PURSUIT); V3 CACC->V2
+  ------------------------------------------------------------------------------------------
+  promotion latency (comms-loss->plan): 0.15 s
+  new leader: V2   V2 mode=PURE_PURSUIT  V3 target=V2
+  final speeds: V2=14.99 m/s, V3=15.00 m/s (target 15)  -> platoon continues
+  min gap V2-V3 after event: 16.10 m  (veh len 4.6 m)
+  correct promotion: OK   no collision: OK
+  CHRONO-9B VERDICT: PASS
+  NOTE: frozen M5 TopologySupervisor detected leader comms-dropout from Chrono heartbeat
+        timing and promoted V2 (CACC->PURE_PURSUIT); V3 re-targets V2. Plan applied, never
+        hardcoded. Comms-dropout (V1 keeps moving) is M5's design case -> safe. A physical
+        leader-STOP would need obstacle-aware braking (out of M5 scope) -- see 9A boundary.
+==============================================================================================
+  time-series CSV: chrono9b_election.csv
+[agent_trace] wrote 2 events -> CHRONO-9B_agent_trace.jsonl + .html
+

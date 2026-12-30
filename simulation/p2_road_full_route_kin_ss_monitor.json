@@ -1,0 +1,56 @@
+{
+  "scenario": "Phase 2 full_route kinematic [baseline]",
+  "t_settle_s": 35.0,
+  "pairs": [
+    {
+      "pair": "L:HMMWV->F1:HMMWV",
+      "seconds": 294.8,
+      "l2_ratio": 0.979,
+      "peak_ratio": 0.984,
+      "a_rms_ahead": 0.472,
+      "a_rms_behind": 0.462,
+      "meaningful": true,
+      "verdict": "attenuates"
+    },
+    {
+      "pair": "F1:HMMWV->F2:HMMWV",
+      "seconds": 294.8,
+      "l2_ratio": 1.017,
+      "peak_ratio": 1.016,
+      "a_rms_ahead": 0.462,
+      "a_rms_behind": 0.469,
+      "meaningful": true,
+      "verdict": "neutral (<5 %)"
+    },
+    {
+      "pair": "F2:HMMWV->F3:HMMWV",
+      "seconds": 294.8,
+      "l2_ratio": 1.051,
+      "peak_ratio": 1.02,
+      "a_rms_ahead": 0.469,
+      "a_rms_behind": 0.493,
+      "meaningful": true,
+      "verdict": "AMPLIFIES"
+    },
+    {
+      "pair": "F3:HMMWV->F4:HMMWV",
+      "seconds": 294.8,
+      "l2_ratio": 1.078,
+      "peak_ratio": 1.146,
+      "a_rms_ahead": 0.493,
+      "a_rms_behind": 0.532,
+      "meaningful": true,
+      "verdict": "AMPLIFIES"
+    },
+    {
+      "pair": "F4:HMMWV->F5:HMMWV",
+      "seconds": 294.8,
+      "l2_ratio": 1.107,
+      "peak_ratio": 1.175,
+      "a_rms_ahead": 0.532,
+      "a_rms_behind": 0.589,
+      "meaningful": true,
+      "verdict": "AMPLIFIES"
+    }
+  ]
+}

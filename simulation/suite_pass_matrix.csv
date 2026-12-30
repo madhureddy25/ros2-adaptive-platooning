@@ -1,0 +1,9 @@
+scenario,baseline,dmpc,consensus,event,ftc,marl
+chrono9b_election,PASS,PASS,PASS,PASS,PASS,PASS
+chrono_nine_d_rejoin,PASS,PASS,PASS,PASS,PASS,PASS
+chrono_eleven_combined,PASS,PASS,PASS,PASS,PASS,PASS
+chrono_a_degradation,PASS,PASS,PASS,PASS,PASS,PASS
+chrono_b_cascade,PASS,PASS,PASS,PASS,PASS,PASS
+chrono_c_flapping,PASS,PASS,PASS,PASS,PASS,PASS
+chrono_twelve_a_traffic,PASS,PASS,PASS,PASS,PASS,PASS
+chrono_twelve_b_traffic,PASS,PASS,PASS,PASS,PASS,PASS

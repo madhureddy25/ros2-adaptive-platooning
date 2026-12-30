@@ -1,0 +1,8 @@
+# Optional dependencies for the FULL harness (v0.2+). The v0.1 core + selftest run
+# WITHOUT any of these, using built-in deterministic fallbacks.
+#
+# These are the same stacks Phase-1 already uses; pin to your existing versions.
+litellm>=1.0            # Nemotron (or any model) access; reads NEMOTRON_API_KEY from env
+langgraph>=0.2          # real PlatoonSupervisor (M4) orchestration
+chromadb>=0.5           # M3 RAG vector store (KnowledgeBase)
+crewai>=0.5             # multi-agent advisory crew (M5.3b), used from v0.3

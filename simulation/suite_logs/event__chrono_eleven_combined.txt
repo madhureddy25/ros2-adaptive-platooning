@@ -1,0 +1,62 @@
+================================================================================================
+  CHRONO-11  SINGLE COMBINED RUN  (M2 + M5 election + rejoin + M4 lift + M3 RAG + M5.3b advisory)
+================================================================================================
+[viz] desert texture=rock.jpg   road texture=concrete.jpg
+  controller strategy: event
+[INFO] RAG knowledge base loaded (src.rag.knowledge_base); 343894 chunks -> M3 evidence ON
+[INFO] regime 3.0 m/s (AMR). Phases: form-up -> M5 dropout@10s -> rejoin (comms back @15s) -> M4 lift (>= 38s, after rejoin).
+[INFO] all decisions from frozen M4/M5/M5.3b + additive rejoin; plans applied, never hardcoded.
+
+  t= 10.0  *** V1 comms lost (detaching to lane y=-6.0) ***
+  t= 10.2  M5: LEADER_DROPOUT V1 (latency 0.15s) -> new leader V2
+           V2: follower->leader idx0 PURE_PURSUIT target=None
+           V3: follower->follower idx1 CACC target=2
+  t= 15.0  *** V1 comms resumed (rejoin candidate) ***
+  t= 15.0  REJOIN: V1 present, holding merge (Vehicle 1 present but not yet >= 6.0 m behind tail V3; hold merge.)
+  t= 24.9  REJOIN: V1 re-admitted at tail idx2, CACC target V3
+  t= 38.0  *** LIFT injected on V3 (middle follower) ***  [label SUPPRESSED -> M4 detects from Chrono kinematics]
+  t= 38.1  M4: LIFT_FAULT on V3 (platoon rank 2) (latency 0.10s)
+           action -> V3 (rank 2): EMERGENCY_STOP
+           action -> V1 (rank 3): SWITCH_CACC_TO_ACC
+           M3 RAG retrieved 3 evidence chunk(s):
+           rationale: Lift fault confirmed on vehicle 2. Emergency stop issued to vehicle 2. Follower vehicle 3 switched to ACC.
+
+================================================================================================
+  CHRONO-11 COMBINED RESULT
+================================================================================================
+  TIMELINE:
+    t= 10.0s  M5 phase: V1 comms LOST -> detach/lane-change/limp
+    t= 10.2s  M5 promote V2; V3 CACC target V2
+    t= 15.0s  rejoin phase: V1 comms RESUME -> rejoin candidate
+    t= 15.0s  rejoin held: V1 not yet clear behind tail
+    t= 24.9s  rejoin V1 as tail follower idx2 CACC target V3
+    t= 38.0s  M4 phase: LIFT injected on V3 (label SUPPRESSED -> M4 detects from Chrono kinematics)
+    t= 38.1s  M4 DETECT LIFT V3; actions=[(3, 'EMERGENCY_STOP'), (1, 'SWITCH_CACC_TO_ACC')]; RAG=3
+  --------------------------------------------------------------------------------------------
+  [M2] platoon formed and cruised at 3.0 m/s (frozen V2V + CACC)
+  [M5] leader election: OK  (promote latency 0.15s, new leader V2)
+  [rejoin] V1 re-entry: OK  (latency 9.90s)
+  [M4] lift detect+recover: OK  (detect latency 0.10s, lifted V3, emergency=[3], acc=[1])
+  [M3] RAG evidence into decision: 3 chunk(s) (grounded)
+  final order (front->back): V2->V3->V1
+  min SAME-LANE gap over whole run: 8.48 m (veh len 4.6 m)
+  no collision: OK
+  --------------------------------------------------------------------------------------------
+  [M5.3b] DiagnosticCrew advisory (explains the M4 decision; NEVER overrides):
+    generated_by: crewai-llm   RAG citations: 3
+    proposed_plan (platoon-rank IDs, as M4 sees them): ['vehicle 2 -> EMERGENCY_STOP', 'vehicle 3 -> SWITCH_CACC_TO_ACC']
+    proposed_plan (REAL vehicle IDs): ['V3 -> EMERGENCY_STOP', 'V1 -> SWITCH_CACC_TO_ACC']
+    SAFETY INVARIANT (advisory == M4 plan, rank frame): OK
+    NOTE: advisory speaks in platoon-rank IDs (rank1=leader,2,3); rank2=V3, rank3=V1 here.
+  --------------------------------------------------------------------------------------------
+  CHRONO-11 VERDICT: PASS
+  NOTE: one run, one loop, same 3 vehicles. M2 drove the platoon; FROZEN M5 elected the new
+        leader; the ADDITIVE deterministic rejoin supervisor re-admitted V1 at the tail;
+        FROZEN M4 detected the lift from Chrono kinematics and recovered; M3 grounded it in
+        RAG; FROZEN M5.3b explained it without changing the plan. All decisions came from the
+        modules -- Chrono supplied only physics/heartbeats/positions.
+================================================================================================
+  time-series CSV: chrono11_combined_PASS.csv
+[agent_trace] wrote 7 events -> CHRONO-11_agent_trace.jsonl + .html
+
+

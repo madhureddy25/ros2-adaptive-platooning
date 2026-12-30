@@ -1,0 +1,40 @@
+==============================================================================================
+  SCENARIO-EMV  EMERGENCY-VEHICLE PRIORITY (ambulance preemption) on Chrono
+  detection: V2V beacon (primary)   strategy: baseline
+==============================================================================================
+  [strategy] baseline
+[INFO] platoon cruise 15 m/s; EMV (id 99) approaches from rear at 25 m/s, 70 m behind. Yield = move over 4.0 m + slow to 8 m/s.
+
+  t=  0.0s  [CRUISE ] EMV d_behind=  70.0m  y(V1,V2,V3)=(+0.0,+0.0,+0.0)  min2D= 70.0m  v1=-0.0 vemv=-0.0
+  t=  3.0s  [CRUISE ] EMV d_behind=  68.4m  y(V1,V2,V3)=(+0.0,+0.0,+0.0)  min2D= 68.4m  v1= 2.8 vemv= 4.4
+  t=  4.6s  *** EMV DETECTED via beacon (d=  64 m) -> YIELD: move over + slow ***
+  t=  6.0s  [PREEMPT] EMV d_behind=  58.6m  y(V1,V2,V3)=(-1.5,-1.3,-1.2)  min2D= 58.6m  v1= 8.1 vemv=10.5
+  t=  9.0s  [PREEMPT] EMV d_behind=  36.3m  y(V1,V2,V3)=(-4.0,-4.1,-4.3)  min2D= 36.5m  v1= 7.4 vemv=15.1
+  t= 12.0s  [PREEMPT] EMV d_behind=   8.7m  y(V1,V2,V3)=(-4.0,-4.0,-4.0)  min2D=  9.5m  v1= 7.9 vemv=18.1
+  t= 15.0s  [PREEMPT] EMV d_behind= -24.2m  y(V1,V2,V3)=(-4.0,-4.0,-4.0)  min2D=  4.0m  v1= 7.9 vemv=19.3
+  t= 16.3s  EMV has PASSED the platoon -> RE-FORM (return to lane + cruise)
+  t= 18.0s  [REFORM ] EMV d_behind= -58.1m  y(V1,V2,V3)=(-1.4,-1.4,-1.5)  min2D=  4.0m  v1=10.4 vemv=19.9
+  t= 19.5s  platoon RE-FORMED (back in lane at cruise)
+  t= 21.0s  [CRUISE2] EMV d_behind= -83.8m  y(V1,V2,V3)=(+0.1,-0.0,-0.0)  min2D=  4.0m  v1=14.6 vemv=20.2
+  t= 24.0s  [CRUISE2] EMV d_behind=-102.5m  y(V1,V2,V3)=(+0.0,+0.0,+0.0)  min2D=  4.0m  v1=15.0 vemv=20.2
+  t= 27.0s  [CRUISE2] EMV d_behind=-119.1m  y(V1,V2,V3)=(-0.0,-0.0,-0.0)  min2D=  4.0m  v1=15.0 vemv=20.2
+  t= 30.0s  [CRUISE2] EMV d_behind=-134.8m  y(V1,V2,V3)=(+0.0,+0.0,-0.0)  min2D=  4.0m  v1=15.0 vemv=20.2
+  t= 33.0s  [CRUISE2] EMV d_behind=-150.3m  y(V1,V2,V3)=(-0.0,+0.0,+0.0)  min2D=  4.0m  v1=15.0 vemv=20.2
+
+==============================================================================================
+  SCENARIO-EMV  RESULT (emergency-vehicle preemption)
+==============================================================================================
+  detection: YES at t=4.6s   (beacon ON)
+  lane cleared before EMV reached the tail: YES
+  EMV passed: YES at t=16.3s
+  platoon re-formed: YES at t=19.5s
+  min 2-D separation EMV<->platoon: 4.00 m  (collision < 2.6 m)
+  min inter-vehicle gap: 8.51 m  (veh len 4.6 m)
+  detection latency 4.6s | clear time 11.7s | re-form time 3.2s
+  SCENARIO-EMV VERDICT: PASS
+  NOTE: emergency priority overrides tight platooning (yield: move over + slow) but never the
+        deterministic safety constraint -- the yield is clamped so inter-vehicle and EMV gaps stay safe.
+==============================================================================================
+  time-series CSV: chrono_emv_preempt.csv
+[agent_trace] wrote 0 events -> SCENARIO-EMV-PREEMPT_agent_trace.jsonl + .html
+

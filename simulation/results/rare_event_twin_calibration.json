@@ -1,0 +1,100 @@
+{
+ "ccp/acc": {
+  "n": 30,
+  "chrono_collisions": 0,
+  "twin_collisions": 0,
+  "agree": 30,
+  "worst_chrono": 10.485477781841007,
+  "worst_twin": 10.336875527172902,
+  "median_diff": 0.8511035895659234,
+  "p95_diff": 1.4557258686613963,
+  "max_diff": 1.4978494353290444,
+  "min_diff": -1.557658717484287
+ },
+ "ccp/acc2": {
+  "n": 30,
+  "chrono_collisions": 0,
+  "twin_collisions": 0,
+  "agree": 30,
+  "worst_chrono": 10.485477781841007,
+  "worst_twin": 10.90369160803001,
+  "median_diff": 1.1562597485307151,
+  "p95_diff": 1.4428866560450657,
+  "max_diff": 1.4542744218552741,
+  "min_diff": -0.14445273128069402
+ },
+ "ccp/acc3": {
+  "n": 30,
+  "chrono_collisions": 0,
+  "twin_collisions": 0,
+  "agree": 30,
+  "worst_chrono": 10.485477781841007,
+  "worst_twin": 10.90369160803001,
+  "median_diff": 1.1540066038785426,
+  "p95_diff": 1.4417491047779947,
+  "max_diff": 1.4542744218552741,
+  "min_diff": -0.14445273128069402
+ },
+ "ccp/none": {
+  "n": 30,
+  "chrono_collisions": 3,
+  "twin_collisions": 3,
+  "agree": 30,
+  "worst_chrono": -8.214862501212997,
+  "worst_twin": -10.363669324706825,
+  "median_diff": -0.34800051421194667,
+  "p95_diff": 3.222214579981628,
+  "max_diff": 4.575290636234058,
+  "min_diff": -4.603459908219236
+ },
+ "law/acc": {
+  "n": 30,
+  "chrono_collisions": 0,
+  "twin_collisions": 0,
+  "agree": 30,
+  "worst_chrono": 13.777594739714539,
+  "worst_twin": 13.411763200588576,
+  "median_diff": 0.32473252883840953,
+  "p95_diff": 0.6598334614601128,
+  "max_diff": 0.686890814313756,
+  "min_diff": -0.5447242161915256
+ },
+ "law/acc2": {
+  "n": 30,
+  "chrono_collisions": 0,
+  "twin_collisions": 0,
+  "agree": 30,
+  "worst_chrono": 13.777594739714539,
+  "worst_twin": 13.516292161040178,
+  "median_diff": 0.36655153629828874,
+  "p95_diff": 0.6276910805176783,
+  "max_diff": 0.6694154257306764,
+  "min_diff": -0.5119713959555838
+ },
+ "law/acc3": {
+  "n": 30,
+  "chrono_collisions": 0,
+  "twin_collisions": 0,
+  "agree": 30,
+  "worst_chrono": 13.777594739714539,
+  "worst_twin": 13.516292161040178,
+  "median_diff": 0.3709824980871872,
+  "p95_diff": 0.666463808301141,
+  "max_diff": 0.6913806343678743,
+  "min_diff": -0.5119713959555838
+ },
+ "law/none": {
+  "n": 30,
+  "chrono_collisions": 2,
+  "twin_collisions": 1,
+  "agree": 29,
+  "worst_chrono": -2.447317115373016,
+  "worst_twin": -4.4181626340872295,
+  "median_diff": -0.4818041166122953,
+  "p95_diff": 2.7424296879279195,
+  "max_diff": 3.976121771720045,
+  "min_diff": -4.526657685703297
+ },
+ "delta_m": 1.5,
+ "note": "delta = largest twin-minus-Chrono minimum clear gap over the runs WITH a fallback, rounded up to 0.5 m; a twin run counts as safe only if its minimum clear gap exceeds delta"
+}

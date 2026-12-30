@@ -1,0 +1,11 @@
+source,arm,policy,seed,L,dV,off,b0,link,tau0,tau1,tau2,gbrk0,gbrk1,gbrk2,twin_spread_min_clear,twin_identified_min_clear,twin_identified_collision,chrono_min_clear,chrono_collision,chrono_min_ttc,chrono_frac_fb,twin_minus_chrono
+rare_event_twin_acc3_law_nominal_summary.json,acc3,law,21085109,1.5266,8.2774,0.081,31.04,moderate,0.0627,0.0811,0.0932,1.7466,1.7315,1.5154,5.102,5.187,False,7.596,False,3.8349382040821935,0.025864812036910767,-2.409
+rare_event_twin_acc3_law_nominal_summary.json,acc3,law,20876459,0.3962,10.452,-0.101,32.03,moderate,0.1388,0.0505,0.0826,1.7227,1.481,1.5046,5.184,5.532,False,7.601,False,3.40330863242092,0.011818719032683304,-2.069
+rare_event_twin_acc3_law_nominal_summary.json,acc3,law,20061854,0.7988,3.0607,-0.541,42.31,moderate,0.0432,0.1332,0.0993,1.7309,1.6564,1.4326,5.556,5.745,False,8.367,False,4.155753800663812,0.0,-2.622
+rare_event_twin_acc3_law_nominal_summary.json,acc3,law,21679869,3.3611,2.817,-0.494,32.12,moderate,0.0537,0.1372,0.1089,1.751,1.6192,1.649,5.598,5.579,False,8.14,False,3.8178264355142217,0.06773035137960816,-2.561
+rare_event_twin_acc3_law_nominal_summary.json,acc3,law,22310429,1.882,1.5906,0.986,40.06,moderate,0.1214,0.1166,0.0874,1.7388,1.4364,1.7205,5.622,6.051,False,8.266,False,4.318744546102496,0.03454702486476658,-2.216
+rare_event_twin_acc3_law_nominal_summary.json,acc3,law,21976339,0.8371,6.1391,1.905,41.71,moderate,0.0788,0.0767,0.1228,1.6662,1.5047,1.7399,5.686,6.559,False,8.509,False,4.639300132438,0.0,-1.95
+rare_event_twin_acc3_law_nominal_summary.json,acc3,law,20015879,3.2208,5.1488,1.984,43.11,moderate,0.1197,0.0738,0.1436,1.7567,1.5937,1.4746,5.74,5.838,False,7.526,False,4.104957078016673,0.06454838856311651,-1.688
+rare_event_twin_acc3_law_nominal_summary.json,acc3,law,22400764,2.2646,19.5155,-0.771,46.92,moderate,0.0583,0.0598,0.056,1.6749,1.4033,1.7498,5.777,7.141,False,5.999,False,2.7674196700718596,0.05318423564707487,1.142
+rare_event_twin_acc3_law_nominal_summary.json,acc3,law,20257809,1.4114,4.5757,0.51,30.89,moderate,0.0889,0.139,0.0851,1.7311,1.4558,1.6279,5.802,6.144,False,8.629,False,4.578148375693599,0.02359198145370244,-2.485
+rare_event_twin_acc3_law_nominal_summary.json,acc3,law,20609944,0.5398,6.4643,0.449,37.07,moderate,0.0366,0.1329,0.0693,1.6957,1.7846,1.6507,5.808,5.692,False,7.998,False,4.138721705656471,0.0,-2.305

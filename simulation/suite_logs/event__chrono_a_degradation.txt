@@ -1,0 +1,34 @@
+==============================================================================================
+  SCENARIO-A  LIVE DEGRADATION SWEEP on Chrono (adaptive time-gap vs rising info-age)
+==============================================================================================
+[viz] desert texture=rock.jpg   road texture=concrete.jpg
+  [strategy] event
+[INFO] platoon cruise 15 m/s. Channel DEGRADES t=8->38s: delay 50->350ms, loss 2->45%.
+[INFO] adaptive law h=clip(H0+7*(infoAge-100ms),[0.5,1.2]s) on FROZEN CACC; peak-override@250ms. Watch h grow as info-age rises.
+
+  t= 10.0s  delay=   70ms loss=   5%  infoAge V2=  70ms V3=  70ms  ->  h2=0.50s h3=0.50s
+  t= 15.0s  delay=  120ms loss=  12%  infoAge V2= 120ms V3= 120ms  ->  h2=0.58s h3=0.58s
+  t= 20.0s  delay=  170ms loss=  19%  infoAge V2= 172ms V3= 172ms  ->  h2=0.93s h3=0.93s
+  t= 25.0s  delay=  220ms loss=  26%  infoAge V2= 222ms V3= 222ms  ->  h2=1.20s h3=1.20s
+  t= 30.0s  delay=  270ms loss=  34%  infoAge V2= 278ms V3= 272ms  ->  h2=1.20s h3=1.20s
+  t= 35.0s  delay=  320ms loss=  41%  infoAge V2= 320ms V3= 324ms  ->  h2=1.20s h3=1.20s
+  t= 40.0s  delay=  350ms loss=  45%  infoAge V2= 356ms V3= 350ms  ->  h2=1.20s h3=1.20s
+
+==============================================================================================
+  SCENARIO-A LIVE DEGRADATION SWEEP RESULT
+==============================================================================================
+  ------------------------------------------------------------------------------------------
+  channel ramp: delay 50->350 ms, loss 2->45%  (t=8->38s)
+  peak info-age seen: 372 ms
+  time-gap h2: start 0.50s -> max 1.20s   |   h3: start 0.50s -> max 1.20s   (cap 1.20s)
+  final speeds: V2=14.99 m/s, V3=14.96 m/s (target 15)
+  min inter-vehicle gap over run: 8.60 m  (veh len 4.6 m)
+  adaptive gap grew with info-age: OK   platoon stable: OK   no collision: OK
+  SCENARIO-A VERDICT: PASS
+  NOTE: as the channel degrades, information age rises; the adaptive supervisor widens the
+        FROZEN CACC time-gap h (up to the HMAX cap) so spacing stays safe. KGAIN=7 unchanged.
+        This is the core Phase-1 contribution shown live, not a new result.
+==============================================================================================
+  time-series CSV: chrono_a_degradation.csv
+[agent_trace] wrote 0 events -> SCENARIO-A-DEGRADATION_agent_trace.jsonl + .html
+

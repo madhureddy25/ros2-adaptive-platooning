@@ -1,0 +1,3 @@
+{
+ "note": "OBSOLETE (2026-11-29): output of the previous Phase-2 fleet, which is no longer part of the project (the platoon is six identical HMMWVs). The original is kept in _old_versions/phase2_previous_fleet/. Running chrono_p2_road.py overwrites this file."
+}

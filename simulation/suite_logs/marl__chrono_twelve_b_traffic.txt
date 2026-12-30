@@ -1,0 +1,45 @@
+==============================================================================================
+  CHRONO-12B+TRAFFIC  JOIN-IN-MIDDLE with adjacent-lane traffic (merge-gap / lane-clear gate)
+==============================================================================================
+[traffic] spawned: Sedan, CityBus, Sedan, UAZBUS
+[viz] desert texture=rock.jpg   road texture=concrete.jpg
+  controller strategy: marl
+[INFO] Existing platoon V1->V3 cruises 15 m/s. Candidate V2 requests JOIN-IN-MIDDLE;
+[INFO] leader admits, V3 gap-opens (h=1.6s). REAL traffic (Sedan/CityBus/UAZBUS) runs in
+[INFO] neighbouring lanes; V2 must WAIT for the adjacent lane to clear before the lane change.
+
+  t= 14.6  V2: --JOIN REQUEST (insert between V1,V3)-->  slot V1-V3=16.2m infoAge=100ms
+  t= 14.7  ADMISSION V2: token=OK capacity=OK safe_gap=OK rel_speed=OK comms=GOOD
+           -> ACCEPT (h=0.50s, GOOD).  GAP-OPENING: V3 widens to h=1.6s
+  t= 20.6  slot ready but ADJACENT LANE OCCUPIED by Sedan (dx=+15.8 m) -> HOLD merge
+  t= 23.9  adjacent lane CLEAR. V2: LANE-CHANGE INSERTION begins.
+  t= 26.9  V2: <--ACK-- INSERTED. order V1->V2->V3.  handshake=302ms  total maneuver=12.3s. V3 re-targets V2.
+
+==============================================================================================
+  CHRONO-12B JOIN-IN-MIDDLE RESULT
+==============================================================================================
+  TIMELINE:
+    t= 14.6s  V2 JOIN-IN-MIDDLE REQUEST (alongside slot V1|V3)
+    t= 14.7s  V2 admission ACCEPT (GOOD); V3 gap-opening
+    t= 20.6s  slot ready; holding merge -> Sedan in adjacent lane
+    t= 23.9s  lane clear -> V2 lane-change insertion (slot 31.8 m)
+    t= 26.9s  V2 JOINED (in middle), order V1->V2->V3 (handshake 302ms, maneuver 12.3s)
+  ------------------------------------------------------------------------------------------
+  admission V2: ACCEPT  (GOOD comms, h=0.50s)
+  V2 inserted between V1 and V3: YES
+    V2V handshake latency : 302 ms   (request -> assess -> response -> confirm/ack)
+    total join maneuver   : 12.3 s   (handshake + gap-opening + lane-change insertion)
+  max slot opened (V1-V3): 32.4 m  (needed >= 30 m for insertion)
+  final order x: V1=855 > V2=839 > V3=823  -> V1->V2->V3 OK
+  final speeds: V1=14.99 V2=15.01 V3=14.99 m/s (target 15)
+  post-insert gaps: V1-V2=16.11 m  V2-V3=16.07 m   min gap during maneuver 15.89 m (veh 4.6 m)
+  inserted: OK   order V1->V2->V3: OK   stable: OK   no collision: OK
+  CHRONO-12B+TRAFFIC VERDICT: PASS
+  traffic: candidate HELD then merged after the adjacent-lane vehicle passed the merge zone (merge-gap acceptance).
+  NOTE: V2 ran the V2V join handshake; on ACCEPT V3 gap-opened; V2 then WAITED for the adjacent
+        lane to clear of traffic (lane-clear / merge-gap gate) before the lane-change insertion,
+        engaged frozen CACC on V1, and V3 re-targeted V2. Additive layer; frozen CACC/V2V untouched.
+==============================================================================================
+  time-series CSV: chrono_twelve_b_traffic.csv
+[agent_trace] wrote 0 events -> CHRONO-12B-TRAFFIC_agent_trace.jsonl + .html
+

@@ -1,0 +1,4 @@
+seed,variant,diagnostic_accuracy,action_ok_rate,recommendation_valid_rate,invalid_output_rate,policy_violation_rate,adjudication_completeness,mean_latency_ms,llm_rate,scenarios,authority
+16,H3,0.944,0.944,1.0,0.0,0.056,1.0,25007.756,1.0,18,PlatoonSupervisor
+16,H4,0.944,0.944,1.0,0.0,0.056,1.0,28188.151,0.889,18,PlatoonSupervisor
+16,P,1.0,1.0,1.0,0.0,0.0,1.0,1.184,0.0,18,PlatoonSupervisor

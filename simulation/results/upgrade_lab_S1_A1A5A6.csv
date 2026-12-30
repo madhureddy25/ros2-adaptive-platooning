@@ -1,0 +1,25 @@
+scenario,condition,arm,policy,seeds,collisions,min_gap,min_gap_p5,ttc_p5,acc_time,guard_time,xcheck_trig,corr_time,rms_jerk,rms_own,h_mean
+S1 blackout + brake,"2 s blackout, brake 0.5 s after",A1 +ACC fallback (now),CHRONO-6 law,20,0,15.09,17.27,8.52,0.056,0.0,0.0,0.0,2.843,2.432,1.02
+S1 blackout + brake,"2 s blackout, brake 0.5 s after",A1 +ACC fallback (now),CCP (learned),20,0,12.48,13.91,9.85,0.056,0.0,0.0,0.0,3.224,1.297,0.658
+S1 blackout + brake,"2 s blackout, brake 0.5 s after",A5 confirm-before-switch,CHRONO-6 law,20,0,15.09,17.27,9.1,0.071,0.0,0.0,0.0,2.047,2.435,1.02
+S1 blackout + brake,"2 s blackout, brake 0.5 s after",A5 confirm-before-switch,CCP (learned),20,0,12.48,13.88,12.8,0.065,0.0,0.0,0.0,2.462,1.379,0.658
+S1 blackout + brake,"2 s blackout, brake 0.5 s after",A6 +R1 +R2 (acc3),CHRONO-6 law,20,0,15.09,17.27,9.1,0.047,0.0,0.0,0.0,3.03,2.435,1.02
+S1 blackout + brake,"2 s blackout, brake 0.5 s after",A6 +R1 +R2 (acc3),CCP (learned),20,0,12.48,13.91,12.8,0.042,0.0,0.0,0.0,3.344,1.254,0.658
+S1 blackout + brake,"3 s blackout, brake 0.5 s after",A1 +ACC fallback (now),CHRONO-6 law,20,0,15.09,17.28,9.1,0.079,0.0,0.0,0.0,1.744,2.438,1.027
+S1 blackout + brake,"3 s blackout, brake 0.5 s after",A1 +ACC fallback (now),CCP (learned),20,0,12.48,13.92,10.26,0.079,0.0,0.0,0.0,2.332,1.335,0.667
+S1 blackout + brake,"3 s blackout, brake 0.5 s after",A5 confirm-before-switch,CHRONO-6 law,20,0,15.09,17.28,9.1,0.095,0.0,0.0,0.0,1.813,2.455,1.027
+S1 blackout + brake,"3 s blackout, brake 0.5 s after",A5 confirm-before-switch,CCP (learned),20,0,12.48,13.81,12.43,0.089,0.0,0.0,0.0,2.424,1.846,0.667
+S1 blackout + brake,"3 s blackout, brake 0.5 s after",A6 +R1 +R2 (acc3),CHRONO-6 law,20,0,15.09,17.28,9.1,0.071,0.0,0.0,0.0,1.829,2.44,1.027
+S1 blackout + brake,"3 s blackout, brake 0.5 s after",A6 +R1 +R2 (acc3),CCP (learned),20,0,12.48,13.91,12.8,0.066,0.0,0.0,0.0,2.447,1.328,0.667
+S1 blackout + brake,"5 s blackout, brake 0.5 s after",A1 +ACC fallback (now),CHRONO-6 law,20,0,15.09,17.37,8.61,0.127,0.0,0.0,0.0,1.66,2.394,1.041
+S1 blackout + brake,"5 s blackout, brake 0.5 s after",A1 +ACC fallback (now),CCP (learned),20,0,12.36,13.82,10.26,0.127,0.0,0.0,0.0,2.266,1.593,0.683
+S1 blackout + brake,"5 s blackout, brake 0.5 s after",A5 confirm-before-switch,CHRONO-6 law,20,0,15.09,17.38,8.52,0.142,0.0,0.0,0.0,1.747,2.422,1.041
+S1 blackout + brake,"5 s blackout, brake 0.5 s after",A5 confirm-before-switch,CCP (learned),20,0,12.36,13.82,10.26,0.137,0.0,0.0,0.0,2.384,2.35,0.683
+S1 blackout + brake,"5 s blackout, brake 0.5 s after",A6 +R1 +R2 (acc3),CHRONO-6 law,20,0,15.09,17.37,8.68,0.119,0.0,0.0,0.0,1.748,2.394,1.041
+S1 blackout + brake,"5 s blackout, brake 0.5 s after",A6 +R1 +R2 (acc3),CCP (learned),20,0,12.36,13.82,11.69,0.113,0.0,0.0,0.0,2.383,2.037,0.683
+S1e brake then blackout,"3 s blackout, brake 0.5 s before",A1 +ACC fallback (now),CHRONO-6 law,20,0,15.09,17.29,7.34,0.079,0.0,0.0,0.0,1.844,2.462,1.027
+S1e brake then blackout,"3 s blackout, brake 0.5 s before",A1 +ACC fallback (now),CCP (learned),20,0,12.48,13.81,11.71,0.079,0.0,0.0,0.0,2.084,1.603,0.667
+S1e brake then blackout,"3 s blackout, brake 0.5 s before",A5 confirm-before-switch,CHRONO-6 law,20,0,15.09,17.29,7.42,0.099,0.0,0.05,0.0,1.937,2.505,1.027
+S1e brake then blackout,"3 s blackout, brake 0.5 s before",A5 confirm-before-switch,CCP (learned),20,0,12.48,13.55,9.6,0.098,0.0,0.0,0.0,2.767,2.448,0.667
+S1e brake then blackout,"3 s blackout, brake 0.5 s before",A6 +R1 +R2 (acc3),CHRONO-6 law,20,0,15.09,17.29,7.42,0.075,0.0,0.05,0.0,1.939,2.459,1.027
+S1e brake then blackout,"3 s blackout, brake 0.5 s before",A6 +R1 +R2 (acc3),CCP (learned),20,0,12.48,13.55,11.54,0.075,0.0,0.0,0.0,2.771,1.947,0.667

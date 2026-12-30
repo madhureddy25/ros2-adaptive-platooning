@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenDRIVE>
+  <header revMajor="1" revMinor="6" name="PLATOON-X sample" version="1.0" date="2026-11-28"/>
+  <road name="Ridge Road" length="450.000000" id="1" junction="-1" rule="RHT">
+    <link><successor elementType="road" elementId="2" contactPoint="start"/></link>
+    <type s="0" type="rural"><speed max="60" unit="km/h"/></type>
+    <planView>
+      <geometry s="0.000000" x="0.000000" y="0.000000" hdg="0.000000000" length="120.000000">
+        <line />
+      </geometry>
+      <geometry s="120.000000" x="120.000000" y="0.000000" hdg="0.000000000" length="40.000000">
+        <spiral curvStart="0" curvEnd="0.008333333333"/>
+      </geometry>
+      <geometry s="160.000000" x="159.889032" y="2.217817" hdg="0.166500052" length="110.000000">
+        <arc curvature="0.008333333333"/>
+      </geometry>
+      <geometry s="270.000000" x="246.014726" y="64.334349" hdg="1.082958385" length="40.000000">
+        <spiral curvStart="0.008333333333" curvEnd="0"/>
+      </geometry>
+      <geometry s="310.000000" x="260.711234" y="101.483591" hdg="1.249625000" length="80.000000">
+        <line />
+      </geometry>
+      <geometry s="390.000000" x="285.965491" y="177.392896" hdg="1.249625000" length="60.000000">
+        <paramPoly3 aU="0" bU="60" cU="0" dU="0" aV="0" bV="0" cV="9" dV="-6" pRange="normalized"/>
+      </geometry>
+    </planView>
+    <lanes>
+      <laneSection s="0">
+        <left><lane id="2" type="shoulder" level="false"><width sOffset="0" a="1.0" b="0" c="0" d="0"/></lane>
+              <lane id="1" type="driving" level="false"><width sOffset="0" a="3.5" b="0" c="0" d="0"/></lane></left>
+        <center><lane id="0" type="none" level="false"/></center>
+        <right><lane id="-1" type="driving" level="false"><width sOffset="0" a="3.5" b="0" c="0" d="0"/></lane>
+               <lane id="-2" type="shoulder" level="false"><width sOffset="0" a="1.0" b="0" c="0" d="0"/></lane></right>
+      </laneSection>
+    </lanes>
+  </road>
+  <road name="Valley Road" length="360.000000" id="2" junction="-1" rule="RHT">
+    <link><predecessor elementType="road" elementId="1" contactPoint="end"/></link>
+    <type s="0" type="rural"><speed max="60" unit="km/h"/></type>
+    <planView>
+      <geometry s="0.000000" x="302.059585" y="235.271909" hdg="1.249749931" length="30.000000">
+        <spiral curvStart="0" curvEnd="-0.01666666667"/>
+      </geometry>
+      <geometry s="30.000000" x="313.829073" y="262.776291" hdg="1.000083125" length="70.000000">
+        <arc curvature="-0.01666666667"/>
+      </geometry>
+      <geometry s="100.000000" x="374.268876" y="289.531771" hdg="-0.166166875" length="30.000000">
+        <spiral curvStart="-0.01666666667" curvEnd="0"/>
+      </geometry>
+      <geometry s="130.000000" x="402.543373" y="279.756050" hdg="-0.416166736" length="150.000000">
+        <line />
+      </geometry>
+      <geometry s="280.000000" x="539.740165" y="219.117447" hdg="-0.416166736" length="80.000000">
+        <poly3 a="0" b="0" c="0.0006" d="-5e-06"/>
+      </geometry>
+    </planView>
+    <lanes>
+      <laneSection s="0">
+        <left><lane id="2" type="shoulder" level="false"><width sOffset="0" a="1.0" b="0" c="0" d="0"/></lane>
+              <lane id="1" type="driving" level="false"><width sOffset="0" a="3.5" b="0" c="0" d="0"/></lane></left>
+        <center><lane id="0" type="none" level="false"/></center>
+        <right><lane id="-1" type="driving" level="false"><width sOffset="0" a="3.5" b="0" c="0" d="0"/></lane>
+               <lane id="-2" type="shoulder" level="false"><width sOffset="0" a="1.0" b="0" c="0" d="0"/></lane></right>
+      </laneSection>
+    </lanes>
+  </road>
+</OpenDRIVE>

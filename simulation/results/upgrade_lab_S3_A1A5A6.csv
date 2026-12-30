@@ -1,0 +1,7 @@
+scenario,condition,arm,policy,seeds,collisions,min_gap,min_gap_p5,ttc_p5,acc_time,guard_time,xcheck_trig,corr_time,rms_jerk,rms_own,h_mean
+S3 GPS jump +6 m,"leader position +6 m from 25 s, 8 m/s brake at 30 s",A1 +ACC fallback (now),CHRONO-6 law,20,0,6.96,8.12,6.85,0.0,0.0,0.0,0.0,1.891,2.875,0.657
+S3 GPS jump +6 m,"leader position +6 m from 25 s, 8 m/s brake at 30 s",A1 +ACC fallback (now),CCP (learned),20,0,5.83,6.31,5.85,0.0,0.0,0.0,0.0,1.913,2.773,0.55
+S3 GPS jump +6 m,"leader position +6 m from 25 s, 8 m/s brake at 30 s",A5 confirm-before-switch,CHRONO-6 law,20,0,10.38,12.97,7.25,0.591,0.0,1.0,0.0,2.463,1.705,0.657
+S3 GPS jump +6 m,"leader position +6 m from 25 s, 8 m/s brake at 30 s",A5 confirm-before-switch,CCP (learned),20,0,8.95,11.18,5.83,0.591,0.0,1.0,0.0,2.874,1.729,0.55
+S3 GPS jump +6 m,"leader position +6 m from 25 s, 8 m/s brake at 30 s",A6 +R1 +R2 (acc3),CHRONO-6 law,20,0,12.88,14.34,16.62,0.0,0.0,0.0,0.591,1.928,1.747,0.657
+S3 GPS jump +6 m,"leader position +6 m from 25 s, 8 m/s brake at 30 s",A6 +R1 +R2 (acc3),CCP (learned),20,0,11.71,12.66,14.96,0.0,0.0,0.0,0.591,1.95,1.803,0.55

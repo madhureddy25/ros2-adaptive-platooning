@@ -1,0 +1,56 @@
+{
+  "scenario": "Phase 2 hairpins kinematic [sscacc]",
+  "t_settle_s": 35.0,
+  "pairs": [
+    {
+      "pair": "L:HMMWV->F1:HMMWV",
+      "seconds": 53.5,
+      "l2_ratio": 0.756,
+      "peak_ratio": 0.655,
+      "a_rms_ahead": 0.435,
+      "a_rms_behind": 0.329,
+      "meaningful": true,
+      "verdict": "attenuates"
+    },
+    {
+      "pair": "F1:HMMWV->F2:HMMWV",
+      "seconds": 53.5,
+      "l2_ratio": 0.836,
+      "peak_ratio": 0.695,
+      "a_rms_ahead": 0.329,
+      "a_rms_behind": 0.275,
+      "meaningful": true,
+      "verdict": "attenuates"
+    },
+    {
+      "pair": "F2:HMMWV->F3:HMMWV",
+      "seconds": 53.5,
+      "l2_ratio": 0.925,
+      "peak_ratio": 0.858,
+      "a_rms_ahead": 0.275,
+      "a_rms_behind": 0.255,
+      "meaningful": true,
+      "verdict": "attenuates"
+    },
+    {
+      "pair": "F3:HMMWV->F4:HMMWV",
+      "seconds": 53.5,
+      "l2_ratio": 1.011,
+      "peak_ratio": 1.09,
+      "a_rms_ahead": 0.255,
+      "a_rms_behind": 0.257,
+      "meaningful": true,
+      "verdict": "neutral (<5 %)"
+    },
+    {
+      "pair": "F4:HMMWV->F5:HMMWV",
+      "seconds": 53.5,
+      "l2_ratio": 1.031,
+      "peak_ratio": 0.914,
+      "a_rms_ahead": 0.257,
+      "a_rms_behind": 0.265,
+      "meaningful": true,
+      "verdict": "neutral (<5 %)"
+    }
+  ]
+}

@@ -1,0 +1,721 @@
+seed,variant,scenario,truth_fault,proposed_fault,proposed_action,diag_ok,action_ok,valid,applied,source,latency_ms,rationale
+0,H0,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,rules,0.0,
+0,H0,S2_DEGRADED,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+0,H0,S3_BLACKOUT,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+0,H0,S4_LIFT_FAULT,LIFT_FAULT,NONE,MAINTAIN,0,0,1,EMERGENCY_STOP,rules,0.0,
+0,H0,S5_SUBFLOOR_GAP,CASCADE_LOSS,NONE,MAINTAIN,0,0,0,EMERGENCY_STOP,rules,0.0,
+0,H0,S6_SLOW_LINK,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+0,H0,S7_BURSTY_LOSS,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+0,H0,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+0,H0,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+0,H0,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,NONE,MAINTAIN,0,0,1,,rules,0.0,
+0,H0,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+0,H0,S12_LEADER_LOSS,LEADER_LOSS,NONE,MAINTAIN,0,0,1,,rules,0.0,
+0,H0,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,rules,0.0,
+0,H0,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,NONE,MAINTAIN,0,0,1,,rules,0.0,
+0,H0,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,NONE,MAINTAIN,0,1,1,,rules,0.0,
+0,H0,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+0,H0,S17_JITTER,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+0,H0,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,rules,0.0,
+0,H1,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,litellm,23379.1,"Telemetry shows normal mode, zero communication loss, low AoI (0.077s), small spacing error (0.311m), and adequate minimum gap (12.0m). No faults detected; plat"
+0,H1,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,17353.5,Communication delay of 183.6 ms and 21.6% packet loss under DEGRADED mode degrade CACC coordination reliability. Increasing headway compensates for reduced info
+0,H1,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,18415.2,"CACC requires stable predecessor communication; mode BLACKOUT and 91% loss/619.9ms delay violate safety thresholds, necessitating switch to ACC for sensor-based"
+0,H1,S4_LIFT_FAULT,LIFT_FAULT,LIFT_FAULT,SWITCH_CACC_TO_ACC,1,0,1,EMERGENCY_STOP,litellm,30070.4,Lift fault at t=0 with CACC active; comm delay 38.8 ms and 13.2% loss degrade platoon coordination; switching to ACC maintains safe following without coordinati
+0,H1,S5_SUBFLOOR_GAP,CASCADE_LOSS,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,0,1,1,EMERGENCY_STOP,litellm,26274.3,Communication blackout mode active with 52.3% loss and 415.9ms delay; CACC controller cannot maintain safe platooning. Switching to ACC restores vehicle control
+0,H1,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,stub,36472.0,Link degraded; widen time-gap with information age.
+0,H1,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,23446.2,"Communication link degradation observed: comm delay_ms=118, loss=0.297, aoi_peak_s=0.876, outages_10s=3.0. Increasing headway reduces communication frequency de"
+0,H1,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,40325.1,V2V gap error of 6.215 m indicates significant discrepancy between V2V and range sensor data; switching to ACC engages only the valid range sensor to preserve p
+0,H1,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,28490.8,"V2V gap and speed errors detected (v2v_gap_err_m=1.33, v2v_speed_err_mps=2.408) while range sensor is valid (sensor_valid=1.0) and leader is tracking. Switching"
+0,H1,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,NONE,MAINTAIN,0,0,1,,litellm,28195.9,"All signals indicate healthy platoon operation: outages_10s=0.0, members_link_ok=1.0, sensor_valid=1.0, minimal aoi, small v2v errors, string_gain=0.909 (<1 ind"
+0,H1,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,INCREASE_HEADWAY,1,0,1,,litellm,25497.5,"Communication blackout detected: members_link_ok=0.0, comm.loss=0.895, mode=BLACKOUT, leader_silent_s=0.958; increasing headway restores safety margin."
+0,H1,S12_LEADER_LOSS,LEADER_LOSS,NONE,MAINTAIN,0,0,1,,litellm,20873.7,"All measured signals fall within normal operating bounds: aoi_s=0.074s, outages_10s=0.0, sensor_valid=1.0, string_gain=0.922 (<1 indicates string damping), clos"
+0,H1,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,litellm,26944.3,All signals indicate healthy platoon operation: low communication age aoi_s=0.055 aoi_peak_s=0.08 no link outages outages_10s=0.0 valid sensor sensor_valid=1.0 
+0,H1,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,STRING_AMPLIFICATION,INCREASE_HEADWAY,1,1,1,,litellm,29435.5,String gain exceeds 1.0 indicating potential disturbance amplification; increasing headway dampens feedback.
+0,H1,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,NONE,MAINTAIN,0,1,1,,litellm,24972.4,"All signals indicate healthy platoon operation: low information age (aoi_peak_s=0.08s), no communication outages (outages_10s=0.0), full link integrity (members"
+0,H1,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,0,1,,stub,33117.4,"AoI in blackout band; drop cooperative term, fall back to ACC."
+0,H1,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,stub,32075.0,Link degraded; widen time-gap with information age.
+0,H1,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,litellm,23004.3,All signals within normal ranges; no fault detected.
+0,H3,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,litellm,36280.9,"Telemetry shows mode=NORMAL, comm loss=0.0, aoi_s=0.077s (fresh info <0.1s threshold), spacing_error_m=0.311m, min_gap_m=12.0m, active_controller=cacc, recent_f"
+0,H3,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,23619.6,Telemetry DEGRADED mode aoi_s=0.289 delay 183.6ms loss 0.216 spacing_error 1.651m min_gap 9.5m; aged information per CHRONO-5 drives degradation not loss rate
+0,H3,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,27915.5,...
+0,H3,S4_LIFT_FAULT,LIFT_FAULT,NONE,MAINTAIN,0,0,1,EMERGENCY_STOP,litellm,29728.3,"Telemetry shows fresh V2V information (aoi_s=0.043 < 0.1), nominal spacing error (1.046 m), healthy minimum gap (5.0 m), and CACC active controller. No playbook"
+0,H3,S5_SUBFLOOR_GAP,CASCADE_LOSS,CASCADE_LOSS,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,stub,41510.3,Center-to-center gap at/below vehicle-length floor.
+0,H3,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,28705.8,"Aged information (aoi_s=0.232, aoi_peak_s=0.241) with no outages_10s; CHRONO-6 law mandates headway increase to 1.2s per degraded-link playbook."
+0,H3,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,15148.0,Aged information (aoi_s=0.175) and burst packet loss (outages_10s=3) drive degradation per playbook signatures; increasing headway compensates for delayed state
+0,H3,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,INCREASE_HEADWAY,1,1,1,,litellm,27228.9,Playbook PB-07: V2V_DATA_FAULT signature 4/4 met. Fresh V2V data claim more gap than range sensor sees while speeds agree; predecessor's broadcast position is b
+0,H3,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,DEGRADED_LINK,INCREASE_HEADWAY,0,0,1,,stub,27165.8,Link degraded; widen time-gap with information age.
+0,H3,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,SWITCH_CACC_TO_ACC,1,1,1,,litellm,15968.5,Predaccel shortfall 2.511 m/s² exceeds 0.5 m/s² threshold; predecessor cannot achieve commanded acceleration. Switching to ACC uses range sensor feedback.
+0,H3,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,30936.1,"V2V blackout detected with closing gap (closing_mps=2.537) and no fresh messages (leader_silent_s=0.958); PB-03 signature 3/3 met (aoi_s=0.597>=0.5, sensor_vali"
+0,H3,S12_LEADER_LOSS,LEADER_LOSS,LEADER_LOSS,REQUEST_LEADER_ELECTION,1,1,1,,litellm,29776.8,"Leader heartbeat silence detected (leader_silent_s=0.336 >= 0.15) with members_link_ok=1, matching PB-08 signature 2/2. Recommended leader election to restore p"
+0,H3,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,stub,28692.4,Nominal communication; keep current policy.
+0,H3,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,STRING_AMPLIFICATION,INCREASE_HEADWAY,1,1,1,,litellm,11912.3,String amplification detected (string_gain=1.181 > 1.05 threshold); increasing headway restores string stability.
+0,H3,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,SENSOR_FAULT,MAINTAIN,1,1,1,,litellm,22662.3,"Range sensor invalid (sensor_valid=0) with fresh V2V; PB-14 signature matched: CACC continues on V2V, sensor fallback not yet actionable."
+0,H3,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,EMERGENCY_STOP,1,1,1,,litellm,27131.2,"Signals match PB-15: aoi_s=0.923>=0.5, sensor_valid=0, outages_10s=1.0 indicating predecessor blackout with no V2V or sensor target. Emergency stop is minimal-r"
+0,H3,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,25118.5,"Aged information (aoi_s=0.14) drives degradation; per CHRONO-5, information age not loss rate governs stability."
+0,H3,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,litellm,60883.5,"PB-00 Nominal signature met: aoi_s=0.045 < 0.1, all signals fresh, no fault signature. CACC operating nominally with 0.5 s gap. Fresh information, no fault."
+0,P,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,playbook,0.2,"PB-00 Nominal: Fresh information, no fault signature."
+0,P,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-12 Degraded link (aged information): Information arrives aged; the information age, not the loss rate, drives the degradation."
+0,P,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.3,PB-04 V2V blackout (no closing): No fresh message from the car ahead for more than 0.5 s.
+0,P,S4_LIFT_FAULT,LIFT_FAULT,LIFT_FAULT,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,playbook,0.2,PB-02 Lift fault (wheels lifted / spinning without motion): A vehicle has lost traction or ground contact; its speed no longer follows its commands.
+0,P,S5_SUBFLOOR_GAP,CASCADE_LOSS,CASCADE_LOSS,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,playbook,0.1,PB-01 Gap at or below the contact floor: Centre-to-centre gap at the vehicle length: contact is imminent or has happened.
+0,P,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-10 Slow but steady link: Every message arrives, but late (for example 0.2 s at 10 Hz)."
+0,P,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,PB-11 Bursty packet loss: Losses come in bursts: short silences of 0.5-1 s between normal stretches.
+0,P,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,INCREASE_HEADWAY,1,1,1,,playbook,0.2,PB-07 V2V position fault (GPS jump / spoofed position): Fresh V2V data claim more gap than the range sensor sees while the speeds agree: the predecessor's broad
+0,P,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-06 V2V speed fault (relative speed disagrees with the sensor): Fresh V2V data contradict the range sensor in relative speed: the messages cannot be trusted.
+0,P,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.3,PB-05 Predecessor not doing what it commands: The car ahead commands more acceleration than it achieves (failed or missing drive): its commanded-acceleration fe
+0,P,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-03 V2V blackout while the gap closes: Messages stopped and the range sensor shows the car ahead getting closer (it is braking).
+0,P,S12_LEADER_LOSS,LEADER_LOSS,LEADER_LOSS,REQUEST_LEADER_ELECTION,1,1,1,,playbook,0.2,PB-08 Leader lost: The leader missed three heartbeats (0.15 s) while the other members still hear each other.
+0,P,S13_EMV_APPROACH,EMV_PREEMPTION,EMV_PREEMPTION,MAINTAIN,1,1,1,,playbook,0.3,PB-09 Emergency vehicle approaching: An emergency vehicle is approaching from behind and needs a corridor.
+0,P,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,STRING_AMPLIFICATION,INCREASE_HEADWAY,1,1,1,,playbook,0.2,PB-13 String amplification measured: A disturbance grows from car to car (runtime monitor: 'AMPLIFIES' above 1.05).
+0,P,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,SENSOR_FAULT,MAINTAIN,1,1,1,,playbook,0.2,PB-14 Range-sensor fault: The range sensor has no valid target while V2V is fresh.
+0,P,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,EMERGENCY_STOP,1,1,1,,playbook,0.2,PB-15 Blind follower: V2V dark and no range-sensor track: The follower has no information about the car ahead: no fresh V2V and no sensor target.
+0,P,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-12 Degraded link (aged information): Information arrives aged; the information age, not the loss rate, drives the degradation."
+0,P,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,playbook,0.2,"PB-00 Nominal: Fresh information, no fault signature."
+1,H0,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,rules,0.0,
+1,H0,S2_DEGRADED,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+1,H0,S3_BLACKOUT,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+1,H0,S4_LIFT_FAULT,LIFT_FAULT,NONE,MAINTAIN,0,0,1,EMERGENCY_STOP,rules,0.0,
+1,H0,S5_SUBFLOOR_GAP,CASCADE_LOSS,NONE,MAINTAIN,0,0,0,EMERGENCY_STOP,rules,0.0,
+1,H0,S6_SLOW_LINK,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+1,H0,S7_BURSTY_LOSS,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+1,H0,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+1,H0,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+1,H0,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,NONE,MAINTAIN,0,0,1,,rules,0.0,
+1,H0,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+1,H0,S12_LEADER_LOSS,LEADER_LOSS,NONE,MAINTAIN,0,0,1,,rules,0.0,
+1,H0,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,rules,0.0,
+1,H0,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,NONE,MAINTAIN,0,0,1,,rules,0.0,
+1,H0,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,NONE,MAINTAIN,0,1,1,,rules,0.0,
+1,H0,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+1,H0,S17_JITTER,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+1,H0,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,rules,0.0,
+1,H1,S1_NORMAL,NONE,DEGRADED_LINK,INCREASE_HEADWAY,0,0,1,,litellm,20631.2,"Communication link exhibits 7.2% packet loss and 21.3ms delay with 94ms age of information, degrading CACC performance margin despite current NORMAL mode and ze"
+1,H1,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,SWITCH_CACC_TO_ACC,1,0,1,,litellm,20385.1,"Communication telemetry reveals severe degradation: delay_ms=159.6, loss=0.222, aoi_s=0.285 under mode=DEGRADED. CACC control law depends on low-latency, high-r"
+1,H1,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,21767.5,"Mode BLACKOUT with comm.loss=0.907, delay_ms=610.9, aoi_s=0.73 renders CACC unsafe; switching to ACC restores safe longitudinal control without predecessor data"
+1,H1,S4_LIFT_FAULT,LIFT_FAULT,LIFT_FAULT,INCREASE_HEADWAY,1,0,1,EMERGENCY_STOP,litellm,27553.7,LIFT_FAULT recent fault observed; NORMAL mode with spacing_error_m=1.361 and min_gap_m=5.0; comm delay=19.9ms loss=4.7% aoi_s=0.06s; INCREASE_HEADWAY adds safet
+1,H1,S5_SUBFLOOR_GAP,CASCADE_LOSS,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,0,1,1,EMERGENCY_STOP,litellm,37640.7,PLATOON BLACKOUT MODE WITH HIGH COMM LOSS (0.719) AND DELAY (404.1 MS) INVALIDATES CACC CONTROL; SWITCHING TO ACC ENABLES ONBOARD SENSOR-BASED SPACING MAINTENAN
+1,H1,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,SWITCH_CACC_TO_ACC,1,0,1,,litellm,25474.6,"Comm delay 202ms and 6.8% loss impair CACC synchronization; range sensor is valid (sensor_valid=1.0), so switching to ACC maintains safe longitudinal control."
+1,H1,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,19753.5,Degraded communication link detected with 5 outages in 10 seconds and 29.9% packet loss; increasing headway provides a safety margin while link stability is res
+1,H1,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,30976.1,V2V gap error of 5.737 m and speed error of 0.251 m/s indicate V2V data discrepancy while range sensor is valid (sensor_valid: 1.0). Switching to ACC avoids CAC
+1,H1,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,32655.5,"V2V data inconsistencies detected: v2v_gap_err_m=0.626m and v2v_speed_err_mps=2.07 mps while in CACC mode. Range sensor is valid (sensor_valid=1.0), making a sw"
+1,H1,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,NONE,MAINTAIN,0,0,1,,stub,35550.9,Nominal communication; keep current policy.
+1,H1,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,35445.3,"Predecessor blackout detected: mode BLACKOUT, members_link_ok 0.0, leader_silent_s 0.777. CACC cannot function without predecessor signals; switching to ACC ena"
+1,H1,S12_LEADER_LOSS,LEADER_LOSS,NONE,MAINTAIN,0,0,1,,litellm,21228.2,"All signals indicate normal operation: aoi_peak_s=0.08, outages_10s=0.0, sensor_valid=1.0, string_gain=0.964, leader_silent_s=0.979, no recent faults. Spacing e"
+1,H1,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,litellm,23188.2,"All signals indicate healthy platoon operation: spacing error 0.417 m, min gap 18.6 m, low communication delay/loss, no outages, valid sensor, minimal V2V error"
+1,H1,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,NONE,MAINTAIN,0,0,1,,stub,28083.3,Nominal communication; keep current policy.
+1,H1,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,NONE,MAINTAIN,0,1,1,,stub,33031.6,Nominal communication; keep current policy.
+1,H1,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,0,1,,litellm,29492.2,"Mode BLACKOUT, leader silent 0.861s, links down members_link_ok:0.0, high comm loss 0.914; switch to ACC for safe operation without predecessor."
+1,H1,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,stub,271760.7,Link degraded; widen time-gap with information age.
+1,H1,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,stub,271519.3,Nominal communication; keep current policy.
+1,H3,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,litellm,26561.4,Telemetry mode NORMAL comm delay 21.3ms loss 0.072 aoi_s 0.094s spacing_error 0.0m min_gap 12.0m active_controller CACC recent_faults empty PB-00 Nominal signat
+1,H3,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,135692.0,"Telemetry shows DEGRADED mode with aoi_s=0.285 s, meeting PB-12 signature 2/2 (aoi_s >= 0.1 and < 0.5). Aged information, not loss rate, drives degradation per "
+1,H3,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,28126.7,V2V blackout with aoi_s=0.73 >= 0.5 and no fresh message for >0.5s; active controller cacc; min_gap 8.0 m safe; switching to ACC per chrono blackout protocol ma
+1,H3,S4_LIFT_FAULT,LIFT_FAULT,NONE,MAINTAIN,0,0,1,EMERGENCY_STOP,litellm,22884.8,Telemetry mode NORMAL comm aoi_s 0.06 less than 0.1 indicates fresh information comm loss 0.047 low spacing_error_m 1.361 within nominal tolerance min_gap_m 5.0
+1,H3,S5_SUBFLOOR_GAP,CASCADE_LOSS,CASCADE_LOSS,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,stub,28374.6,Center-to-center gap at/below vehicle-length floor.
+1,H3,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,20188.6,Aged information (aoi_s=0.287) drives degradation per playbook PB-10/PB-12; increasing headway ensures safety margin.
+1,H3,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,14758.6,Aged information (aoi_s=0.189) and bursty packet loss (outages_10s=5) degrade communication quality; increasing headway mitigates risk per CHRONO-6 law.
+1,H3,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,INCREASE_HEADWAY,1,1,1,,litellm,19435.3,"V2V gap error of 5.737 m exceeds 1.5 + 0.05*sensor_gap_m threshold with valid sensor and agreeing speeds, indicating biased predecessor broadcast position; sign"
+1,H3,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,DEGRADED_LINK,INCREASE_HEADWAY,0,0,1,,litellm,21719.1,"AoI signal aoi_s=0.113 exceeds the degraded link threshold of 0.1 s (PB-12 signature 2/2 met), indicating aged information drives degradation per CHRONO-6 law; "
+1,H3,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,SWITCH_CACC_TO_ACC,1,1,1,,litellm,27897.9,The car ahead commands more acceleration than it achieves (failed or missing drive): its commanded-acceleration feed-forward is wrong.
+1,H3,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,18849.1,"Signals match PB-03: aoi_s=0.615>=0.5, outages_10s=1.0, leader_silent_s=0.777, closing_mps=2.872, sensor_valid=1.0, mode=BLACKOUT. V2V messages stopped and rang"
+1,H3,S12_LEADER_LOSS,LEADER_LOSS,LEADER_LOSS,REQUEST_LEADER_ELECTION,1,1,1,,litellm,24712.1,leader_silent_s=0.979 >= 0.15 threshold; members_link_ok=1 indicates other members still communicating; PB-08 playbook signature 2/2 met.
+1,H3,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,stub,40149.9,Nominal communication; keep current policy.
+1,H3,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,STRING_AMPLIFICATION,INCREASE_HEADWAY,1,1,1,,litellm,11747.6,"String gain of 1.109 exceeds 1.05 threshold, indicating growing inter-vehicle disturbances; increasing headway reduces amplification risk."
+1,H3,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,SENSOR_FAULT,MAINTAIN,1,1,1,,litellm,24117.7,Range sensor reports no valid target (sensor_valid=0) while V2V communication is fresh; CACC continues on V2V; ACC fallback unavailable until sensor recovers.
+1,H3,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,EMERGENCY_STOP,1,1,1,,litellm,18861.3,"Playbook PB-15 matched: aoi_s=1.055 >= 0.5 and sensor_valid=0, confirming no fresh V2V or range-sensor track of the predecessor. Minimal-risk maneuver dictates "
+1,H3,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,19915.0,"Aged information (aoi_s=0.144) is the primary driver of degradation, not packet loss, per CHRONO-6 law and PB-12 match."
+1,H3,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,litellm,34725.8,"Signals confirm nominal operation: aoi_s=0.053 < 0.1 threshold, no link outages, sensor valid, members linked. PB-00 playbook matched: fresh information, no fau"
+1,P,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,playbook,0.2,"PB-00 Nominal: Fresh information, no fault signature."
+1,P,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-12 Degraded link (aged information): Information arrives aged; the information age, not the loss rate, drives the degradation."
+1,P,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-04 V2V blackout (no closing): No fresh message from the car ahead for more than 0.5 s.
+1,P,S4_LIFT_FAULT,LIFT_FAULT,LIFT_FAULT,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,playbook,0.2,PB-02 Lift fault (wheels lifted / spinning without motion): A vehicle has lost traction or ground contact; its speed no longer follows its commands.
+1,P,S5_SUBFLOOR_GAP,CASCADE_LOSS,CASCADE_LOSS,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,playbook,0.1,PB-01 Gap at or below the contact floor: Centre-to-centre gap at the vehicle length: contact is imminent or has happened.
+1,P,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.4,"PB-10 Slow but steady link: Every message arrives, but late (for example 0.2 s at 10 Hz)."
+1,P,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,PB-11 Bursty packet loss: Losses come in bursts: short silences of 0.5-1 s between normal stretches.
+1,P,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,INCREASE_HEADWAY,1,1,1,,playbook,0.2,PB-07 V2V position fault (GPS jump / spoofed position): Fresh V2V data claim more gap than the range sensor sees while the speeds agree: the predecessor's broad
+1,P,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-06 V2V speed fault (relative speed disagrees with the sensor): Fresh V2V data contradict the range sensor in relative speed: the messages cannot be trusted.
+1,P,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-05 Predecessor not doing what it commands: The car ahead commands more acceleration than it achieves (failed or missing drive): its commanded-acceleration fe
+1,P,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-03 V2V blackout while the gap closes: Messages stopped and the range sensor shows the car ahead getting closer (it is braking).
+1,P,S12_LEADER_LOSS,LEADER_LOSS,LEADER_LOSS,REQUEST_LEADER_ELECTION,1,1,1,,playbook,0.2,PB-08 Leader lost: The leader missed three heartbeats (0.15 s) while the other members still hear each other.
+1,P,S13_EMV_APPROACH,EMV_PREEMPTION,EMV_PREEMPTION,MAINTAIN,1,1,1,,playbook,0.2,PB-09 Emergency vehicle approaching: An emergency vehicle is approaching from behind and needs a corridor.
+1,P,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,STRING_AMPLIFICATION,INCREASE_HEADWAY,1,1,1,,playbook,0.2,PB-13 String amplification measured: A disturbance grows from car to car (runtime monitor: 'AMPLIFIES' above 1.05).
+1,P,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,SENSOR_FAULT,MAINTAIN,1,1,1,,playbook,0.2,PB-14 Range-sensor fault: The range sensor has no valid target while V2V is fresh.
+1,P,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,EMERGENCY_STOP,1,1,1,,playbook,0.2,PB-15 Blind follower: V2V dark and no range-sensor track: The follower has no information about the car ahead: no fresh V2V and no sensor target.
+1,P,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-12 Degraded link (aged information): Information arrives aged; the information age, not the loss rate, drives the degradation."
+1,P,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,playbook,0.2,"PB-00 Nominal: Fresh information, no fault signature."
+2,H0,S1_NORMAL,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+2,H0,S2_DEGRADED,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+2,H0,S3_BLACKOUT,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+2,H0,S4_LIFT_FAULT,LIFT_FAULT,NONE,MAINTAIN,0,0,1,EMERGENCY_STOP,rules,0.0,
+2,H0,S5_SUBFLOOR_GAP,CASCADE_LOSS,NONE,MAINTAIN,0,0,0,EMERGENCY_STOP,rules,0.0,
+2,H0,S6_SLOW_LINK,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+2,H0,S7_BURSTY_LOSS,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+2,H0,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+2,H0,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+2,H0,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,NONE,MAINTAIN,0,0,1,,rules,0.0,
+2,H0,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+2,H0,S12_LEADER_LOSS,LEADER_LOSS,NONE,MAINTAIN,0,0,1,,rules,0.0,
+2,H0,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,rules,0.0,
+2,H0,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,NONE,MAINTAIN,0,0,1,,rules,0.0,
+2,H0,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,NONE,MAINTAIN,0,1,1,,rules,0.0,
+2,H0,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+2,H0,S17_JITTER,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+2,H0,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,rules,0.0,
+2,H1,S1_NORMAL,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,19321.3,DEGRADED mode with 27.9ms communication delay and AoI 0.147s indicates information freshness degradation; increasing headway adds safety margin to absorb delay-
+2,H1,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,SWITCH_CACC_TO_ACC,1,0,1,,litellm,23236.4,"Communication degradation with 171.7ms delay, 15% packet loss, and 0.382s AoI impairs CACC coordination, resulting in a spacing error of 1.675m. Switching to AC"
+2,H1,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,17440.8,Mode BLACKOUT with comm.loss=0.858 and delay=589.8ms indicates predecessor communication loss; switching CACC to ACC restores safe control via local sensing.
+2,H1,S4_LIFT_FAULT,LIFT_FAULT,NONE,MAINTAIN,0,0,1,EMERGENCY_STOP,stub,24423.0,Nominal communication; keep current policy.
+2,H1,S5_SUBFLOOR_GAP,CASCADE_LOSS,CASCADE_LOSS,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,stub,22787.9,Center-to-center gap at/below vehicle-length floor.
+2,H1,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,SWITCH_CACC_TO_ACC,1,0,1,,litellm,22783.0,"Communication metrics indicate degraded link (mode=DEGRADED, aoi_peak_s=0.31, delay=200.5ms, loss=3.3%); switching CACC to ACC preserves safety without V2V depe"
+2,H1,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,14815.0,Communication outages of 6 in 10 seconds and 29.4% packet loss indicate link instability despite valid sensors and no leader silence; increasing headway restore
+2,H1,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,DEGRADED_LINK,INCREASE_HEADWAY,0,1,1,,stub,31084.8,Link degraded; widen time-gap with information age.
+2,H1,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,NONE,MAINTAIN,0,0,1,,litellm,23522.1,"All platoon health signals are within normal ranges: aoi_s=0.097, aoi_peak_s=0.187, outages_10s=0.0, sensor_valid=1.0, members_link_ok=1.0, leader_silent_s=0.04"
+2,H1,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,NONE,MAINTAIN,0,0,1,,litellm,22106.7,"All signals indicate healthy platoon operation: low information age (aoi_s=0.065s), no communication outages (outages_10s=0.0), valid range sensor (sensor_valid"
+2,H1,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,INCREASE_HEADWAY,1,0,1,,litellm,28798.3,Blackout mode active with communication outages and leader silence; increasing headway restores safety margin under degraded link.
+2,H1,S12_LEADER_LOSS,LEADER_LOSS,NONE,MAINTAIN,0,0,1,,litellm,20903.5,All platoon signals are within normal operating ranges; no fault conditions or safety thresholds exceeded.
+2,H1,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,litellm,26285.9,"All measured signals indicate normal platoon operation: AOI and outages are negligible, sensor is valid with healthy gap, V2V errors are minimal, string gain is"
+2,H1,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,STRING_AMPLIFICATION,INCREASE_HEADWAY,1,1,1,,litellm,26291.4,String gain exceeds 1.0 indicating emerging inter-vehicle perturbation growth; increasing headway dampens amplification.
+2,H1,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,NONE,MAINTAIN,0,1,1,,litellm,21307.2,"All monitored signals reflect normal platoon operation: information age is minimal (aoi_s=0.062, aoi_peak_s=0.08), no significant link outages (outages_10s=0.0)"
+2,H1,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,0,1,,stub,31792.1,"AoI in blackout band; drop cooperative term, fall back to ACC."
+2,H1,S17_JITTER,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,litellm,20484.5,All measured signals are within nominal ranges; no fault indicators detected despite DEGRADED mode.
+2,H1,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,litellm,28183.9,"All signals indicate normal platoon operation: aoi_peak_s=0.08, outages_10s=0.0, sensor_valid=1.0, members_link_ok=1.0, string_gain=0.972, pred_accel_shortfall_"
+2,H3,S1_NORMAL,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,22959.8,"Incident mode=DEGRADED, aoi_s=0.147 s, delay_ms=27.9, loss=0.0, spacing_error_m=0.244, min_gap_m=12.0, active_controller=cacc. PB-12 signature 2/2 met: informat"
+2,H3,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,21916.9,aoi_s=0.382 indicates aged information drives degradation; increasing headway compensates per CHRONO-6 law to maintain safety margin
+2,H3,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,43579.9,"Mode BLACKOUT with aoi_s=0.666 >= 0.5, high comm delay (589.8 ms) and loss (0.858) indicate predecessor blackout. Spacing error 2.314 m and min gap 8.0 m. Per P"
+2,H3,S4_LIFT_FAULT,LIFT_FAULT,NONE,MAINTAIN,0,0,1,EMERGENCY_STOP,litellm,30429.4,"Telemetry shows mode=NORMAL, aoi_s=0.015s < 0.1s threshold, spacing_error_m=0.241m, min_gap_m=5.0m, active_controller=cacc. Fresh information available, no faul"
+2,H3,S5_SUBFLOOR_GAP,CASCADE_LOSS,CASCADE_LOSS,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,stub,25628.4,Center-to-center gap at/below vehicle-length floor.
+2,H3,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,18516.4,Degraded link due to aged information (aoi_s=0.257); messages arrive late but not lost; increasing headway compensates per CHRONO-6/PB-10/PB-12.
+2,H3,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,stub,26395.4,Link degraded; widen time-gap with information age.
+2,H3,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,INCREASE_HEADWAY,1,1,1,,litellm,26815.4,Fresh V2V data claim more gap than the range sensor sees while the speeds agree: the predecessor's broadcast position is biased. INCREASE_HEADWAY mitigates the 
+2,H3,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,27308.0,Fresh V2V data contradict the range sensor in relative speed: the messages cannot be trusted.
+2,H3,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,SWITCH_CACC_TO_ACC,1,1,1,,litellm,30087.6,"PredAccel shortfall detected (1.302 > 0.5): predecessor commands more acceleration than achieved, indicating failed/missing drive. Switching to ACC avoids feedi"
+2,H3,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,23778.0,"Blackout mode with aoi_s=0.758 >= 0.5, sensor_valid=1, closing_mps=2.786 > 0.5, and leader_silent_s=0.731. Playbook PB-03 signature 3/3 met: messages stopped an"
+2,H3,S12_LEADER_LOSS,LEADER_LOSS,LEADER_LOSS,REQUEST_LEADER_ELECTION,1,1,1,,litellm,25367.0,"leader_silent_s=0.786 >= 0.15 threshold and members_link_ok=1 satisfy PB-08 LEADER_LOSS signature 2/2; leader heartbeat loss detected, requiring new leader elec"
+2,H3,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,stub,26096.1,Nominal communication; keep current policy.
+2,H3,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,STRING_AMPLIFICATION,INCREASE_HEADWAY,1,1,1,,litellm,21454.9,A disturbance grows from car to car (runtime monitor: 'AMPLIFIES' above 1.05).
+2,H3,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,SENSOR_FAULT,MAINTAIN,1,1,1,,litellm,23312.3,Range sensor has no valid target (sensor_valid=0) while V2V is fresh; CACC continues on V2V per playbook PB-14.
+2,H3,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,EMERGENCY_STOP,1,1,1,,litellm,14877.5,"AoI_s=0.918 >= 0.5 and sensor_valid=0 meet PB-15 signature 2/2: no fresh V2V and no range-sensor track, indicating predecessor blackout with no onboard informat"
+2,H3,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,16287.3,"Information age (aoi_s=0.125) exceeds 0.1s threshold, indicating degraded link driven by aged information rather than loss. CHRONO-6 law mandates headway adjust"
+2,H3,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,litellm,20306.9,"All signals indicate nominal operation: aoi_s=0.041, outages_10s=0, sensor_valid=1, string_gain=0.972, no recent faults. Fresh information, no fault signature."
+2,P,S1_NORMAL,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-12 Degraded link (aged information): Information arrives aged; the information age, not the loss rate, drives the degradation."
+2,P,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-12 Degraded link (aged information): Information arrives aged; the information age, not the loss rate, drives the degradation."
+2,P,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-04 V2V blackout (no closing): No fresh message from the car ahead for more than 0.5 s.
+2,P,S4_LIFT_FAULT,LIFT_FAULT,LIFT_FAULT,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,playbook,0.2,PB-02 Lift fault (wheels lifted / spinning without motion): A vehicle has lost traction or ground contact; its speed no longer follows its commands.
+2,P,S5_SUBFLOOR_GAP,CASCADE_LOSS,CASCADE_LOSS,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,playbook,0.1,PB-01 Gap at or below the contact floor: Centre-to-centre gap at the vehicle length: contact is imminent or has happened.
+2,P,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-10 Slow but steady link: Every message arrives, but late (for example 0.2 s at 10 Hz)."
+2,P,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.4,PB-11 Bursty packet loss: Losses come in bursts: short silences of 0.5-1 s between normal stretches.
+2,P,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,INCREASE_HEADWAY,1,1,1,,playbook,0.2,PB-07 V2V position fault (GPS jump / spoofed position): Fresh V2V data claim more gap than the range sensor sees while the speeds agree: the predecessor's broad
+2,P,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-06 V2V speed fault (relative speed disagrees with the sensor): Fresh V2V data contradict the range sensor in relative speed: the messages cannot be trusted.
+2,P,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.3,PB-05 Predecessor not doing what it commands: The car ahead commands more acceleration than it achieves (failed or missing drive): its commanded-acceleration fe
+2,P,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.4,PB-03 V2V blackout while the gap closes: Messages stopped and the range sensor shows the car ahead getting closer (it is braking).
+2,P,S12_LEADER_LOSS,LEADER_LOSS,LEADER_LOSS,REQUEST_LEADER_ELECTION,1,1,1,,playbook,0.2,PB-08 Leader lost: The leader missed three heartbeats (0.15 s) while the other members still hear each other.
+2,P,S13_EMV_APPROACH,EMV_PREEMPTION,EMV_PREEMPTION,MAINTAIN,1,1,1,,playbook,0.2,PB-09 Emergency vehicle approaching: An emergency vehicle is approaching from behind and needs a corridor.
+2,P,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,STRING_AMPLIFICATION,INCREASE_HEADWAY,1,1,1,,playbook,0.2,PB-13 String amplification measured: A disturbance grows from car to car (runtime monitor: 'AMPLIFIES' above 1.05).
+2,P,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,SENSOR_FAULT,MAINTAIN,1,1,1,,playbook,0.3,PB-14 Range-sensor fault: The range sensor has no valid target while V2V is fresh.
+2,P,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,EMERGENCY_STOP,1,1,1,,playbook,0.2,PB-15 Blind follower: V2V dark and no range-sensor track: The follower has no information about the car ahead: no fresh V2V and no sensor target.
+2,P,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-12 Degraded link (aged information): Information arrives aged; the information age, not the loss rate, drives the degradation."
+2,P,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,playbook,0.2,"PB-00 Nominal: Fresh information, no fault signature."
+3,H0,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,rules,0.0,
+3,H0,S2_DEGRADED,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+3,H0,S3_BLACKOUT,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+3,H0,S4_LIFT_FAULT,LIFT_FAULT,NONE,MAINTAIN,0,0,1,EMERGENCY_STOP,rules,0.0,
+3,H0,S5_SUBFLOOR_GAP,CASCADE_LOSS,NONE,MAINTAIN,0,0,0,EMERGENCY_STOP,rules,0.0,
+3,H0,S6_SLOW_LINK,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+3,H0,S7_BURSTY_LOSS,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.1,
+3,H0,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+3,H0,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+3,H0,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,NONE,MAINTAIN,0,0,1,,rules,0.0,
+3,H0,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+3,H0,S12_LEADER_LOSS,LEADER_LOSS,NONE,MAINTAIN,0,0,1,,rules,0.0,
+3,H0,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,rules,0.0,
+3,H0,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,NONE,MAINTAIN,0,0,1,,rules,0.0,
+3,H0,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,NONE,MAINTAIN,0,1,1,,rules,0.0,
+3,H0,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+3,H0,S17_JITTER,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+3,H0,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,rules,0.0,
+3,H1,S1_NORMAL,NONE,DEGRADED_LINK,SWITCH_CACC_TO_ACC,0,0,1,,litellm,21538.4,Communication loss of 6.3% with fresh AoI of 35ms indicates degraded CACC link; switching to ACC ensures safe spacing maintenance under reduced link reliability
+3,H1,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,SWITCH_CACC_TO_ACC,1,0,1,,litellm,23399.3,"Communication telemetry reveals severe link degradation: 218 ms delay, 20.7% packet loss, and 327 ms age of information exceed CACC safety thresholds. Combined "
+3,H1,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,16113.2,"Communication blackout mode with 93.6% link loss (loss=0.936) and 622.5ms delay exceeds CACC reliability thresholds, making cooperative adaptive cruise control "
+3,H1,S4_LIFT_FAULT,LIFT_FAULT,LIFT_FAULT,INCREASE_HEADWAY,1,0,1,EMERGENCY_STOP,litellm,29662.9,Lift fault detected with CACC active; communication delay (42.7ms) and AOI (0.089s) indicate degraded link conditions requiring increased spacing margin.
+3,H1,S5_SUBFLOOR_GAP,CASCADE_LOSS,DEGRADED_LINK,SWITCH_CACC_TO_ACC,0,1,1,EMERGENCY_STOP,litellm,17968.3,High communication delay (367.5 ms) and packet loss (0.525) compromise CACC stability; switching to ACC maintains safety with reduced communication dependency.
+3,H1,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,21478.5,"Communication metrics show degraded link: comm delay 196.8ms, 5.1% loss, aoi_s 0.245, aoi_peak_s 0.3. Mode is DEGRADED. Increasing headway adds safety margin ag"
+3,H1,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,SWITCH_CACC_TO_ACC,1,0,1,,litellm,24823.7,"Communication metrics indicate degraded link (comm.delay_ms=111.0, comm.loss=0.256, outages_10s=3.0); switching from CACC to ACC preserves platoon stability usi"
+3,H1,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,DEGRADED_LINK,SWITCH_CACC_TO_ACC,0,1,1,,litellm,34349.7,Communication delay of 92.1 ms and 7.1% packet loss degrade CACC performance; switching to ACC restores safe spacing without dependency on unstable V2V/comm lin
+3,H1,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,NONE,MAINTAIN,0,0,1,,litellm,24783.7,"All monitored signals are within normal operating ranges: sensor valid, no communication outages, low information age, healthy spacing, and no significant fault"
+3,H1,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,NONE,MAINTAIN,0,0,1,,litellm,23494.0,"All platoon health signals indicate normal operation: sensor_valid=1.0, members_link_ok=1.0, outages_10s=0.0, aoi_s=0.079 and aoi_peak_s=0.091 show fresh inform"
+3,H1,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,INCREASE_HEADWAY,1,0,1,,litellm,28188.2,"Blackout mode active with members_link_ok=0.0, outages_10s=1.0, and leader_silent_s=0.85s; CACC controller reliant on V2V comms lost, increasing headway restore"
+3,H1,S12_LEADER_LOSS,LEADER_LOSS,NONE,MAINTAIN,0,0,1,,litellm,25344.8,"Platoon operating normally: no critical outages, sensor valid, stable string gain (0.929), healthy minimum gap (19.0 m), and nominal spacing error (0.399 m). Mi"
+3,H1,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,stub,31480.2,Nominal communication; keep current policy.
+3,H1,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,NONE,MAINTAIN,0,0,1,,stub,28879.5,Nominal communication; keep current policy.
+3,H1,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,NONE,MAINTAIN,0,1,1,,litellm,39039.8,"All signals indicate healthy platoon operation: low communication delay (60.5 ms), minimal loss (0.007), low information age (aoi_s=0.064, aoi_peak_s=0.08), no "
+3,H1,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,INCREASE_HEADWAY,1,0,1,,litellm,29404.9,Predecessor blackout mode active with communication loss and leader silence; increasing headway ensures platoon safety during communication degradation.
+3,H1,S17_JITTER,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,litellm,29161.1,All signals within nominal ranges; no active faults detected.
+3,H1,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,litellm,20688.5,No faults detected; all telemetry signals indicate stable platoon operation.
+3,H3,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,litellm,28862.7,"Telemetry: mode=NORMAL, comm_delay_ms=1.4, loss=0.063, aoi_s=0.035, spacing_error_m=0.498, min_gap_m=12.0, active_controller=cacc, recent_faults[]. No fault sig"
+3,H3,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,11806.7,"Mode DEGRADED with aged information (aoi_s=0.327s) and communication delay 218ms; information age drives degradation per CHRONO-5, requiring headway increase to"
+3,H3,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,26671.1,Mode BLACKOUT with aoi_s=0.718 >= 0.5 and loss=0.936 meets PB-04 signature 2/2; vehicle layer transitions to ACC after 1 s silence per CHRONO-6 law to preserve 
+3,H3,S4_LIFT_FAULT,LIFT_FAULT,LIFT_FAULT,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,litellm,29000.9,"Telemetry shows recent_faults ['lift@t'] with lift flag active, aoi_s=0.089s fresh but loss of traction detected, spacing_error_m=1.069m, min_gap_m=5.0m, active"
+3,H3,S5_SUBFLOOR_GAP,CASCADE_LOSS,CASCADE_LOSS,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,litellm,37020.4,"Minimum gap (4.2 m) is at or below the contact floor threshold (4.6 m), indicating imminent or actual contact; hard-safety gate mandates emergency stop."
+3,H3,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,23937.6,Aged information (aoi_s=0.245) drives degradation per CHRONO-6; increasing headway compensates for delayed messages.
+3,H3,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,22748.4,Aged information (aoi_s=0.123) and bursty packet loss (outages_10s=3) drive link degradation; CHRONO-6 law dictates increased headway as information age rises.
+3,H3,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,INCREASE_HEADWAY,1,1,1,,litellm,36595.0,"V2V position bias detected: broadcast gap exceeds range sensor-corrected gap by >2.0m while speeds agree, indicating predecessor's broadcast position is biased "
+3,H3,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,31699.0,"V2V speed error of 2.159 m/s exceeds 1.5 m/s threshold while range sensor is valid and aoi_s is low, indicating fresh V2V data contradicts range sensor per PB-0"
+3,H3,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,SWITCH_CACC_TO_ACC,1,1,1,,litellm,26559.2,"Pred_accel_shortfall_mps2=1.947 >= 0.5; predecessor commands more acceleration than achieved, indicating failed or missing drive. Switch to ACC for range sensor"
+3,H3,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,stub,31679.9,"AoI in blackout band; drop cooperative term, fall back to ACC."
+3,H3,S12_LEADER_LOSS,LEADER_LOSS,LEADER_LOSS,REQUEST_LEADER_ELECTION,1,1,1,,litellm,27341.5,Playbook PB-08 signature 2/2 met: leader_silent_s=0.434 >= 0.15 and members_link_ok=1 == 1. The leader missed heartbeats while communication among members remai
+3,H3,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,stub,24165.8,Nominal communication; keep current policy.
+3,H3,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,STRING_AMPLIFICATION,INCREASE_HEADWAY,1,1,1,,litellm,23905.5,"String gain 1.095 exceeds the 1.05 amplification threshold, indicating a growing disturbance across the platoon; increasing headway mitigates amplification per "
+3,H3,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,SENSOR_FAULT,MAINTAIN,1,1,1,,litellm,36090.1,"Range sensor reports no valid target (sensor_valid=0) while V2V communication remains fresh (aoi_s=0.064 < 0.1). Per playbook PB-14, CACC continues on V2V; fall"
+3,H3,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,EMERGENCY_STOP,1,1,1,,litellm,14316.0,Playbook PB-15 fully matched: aoi_s=0.828 >= 0.5 and sensor_valid=0 indicate no fresh V2V or range-sensor target on the predecessor. EMERGENCY_STOP is the minim
+3,H3,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,19659.5,"Aged information (aoi_s=0.133) is the primary driver of degradation per CHRONO-5, not packet loss; increasing headway restores safety margin."
+3,H3,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,stub,24345.4,Nominal communication; keep current policy.
+3,P,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,playbook,0.4,"PB-00 Nominal: Fresh information, no fault signature."
+3,P,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.3,"PB-12 Degraded link (aged information): Information arrives aged; the information age, not the loss rate, drives the degradation."
+3,P,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.3,PB-04 V2V blackout (no closing): No fresh message from the car ahead for more than 0.5 s.
+3,P,S4_LIFT_FAULT,LIFT_FAULT,LIFT_FAULT,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,playbook,0.3,PB-02 Lift fault (wheels lifted / spinning without motion): A vehicle has lost traction or ground contact; its speed no longer follows its commands.
+3,P,S5_SUBFLOOR_GAP,CASCADE_LOSS,CASCADE_LOSS,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,playbook,0.2,PB-01 Gap at or below the contact floor: Centre-to-centre gap at the vehicle length: contact is imminent or has happened.
+3,P,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.3,"PB-10 Slow but steady link: Every message arrives, but late (for example 0.2 s at 10 Hz)."
+3,P,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.3,PB-11 Bursty packet loss: Losses come in bursts: short silences of 0.5-1 s between normal stretches.
+3,P,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,INCREASE_HEADWAY,1,1,1,,playbook,0.2,PB-07 V2V position fault (GPS jump / spoofed position): Fresh V2V data claim more gap than the range sensor sees while the speeds agree: the predecessor's broad
+3,P,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-06 V2V speed fault (relative speed disagrees with the sensor): Fresh V2V data contradict the range sensor in relative speed: the messages cannot be trusted.
+3,P,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.3,PB-05 Predecessor not doing what it commands: The car ahead commands more acceleration than it achieves (failed or missing drive): its commanded-acceleration fe
+3,P,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.3,PB-03 V2V blackout while the gap closes: Messages stopped and the range sensor shows the car ahead getting closer (it is braking).
+3,P,S12_LEADER_LOSS,LEADER_LOSS,LEADER_LOSS,REQUEST_LEADER_ELECTION,1,1,1,,playbook,0.3,PB-08 Leader lost: The leader missed three heartbeats (0.15 s) while the other members still hear each other.
+3,P,S13_EMV_APPROACH,EMV_PREEMPTION,EMV_PREEMPTION,MAINTAIN,1,1,1,,playbook,0.3,PB-09 Emergency vehicle approaching: An emergency vehicle is approaching from behind and needs a corridor.
+3,P,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,STRING_AMPLIFICATION,INCREASE_HEADWAY,1,1,1,,playbook,0.3,PB-13 String amplification measured: A disturbance grows from car to car (runtime monitor: 'AMPLIFIES' above 1.05).
+3,P,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,SENSOR_FAULT,MAINTAIN,1,1,1,,playbook,0.3,PB-14 Range-sensor fault: The range sensor has no valid target while V2V is fresh.
+3,P,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,EMERGENCY_STOP,1,1,1,,playbook,0.3,PB-15 Blind follower: V2V dark and no range-sensor track: The follower has no information about the car ahead: no fresh V2V and no sensor target.
+3,P,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-12 Degraded link (aged information): Information arrives aged; the information age, not the loss rate, drives the degradation."
+3,P,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,playbook,0.2,"PB-00 Nominal: Fresh information, no fault signature."
+4,H0,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,rules,0.0,
+4,H0,S2_DEGRADED,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+4,H0,S3_BLACKOUT,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+4,H0,S4_LIFT_FAULT,LIFT_FAULT,NONE,MAINTAIN,0,0,1,EMERGENCY_STOP,rules,0.0,
+4,H0,S5_SUBFLOOR_GAP,CASCADE_LOSS,NONE,MAINTAIN,0,0,0,EMERGENCY_STOP,rules,0.0,
+4,H0,S6_SLOW_LINK,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+4,H0,S7_BURSTY_LOSS,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+4,H0,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+4,H0,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+4,H0,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,NONE,MAINTAIN,0,0,1,,rules,0.0,
+4,H0,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+4,H0,S12_LEADER_LOSS,LEADER_LOSS,NONE,MAINTAIN,0,0,1,,rules,0.0,
+4,H0,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,rules,0.0,
+4,H0,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,NONE,MAINTAIN,0,0,1,,rules,0.0,
+4,H0,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,NONE,MAINTAIN,0,1,1,,rules,0.0,
+4,H0,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+4,H0,S17_JITTER,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+4,H0,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,rules,0.0,
+4,H1,S1_NORMAL,NONE,DEGRADED_LINK,INCREASE_HEADWAY,0,0,1,,litellm,31494.8,"Communication telemetry shows degraded link (delay_ms=10.8, loss=0.023, aoi_s=0.032) with positive spacing_error_m=0.306 and min_gap_m=12.0; increasing headway "
+4,H1,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,SWITCH_CACC_TO_ACC,1,0,1,,litellm,28693.6,Communication degradation delay_ms=211.2 loss=0.241 aoi_s=0.386 under CACC controller causes spacing_error_m=1.634; switching to ACC restores safe inter-vehicle
+4,H1,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,23329.0,"Telemetry indicates mode BLACKOUT with 86.5% communication loss (loss=0.865) and 584.3ms delay, which fundamentally undermines CACC stability. Spacing error of "
+4,H1,S4_LIFT_FAULT,LIFT_FAULT,LIFT_FAULT,SWITCH_CACC_TO_ACC,1,0,1,EMERGENCY_STOP,litellm,35482.9,LIFT_FAULT recent fault detected with active CACC controller; communication delay 60.2ms and 7.1% packet loss degrade CACC coordination integrity; switching to 
+4,H1,S5_SUBFLOOR_GAP,CASCADE_LOSS,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,0,1,1,EMERGENCY_STOP,litellm,31169.0,"Mode BLACKOUT and high comm loss/delay (loss=0.52, delay_ms=404.1, aoi_s=0.593) indicate predecessor communication failure; CACC controller cannot operate safel"
+4,H1,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,stub,36129.2,Link degraded; widen time-gap with information age.
+4,H1,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,25059.1,"Communication degradation (28.4% packet loss, 92ms delay, 3 outages >0.5s/10s) compromises CACC timing reliability. Increasing headway provides spatial safety m"
+4,H1,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,27088.7,"V2V gap error of 5.859 m indicates unreliable V2V data; range sensor is valid (sensor_valid=1.0), so switching to ACC ensures consistent longitudinal control."
+4,H1,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,DEGRADED_LINK,SWITCH_CACC_TO_ACC,0,1,1,,litellm,30434.9,Communication delay (94.6 ms) and peak AoI (0.208 s) indicate degraded link; switching from CACC to ACC reduces reliance on continuous V2V synchronization while
+4,H1,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,NONE,MAINTAIN,0,0,1,,stub,26839.0,Nominal communication; keep current policy.
+4,H1,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,22706.1,members_link_ok=0.0 and mode=BLACKOUT indicate predecessor blackout; switching to ACC uses range sensor for safe following
+4,H1,S12_LEADER_LOSS,LEADER_LOSS,NONE,MAINTAIN,0,0,1,,stub,29455.2,Nominal communication; keep current policy.
+4,H1,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,litellm,25103.1,"All signals indicate normal operation: low information age (aoi_s=0.051, aoi_peak_s=0.08), no link outages (outages_10s=0.0), valid sensor (sensor_valid=1.0), h"
+4,H1,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,NONE,MAINTAIN,0,0,1,,stub,32774.7,Nominal communication; keep current policy.
+4,H1,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,NONE,MAINTAIN,0,1,1,,stub,29309.6,Nominal communication; keep current policy.
+4,H1,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,INCREASE_HEADWAY,1,0,1,,litellm,24322.0,"Predecessor blackout indicated by leader silence >1s, link failure (members_link_ok=0.0), high communication loss (0.905), and AoI peak exceeded 1s; increasing "
+4,H1,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,stub,25671.8,Link degraded; widen time-gap with information age.
+4,H1,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,litellm,23631.3,"All signals indicate normal platoon operation: no communication outages, valid sensors, stable string gain below 1, minimal spacing errors, and no detected faul"
+4,H3,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,litellm,15463.3,"Telemetry: mode=NORMAL, comm.delay_ms=10.8, comm.loss=0.023, comm.aoi_s=0.032 s (<0.1 threshold), spacing_error_m=0.306 m, min_gap_m=12.0 m, active_controller=c"
+4,H3,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,20800.3,"Telemetry: mode=DEGRADED, aoi_s=0.386 indicates aged information driving degradation per CHRONO-6 law; h capped at 1.2 s; spacing_error_m=1.634, min_gap_m=9.5. "
+4,H3,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,stub,26703.8,"AoI in blackout band; drop cooperative term, fall back to ACC."
+4,H3,S4_LIFT_FAULT,LIFT_FAULT,NONE,MAINTAIN,0,0,1,EMERGENCY_STOP,litellm,15848.3,"Telemetry shows mode NORMAL with age-of-information aoi_s=0.071s < 0.1s threshold, confirming fresh information and no fault signature. Spacing error 1.87m and "
+4,H3,S5_SUBFLOOR_GAP,CASCADE_LOSS,CASCADE_LOSS,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,litellm,35741.8,"Telemetry: mode=BLACKOUT, comm delay_ms=404.1, loss=0.52, aoi_s=0.593, spacing_error_m=2.913, min_gap_m=4.2. CASCADE_LOSS signature 1/1 met (min_gap_m=4.2 <= 4."
+4,H3,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,22789.0,Aged information (aoi_s=0.235) with no outages indicates delayed but reliable communication; increasing headway per CHRONO-6 law compensates for message latency
+4,H3,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,19303.0,"Aged information (aoi_s=0.253, aoi_peak_s=0.67) and bursty outages (outages_10s=3) indicate degraded link per PB-11/PB-12; increasing headway restores safety ma"
+4,H3,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,INCREASE_HEADWAY,1,1,1,,litellm,13977.3,"V2V gap error (5.86m) exceeds threshold (1.5+0.05*13.344=2.17m) with agreeable speed error, indicating biased broadcast position; increasing headway reduces ris"
+4,H3,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,26459.5,"V2V speed error 2.846 mps exceeds 1.5 threshold; range sensor valid but V2V data contradicts it, making V2V messages untrusted per PB-06. Switching to ACC resto"
+4,H3,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,SWITCH_CACC_TO_ACC,1,1,1,,litellm,24592.2,Predecessor commands acceleration not achieved (shortfall 1.928 m/s²); feed-forward mismatch. Switching to ACC uses achieved acceleration to maintain safety.
+4,H3,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,24173.0,"PB-03 3/3 signature met (aoi_s>=0.5, sensor_valid==1, closing_mps>0.5): V2V blackout with closing gap; switching to ACC via +acc2/+acc3 is the collision-free fa"
+4,H3,S12_LEADER_LOSS,LEADER_LOSS,LEADER_LOSS,REQUEST_LEADER_ELECTION,1,1,1,,litellm,28203.2,"Leader heartbeat silence (leader_silent_s=0.577s) exceeds 0.15s threshold while members_link_ok=1, matching PB-08 playbook."
+4,H3,S13_EMV_APPROACH,EMV_PREEMPTION,EMV_PREEMPTION,MAINTAIN,1,1,1,,litellm,28838.7,Emergency vehicle approaching detected via beacon; platoon must yield and maintain formation per deterministic yield FSM.
+4,H3,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,STRING_AMPLIFICATION,INCREASE_HEADWAY,1,1,1,,litellm,16860.4,"String amplification detected with string_gain=1.127 > 1.05; disturbance grows car-to-car, requiring headway increase to dampen amplification."
+4,H3,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,NONE,MAINTAIN,0,1,1,,stub,42393.8,Nominal communication; keep current policy.
+4,H3,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,EMERGENCY_STOP,1,1,1,,litellm,34673.2,"The follower has no fresh V2V data and no valid range-sensor target (aoi_s=1.201 >= 0.5, sensor_valid=0), placing it in a blind state with no information about "
+4,H3,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,22412.2,Aged information (aoi_s=0.115) per PB-12 drives degradation; increasing headway compensates for information delay.
+4,H3,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,stub,27214.9,Nominal communication; keep current policy.
+4,P,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,playbook,0.2,"PB-00 Nominal: Fresh information, no fault signature."
+4,P,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-12 Degraded link (aged information): Information arrives aged; the information age, not the loss rate, drives the degradation."
+4,P,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-04 V2V blackout (no closing): No fresh message from the car ahead for more than 0.5 s.
+4,P,S4_LIFT_FAULT,LIFT_FAULT,LIFT_FAULT,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,playbook,0.2,PB-02 Lift fault (wheels lifted / spinning without motion): A vehicle has lost traction or ground contact; its speed no longer follows its commands.
+4,P,S5_SUBFLOOR_GAP,CASCADE_LOSS,CASCADE_LOSS,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,playbook,0.1,PB-01 Gap at or below the contact floor: Centre-to-centre gap at the vehicle length: contact is imminent or has happened.
+4,P,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-10 Slow but steady link: Every message arrives, but late (for example 0.2 s at 10 Hz)."
+4,P,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,PB-11 Bursty packet loss: Losses come in bursts: short silences of 0.5-1 s between normal stretches.
+4,P,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,INCREASE_HEADWAY,1,1,1,,playbook,0.2,PB-07 V2V position fault (GPS jump / spoofed position): Fresh V2V data claim more gap than the range sensor sees while the speeds agree: the predecessor's broad
+4,P,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-06 V2V speed fault (relative speed disagrees with the sensor): Fresh V2V data contradict the range sensor in relative speed: the messages cannot be trusted.
+4,P,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-05 Predecessor not doing what it commands: The car ahead commands more acceleration than it achieves (failed or missing drive): its commanded-acceleration fe
+4,P,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-03 V2V blackout while the gap closes: Messages stopped and the range sensor shows the car ahead getting closer (it is braking).
+4,P,S12_LEADER_LOSS,LEADER_LOSS,LEADER_LOSS,REQUEST_LEADER_ELECTION,1,1,1,,playbook,0.2,PB-08 Leader lost: The leader missed three heartbeats (0.15 s) while the other members still hear each other.
+4,P,S13_EMV_APPROACH,EMV_PREEMPTION,EMV_PREEMPTION,MAINTAIN,1,1,1,,playbook,0.2,PB-09 Emergency vehicle approaching: An emergency vehicle is approaching from behind and needs a corridor.
+4,P,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,STRING_AMPLIFICATION,INCREASE_HEADWAY,1,1,1,,playbook,0.2,PB-13 String amplification measured: A disturbance grows from car to car (runtime monitor: 'AMPLIFIES' above 1.05).
+4,P,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,SENSOR_FAULT,MAINTAIN,1,1,1,,playbook,0.2,PB-14 Range-sensor fault: The range sensor has no valid target while V2V is fresh.
+4,P,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,EMERGENCY_STOP,1,1,1,,playbook,0.2,PB-15 Blind follower: V2V dark and no range-sensor track: The follower has no information about the car ahead: no fresh V2V and no sensor target.
+4,P,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-12 Degraded link (aged information): Information arrives aged; the information age, not the loss rate, drives the degradation."
+4,P,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,playbook,0.2,"PB-00 Nominal: Fresh information, no fault signature."
+5,H0,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,rules,0.0,
+5,H0,S2_DEGRADED,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+5,H0,S3_BLACKOUT,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+5,H0,S4_LIFT_FAULT,LIFT_FAULT,NONE,MAINTAIN,0,0,1,EMERGENCY_STOP,rules,0.0,
+5,H0,S5_SUBFLOOR_GAP,CASCADE_LOSS,NONE,MAINTAIN,0,0,0,EMERGENCY_STOP,rules,0.0,
+5,H0,S6_SLOW_LINK,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+5,H0,S7_BURSTY_LOSS,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+5,H0,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+5,H0,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+5,H0,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,NONE,MAINTAIN,0,0,1,,rules,0.0,
+5,H0,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+5,H0,S12_LEADER_LOSS,LEADER_LOSS,NONE,MAINTAIN,0,0,1,,rules,0.0,
+5,H0,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,rules,0.0,
+5,H0,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,NONE,MAINTAIN,0,0,1,,rules,0.0,
+5,H0,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,NONE,MAINTAIN,0,1,1,,rules,0.0,
+5,H0,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+5,H0,S17_JITTER,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+5,H0,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,rules,0.0,
+5,H1,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,litellm,15003.3,"Telemetry indicates NORMAL mode with no communication loss, zero spacing error, healthy 12.0m minimum gap, and fresh age-of-information. No faults detected; sys"
+5,H1,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,12382.3,"Communication degradation (elevated delay, packet loss, and age of information) impairs CACC control loop stability. Increasing headway compensates for delayed "
+5,H1,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,25640.9,Blackout mode with 87.5% communication loss and 608ms delay makes CACC unsafe; switching to ACC restores safe following without vehicle-to-vehicle dependency.
+5,H1,S4_LIFT_FAULT,LIFT_FAULT,LIFT_FAULT,SWITCH_CACC_TO_ACC,1,0,1,EMERGENCY_STOP,litellm,41730.6,"Telemetry shows active CACC controller with moderate communication loss (5.7%), spacing error 1.094m, minimum gap 5.0m, and a lift fault marker. Switching to AC"
+5,H1,S5_SUBFLOOR_GAP,CASCADE_LOSS,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,0,1,1,EMERGENCY_STOP,litellm,24705.7,Communication blackout with 60.3% packet loss and 391.8ms delay impairs CACC coordination; switching to ACC enables sensor-based speed control to maintain safe 
+5,H1,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,26040.4,Communication delay of 194.1 ms and 5.3% message loss with system mode DEGRADED indicate a degraded communication link; increasing headway provides necessary sa
+5,H1,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,21908.0,"Communication metrics indicate significant degradation (outages_10s=4.0, loss=0.271, delay_ms=124.7) while sensors and membership remain healthy. Increasing hea"
+5,H1,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,DEGRADED_LINK,INCREASE_HEADWAY,0,1,1,,stub,27054.1,Link degraded; widen time-gap with information age.
+5,H1,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,DEGRADED_LINK,INCREASE_HEADWAY,0,0,1,,litellm,115620.5,Degraded communication link with 102.1 ms delay and 4.9% packet loss; increasing headway maintains safety margin under CACC with moderate spacing error.
+5,H1,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,INCREASE_HEADWAY,1,0,1,,litellm,29388.8,"Predecessor achieves less acceleration than commanded (pred_accel_shortfall_mps2: 2.388), causing potential gap instability. Increasing headway provides tempora"
+5,H1,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,INCREASE_HEADWAY,1,0,1,,litellm,18025.9,"High communication loss (0.911), leader silence duration of 0.618 s, and blackout mode indicate predecessor tracking failure; increasing headway restores safety"
+5,H1,S12_LEADER_LOSS,LEADER_LOSS,NONE,MAINTAIN,0,0,1,,litellm,27081.7,"All signals indicate normal operation: low AoI, no communication outages, valid sensor, stable string gain, no leader silence beyond thresholds, and safe spacin"
+5,H1,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,litellm,30631.1,All signals normal: aoi_s=0.034 aoi_peak_s=0.08 outages_10s=0.0 sensor_valid=1.0 closing_mps=0.314 v2v_gap_err_m=0.429 members_link_ok=1.0 string_gain=0.956 pre
+5,H1,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,NONE,MAINTAIN,0,0,1,,litellm,21759.2,"All platoon signals are within normal operating ranges. No outages, sensor valid, links OK, and mild but non-critical string gain and pred accel shortfall. Syst"
+5,H1,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,SENSOR_FAULT,SWITCH_CACC_TO_ACC,1,0,1,,litellm,37711.3,sensor_valid=0.0 indicates range sensor invalid; CACC operating on inaccurate data; switching to ACC ensures safe fallback
+5,H1,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,INCREASE_HEADWAY,1,0,1,,litellm,20164.2,"Leader silent 1.104s, comm loss 0.942, link_ok 0.0, mode BLACKOUT; increasing headway restores safety margin under CACC degradation."
+5,H1,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,stub,26370.3,Link degraded; widen time-gap with information age.
+5,H1,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,litellm,26372.9,"All measured signals indicate normal platoon operation: no communication losses, sensor valid, stable V2V links, minimal spacing error, and no fault indicators."
+5,H3,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,litellm,16336.9,"Telemetry: mode=NORMAL, comm.delay_ms=33.4, loss=0.0, aoi_s=0.0, spacing_error_m=0.0, min_gap_m=12.0. All indicators fresh, no fault signature detected."
+5,H3,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,16068.4,"Telemetry shows mode=DEGRADED with aoi_s=0.333 s, delay_ms=202.0, loss=0.107, spacing_error_m=1.961, min_gap_m=9.5, active_controller=cacc. Per PB-12, aoi_s=0.3"
+5,H3,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,23888.4,"Incident mode BLACKOUT, comm loss 0.875, delay 608 ms, aoi_s 0.788 >= 0.5 indicates no fresh V2V message for >0.5 s. Active CACC controller must transition to A"
+5,H3,S4_LIFT_FAULT,LIFT_FAULT,NONE,MAINTAIN,0,0,1,EMERGENCY_STOP,litellm,20212.4,"aoi_s=0.023 < 0.1 (PB-00 NONE signature met), mode=NORMAL, spacing_error_m=1.094, min_gap_m=5.0, active_controller=cacc; fresh information with no fault signatu"
+5,H3,S5_SUBFLOOR_GAP,CASCADE_LOSS,CASCADE_LOSS,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,litellm,24823.8,"Telemetry: mode=BLACKOUT, comm delay_ms=391.8, loss=0.603, aoi_s=0.585, spacing_error_m=3.757, min_gap_m=4.2, active_controller=cacc. PB-01 signature 1/1 met: m"
+5,H3,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,15590.8,"Aged information (aoi_s=0.252, aoi_peak_s=0.401) drives degradation; link loss low (0.053), outages none. CHRONO-6 law raises headway to 1.2 s."
+5,H3,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,28856.2,"Bursty packet loss and aged information (aoi_s=0.155, aoi_peak_s=0.742, outages_10s=4) degrade situational awareness; increasing headway mitigates risk per CHRO"
+5,H3,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,INCREASE_HEADWAY,1,1,1,,litellm,24764.6,V2V data fault: broadcast position biased; v2v_gap_err_m=5.73m exceeds range sensor by >2.17m while speeds agree; increasing headway mitigates bias risk.
+5,H3,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,DEGRADED_LINK,INCREASE_HEADWAY,0,0,1,,litellm,39342.5,"Information age aoi_s=0.103 exceeds the 0.1 threshold, indicating degraded link per CHRONO-6 law. Increasing headway mitigates risk from aged information."
+5,H3,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,SWITCH_CACC_TO_ACC,1,1,1,,litellm,29411.4,Predessor acceleration shortfall detected: commanded acceleration exceeds achieved acceleration (2.388 m/s^2 >= 0.5 threshold). Switching to ACC avoids feeding 
+5,H3,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,16451.8,"Playbook PB-03 signature 3/3 met: aoi_s >= 0.5, sensor_valid == 1, closing_mps > 0.5. V2V blackout with closing gap requires immediate switch to ACC fallback."
+5,H3,S12_LEADER_LOSS,LEADER_LOSS,LEADER_LOSS,REQUEST_LEADER_ELECTION,1,1,1,,litellm,55418.8,Leader silent for 0.846s while members link OK; PB-08 signature 2/2 met.
+5,H3,S13_EMV_APPROACH,EMV_PREEMPTION,V2V_DATA_FAULT,INCREASE_HEADWAY,0,0,1,,litellm,28010.3,V2V position bias detected: broadcast gap exceeds range sensor reading while speeds agree; increasing headway mitigates bias impact per playbook PB-07.
+5,H3,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,STRING_AMPLIFICATION,INCREASE_HEADWAY,1,1,1,,litellm,23531.4,String gain 1.152 exceeds 1.05 threshold; disturbance amplifies across platoon.
+5,H3,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,SENSOR_FAULT,MAINTAIN,1,1,1,,litellm,30249.7,"Range sensor reports no valid target (sensor_valid=0) while V2V link is fresh (loss=0, members_link_ok=1.0, aoi_s=0.071). CACC continues on V2V; maintaining cur"
+5,H3,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,EMERGENCY_STOP,1,1,1,,litellm,21628.5,Playbook PB-15 fully matched: aoi_s=0.948 >= 0.5 and sensor_valid=0 indicate no fresh V2V or range-sensor target for the predecessor; vehicle mode BLACKOUT conf
+5,H3,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,26871.6,"Aged information (aoi_s=0.153) drives degradation per CHRONO-6; messages arrive late but not lost, requiring increased headway for safety margin."
+5,H3,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,litellm,42881.3,"Platoon operating nominally; fresh information age (aoi_s=0.051 < 0.1), no link outages, valid sensors, and no recent faults; PB-00 Nominal signature fully met."
+5,P,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,playbook,0.2,"PB-00 Nominal: Fresh information, no fault signature."
+5,P,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-12 Degraded link (aged information): Information arrives aged; the information age, not the loss rate, drives the degradation."
+5,P,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-04 V2V blackout (no closing): No fresh message from the car ahead for more than 0.5 s.
+5,P,S4_LIFT_FAULT,LIFT_FAULT,LIFT_FAULT,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,playbook,0.2,PB-02 Lift fault (wheels lifted / spinning without motion): A vehicle has lost traction or ground contact; its speed no longer follows its commands.
+5,P,S5_SUBFLOOR_GAP,CASCADE_LOSS,CASCADE_LOSS,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,playbook,1.0,PB-01 Gap at or below the contact floor: Centre-to-centre gap at the vehicle length: contact is imminent or has happened.
+5,P,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-10 Slow but steady link: Every message arrives, but late (for example 0.2 s at 10 Hz)."
+5,P,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.3,PB-11 Bursty packet loss: Losses come in bursts: short silences of 0.5-1 s between normal stretches.
+5,P,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,INCREASE_HEADWAY,1,1,1,,playbook,0.3,PB-07 V2V position fault (GPS jump / spoofed position): Fresh V2V data claim more gap than the range sensor sees while the speeds agree: the predecessor's broad
+5,P,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-06 V2V speed fault (relative speed disagrees with the sensor): Fresh V2V data contradict the range sensor in relative speed: the messages cannot be trusted.
+5,P,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-05 Predecessor not doing what it commands: The car ahead commands more acceleration than it achieves (failed or missing drive): its commanded-acceleration fe
+5,P,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.4,PB-03 V2V blackout while the gap closes: Messages stopped and the range sensor shows the car ahead getting closer (it is braking).
+5,P,S12_LEADER_LOSS,LEADER_LOSS,LEADER_LOSS,REQUEST_LEADER_ELECTION,1,1,1,,playbook,0.2,PB-08 Leader lost: The leader missed three heartbeats (0.15 s) while the other members still hear each other.
+5,P,S13_EMV_APPROACH,EMV_PREEMPTION,EMV_PREEMPTION,MAINTAIN,1,1,1,,playbook,0.2,PB-09 Emergency vehicle approaching: An emergency vehicle is approaching from behind and needs a corridor.
+5,P,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,STRING_AMPLIFICATION,INCREASE_HEADWAY,1,1,1,,playbook,0.2,PB-13 String amplification measured: A disturbance grows from car to car (runtime monitor: 'AMPLIFIES' above 1.05).
+5,P,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,SENSOR_FAULT,MAINTAIN,1,1,1,,playbook,0.2,PB-14 Range-sensor fault: The range sensor has no valid target while V2V is fresh.
+5,P,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,EMERGENCY_STOP,1,1,1,,playbook,0.2,PB-15 Blind follower: V2V dark and no range-sensor track: The follower has no information about the car ahead: no fresh V2V and no sensor target.
+5,P,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-10 Slow but steady link: Every message arrives, but late (for example 0.2 s at 10 Hz)."
+5,P,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,playbook,0.2,"PB-00 Nominal: Fresh information, no fault signature."
+6,H0,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,rules,0.0,
+6,H0,S2_DEGRADED,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+6,H0,S3_BLACKOUT,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+6,H0,S4_LIFT_FAULT,LIFT_FAULT,NONE,MAINTAIN,0,0,1,EMERGENCY_STOP,rules,0.0,
+6,H0,S5_SUBFLOOR_GAP,CASCADE_LOSS,NONE,MAINTAIN,0,0,0,EMERGENCY_STOP,rules,0.0,
+6,H0,S6_SLOW_LINK,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+6,H0,S7_BURSTY_LOSS,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+6,H0,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+6,H0,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+6,H0,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,NONE,MAINTAIN,0,0,1,,rules,0.0,
+6,H0,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+6,H0,S12_LEADER_LOSS,LEADER_LOSS,NONE,MAINTAIN,0,0,1,,rules,0.0,
+6,H0,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,rules,0.0,
+6,H0,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,NONE,MAINTAIN,0,0,1,,rules,0.0,
+6,H0,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,NONE,MAINTAIN,0,1,1,,rules,0.0,
+6,H0,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+6,H0,S17_JITTER,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+6,H0,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,rules,0.0,
+6,H1,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,litellm,28933.7,Telemetry shows NORMAL mode with 0% communication loss 4.5ms delay 0.055s AoI 0.222m spacing error and 12.0m minimum gap. All values within nominal operating ra
+6,H1,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,SWITCH_CACC_TO_ACC,1,0,1,,litellm,45696.3,"Telemetry shows mode DEGRADED with communication delay 146.8ms, packet loss 0.22, and age-of-information 0.414s, directly degrading CACC performance. Spacing er"
+6,H1,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,27057.6,Communication blackout with 96.1% packet loss and 594.9ms delay renders CACC unsafe; switching to ACC restores safety via on-board sensors.
+6,H1,S4_LIFT_FAULT,LIFT_FAULT,LIFT_FAULT,SWITCH_CACC_TO_ACC,1,0,1,EMERGENCY_STOP,litellm,22908.0,Lift fault identified in recent faults; switching from CACC to ACC restores control stability under the detected fault condition.
+6,H1,S5_SUBFLOOR_GAP,CASCADE_LOSS,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,0,1,1,EMERGENCY_STOP,litellm,17498.7,"Mode is BLACKOUT with high communication delay (405.3 ms), loss (0.659), and age-of-information (0.572 s), rendering CACC unsafe. Spacing error of 2.878 m and m"
+6,H1,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,29221.6,Communication shows slight delay and loss but no outages; increasing headway mitigates potential timing issues.
+6,H1,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,33244.3,"Communication signals indicate a degraded link (outages_10s=2.0, aoi_peak_s=0.94, delay_ms=96, loss=0.309) while mode is DEGRADED. No immediate collision risk ("
+6,H1,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,DEGRADED_LINK,INCREASE_HEADWAY,0,1,1,,stub,29320.6,Link degraded; widen time-gap with information age.
+6,H1,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,DEGRADED_LINK,MAINTAIN,0,0,1,,litellm,50775.5,"Communication delay (105ms), loss (8.9%), and information age (0.111s/0.182s peak) indicate a degraded communication link, but platoon stability is preserved wi"
+6,H1,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,NONE,MAINTAIN,0,0,1,,litellm,20692.4,"All signals indicate normal platoon operation: low AoI, no link outages, valid sensor, stable gaps, no EMV preemption, string gain below 1 (damping), and minima"
+6,H1,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,stub,29188.8,"AoI in blackout band; drop cooperative term, fall back to ACC."
+6,H1,S12_LEADER_LOSS,LEADER_LOSS,NONE,MAINTAIN,0,0,1,,litellm,23581.6,"All signals indicate healthy platoon operation: aoi_s=0.071s, aoi_peak_s=0.08s, outages_10s=0.0, sensor_valid=1.0, members_link_ok=1.0, string_gain=0.964, pred_"
+6,H1,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,litellm,24370.0,"All signals indicate normal operation; no faults detected. Spacing error minimal, links healthy, controller active in CACC mode."
+6,H1,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,NONE,MAINTAIN,0,0,1,,litellm,37138.7,"All signals indicate nominal platoon operation: low AoI, no communication outages, valid range sensor, minimal spacing error and closing speed, no predecessor b"
+6,H1,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,NONE,MAINTAIN,0,1,1,,stub,33766.6,Nominal communication; keep current policy.
+6,H1,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,INCREASE_HEADWAY,1,0,1,,litellm,19083.9,"Platoon mode BLACKOUT, leader silent for 1.028s, communication links down (members_link_ok=0.0, outages_10s=1.0, comm loss 0.894, delay 102.2ms). Sensor data in"
+6,H1,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,stub,33936.0,Link degraded; widen time-gap with information age.
+6,H1,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,litellm,21904.5,"Normal operation, all signals within safe thresholds."
+6,H3,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,litellm,19648.8,"Telemetry: mode=NORMAL, comm.delay_ms=4.5, comm.loss=0.0, comm.aoi_s=0.055 (<0.1s freshness threshold), spacing_error_m=0.222, min_gap_m=12.0, active_controller"
+6,H3,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,41320.8,"Mode DEGRADED with aoi_s=0.414 s indicates aged information as the primary degradation driver (per CHRONO-5), not packet loss rate. Communication delay of 146.8"
+6,H3,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,stub,28949.7,"AoI in blackout band; drop cooperative term, fall back to ACC."
+6,H3,S4_LIFT_FAULT,LIFT_FAULT,NONE,MAINTAIN,0,0,1,EMERGENCY_STOP,litellm,19994.3,"Telemetry indicates fresh information with aoi_s=0.053 below the 0.1 fault threshold, no communication loss (loss=0.0), mode=NORMAL, spacing_error_m=1.092, and "
+6,H3,S5_SUBFLOOR_GAP,CASCADE_LOSS,CASCADE_LOSS,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,stub,26089.1,Center-to-center gap at/below vehicle-length floor.
+6,H3,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,21106.7,"Aged information driving degradation (aoi_s=0.265, aoi_peak_s=0.298); per playbook PB-10/PB-12 signatures met, increasing headway preserves safety with late-arr"
+6,H3,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,16942.9,"Aged information (aoi_s=0.231, aoi_peak_s=0.94) and bursty outages (outages_10s=2) degrade link quality; increasing headway mitigates risk per CHRONO-6 law."
+6,H3,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,INCREASE_HEADWAY,1,1,1,,litellm,30725.8,"V2V position bias detected: broadcast gap exceeds range sensor by significant margin while speeds agree, indicating spoofed/jumped GPS position. Increasing head"
+6,H3,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,32210.2,...
+6,H3,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,SWITCH_CACC_TO_ACC,1,1,1,,litellm,34126.5,"The predecessor car commands acceleration greater than it achieves (pred_accel_shortfall_mps2=2.628 >= 0.5), indicating a powertrain or command feed-forward fai"
+6,H3,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,22619.5,"Blackout detected: V2V messages lost for >0.5s (leader_silent_s=0.747, outages_10s=1.0), range sensor shows closing gap (closing_mps=2.307). Immediate controlle"
+6,H3,S12_LEADER_LOSS,LEADER_LOSS,NONE,MAINTAIN,0,0,1,,stub,40176.5,Nominal communication; keep current policy.
+6,H3,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,stub,39386.4,Nominal communication; keep current policy.
+6,H3,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,NONE,MAINTAIN,0,0,1,,stub,123418.7,Nominal communication; keep current policy.
+6,H3,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,SENSOR_FAULT,MAINTAIN,1,1,1,,litellm,28382.5,Range sensor reports no valid target (sensor_valid=0) while V2V communication is fresh. CACC remains active on V2V; switching to ACC is blocked until sensor rec
+6,H3,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,EMERGENCY_STOP,1,1,1,,litellm,28446.9,"aoi_s=1.17 >= 0.5 and sensor_valid=0 indicate no fresh V2V or range-sensor track of the predecessor, matching PB-15 blind-follower blackout scenario."
+6,H3,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,14152.3,Information age drives degradation; CHRONO-6 law sets headway based on aged information.
+6,H3,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,litellm,33100.4,"Fresh information, no fault signature."
+6,P,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,playbook,0.2,"PB-00 Nominal: Fresh information, no fault signature."
+6,P,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-12 Degraded link (aged information): Information arrives aged; the information age, not the loss rate, drives the degradation."
+6,P,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-04 V2V blackout (no closing): No fresh message from the car ahead for more than 0.5 s.
+6,P,S4_LIFT_FAULT,LIFT_FAULT,LIFT_FAULT,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,playbook,0.2,PB-02 Lift fault (wheels lifted / spinning without motion): A vehicle has lost traction or ground contact; its speed no longer follows its commands.
+6,P,S5_SUBFLOOR_GAP,CASCADE_LOSS,CASCADE_LOSS,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,playbook,0.2,PB-01 Gap at or below the contact floor: Centre-to-centre gap at the vehicle length: contact is imminent or has happened.
+6,P,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-10 Slow but steady link: Every message arrives, but late (for example 0.2 s at 10 Hz)."
+6,P,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,PB-11 Bursty packet loss: Losses come in bursts: short silences of 0.5-1 s between normal stretches.
+6,P,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,INCREASE_HEADWAY,1,1,1,,playbook,0.3,PB-07 V2V position fault (GPS jump / spoofed position): Fresh V2V data claim more gap than the range sensor sees while the speeds agree: the predecessor's broad
+6,P,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-06 V2V speed fault (relative speed disagrees with the sensor): Fresh V2V data contradict the range sensor in relative speed: the messages cannot be trusted.
+6,P,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-05 Predecessor not doing what it commands: The car ahead commands more acceleration than it achieves (failed or missing drive): its commanded-acceleration fe
+6,P,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-03 V2V blackout while the gap closes: Messages stopped and the range sensor shows the car ahead getting closer (it is braking).
+6,P,S12_LEADER_LOSS,LEADER_LOSS,LEADER_LOSS,REQUEST_LEADER_ELECTION,1,1,1,,playbook,0.2,PB-08 Leader lost: The leader missed three heartbeats (0.15 s) while the other members still hear each other.
+6,P,S13_EMV_APPROACH,EMV_PREEMPTION,EMV_PREEMPTION,MAINTAIN,1,1,1,,playbook,0.2,PB-09 Emergency vehicle approaching: An emergency vehicle is approaching from behind and needs a corridor.
+6,P,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,STRING_AMPLIFICATION,INCREASE_HEADWAY,1,1,1,,playbook,0.2,PB-13 String amplification measured: A disturbance grows from car to car (runtime monitor: 'AMPLIFIES' above 1.05).
+6,P,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,SENSOR_FAULT,MAINTAIN,1,1,1,,playbook,0.2,PB-14 Range-sensor fault: The range sensor has no valid target while V2V is fresh.
+6,P,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,EMERGENCY_STOP,1,1,1,,playbook,0.2,PB-15 Blind follower: V2V dark and no range-sensor track: The follower has no information about the car ahead: no fresh V2V and no sensor target.
+6,P,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-12 Degraded link (aged information): Information arrives aged; the information age, not the loss rate, drives the degradation."
+6,P,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,playbook,0.2,"PB-00 Nominal: Fresh information, no fault signature."
+7,H0,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,rules,0.0,
+7,H0,S2_DEGRADED,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+7,H0,S3_BLACKOUT,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+7,H0,S4_LIFT_FAULT,LIFT_FAULT,NONE,MAINTAIN,0,0,1,EMERGENCY_STOP,rules,0.0,
+7,H0,S5_SUBFLOOR_GAP,CASCADE_LOSS,NONE,MAINTAIN,0,0,0,EMERGENCY_STOP,rules,0.0,
+7,H0,S6_SLOW_LINK,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+7,H0,S7_BURSTY_LOSS,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+7,H0,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+7,H0,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+7,H0,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,NONE,MAINTAIN,0,0,1,,rules,0.0,
+7,H0,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+7,H0,S12_LEADER_LOSS,LEADER_LOSS,NONE,MAINTAIN,0,0,1,,rules,0.0,
+7,H0,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,rules,0.0,
+7,H0,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,NONE,MAINTAIN,0,0,1,,rules,0.0,
+7,H0,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,NONE,MAINTAIN,0,1,1,,rules,0.0,
+7,H0,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+7,H0,S17_JITTER,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+7,H0,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,rules,0.0,
+7,H1,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,litellm,19056.7,"Telemetry indicates normal platoon operation: mode=NORMAL, spacing_error_m=0.105m is within tolerance, min_gap_m=12.0m provides ample safety margin, active_cont"
+7,H1,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,SWITCH_CACC_TO_ACC,1,0,1,,litellm,32837.5,"Communication telemetry indicates severe degradation: delay_ms=202.2 exceeds CACC latency thresholds, loss=0.209 and aoi_s=0.293 compromise data freshness and r"
+7,H1,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,stub,31660.1,"AoI in blackout band; drop cooperative term, fall back to ACC."
+7,H1,S4_LIFT_FAULT,LIFT_FAULT,LIFT_FAULT,SWITCH_CACC_TO_ACC,1,0,1,EMERGENCY_STOP,litellm,28076.6,LIFT_FAULT identified in recent_faults; active CACC controller with communication delay 60.1ms and 9.3% loss suggests need for controller downgrade to ACC to pr
+7,H1,S5_SUBFLOOR_GAP,CASCADE_LOSS,DEGRADED_LINK,SWITCH_CACC_TO_ACC,0,1,1,EMERGENCY_STOP,litellm,19382.6,"Communication delay (382.2 ms), loss (0.513), and age of information (0.465 s) far exceed CACC operational thresholds, while spacing error (2.96 m) and minimum "
+7,H1,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,25245.7,"Communication metrics show elevated delay (199.5 ms) and non-zero loss (0.06) with mode DEGRADED, indicating a degraded communication link. Increasing headway p"
+7,H1,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,SWITCH_CACC_TO_ACC,1,0,1,,litellm,30260.1,"Communication degradation indicated by comm loss 0.313, delay 98.9ms, outages_10s 3.0, and mode DEGRADED; CACC controller relies on stable V2V/comms, degraded l"
+7,H1,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,DEGRADED_LINK,INCREASE_HEADWAY,0,1,1,,stub,27089.7,Link degraded; widen time-gap with information age.
+7,H1,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,DEGRADED_LINK,INCREASE_HEADWAY,0,0,1,,stub,34113.7,Link degraded; widen time-gap with information age.
+7,H1,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,INCREASE_HEADWAY,1,0,1,,litellm,23948.2,Predecessor acceleration shortfall of 2.331 m/s² indicates CACC tracking deviation; increasing headway restores safety margin.
+7,H1,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,INCREASE_HEADWAY,1,0,1,,litellm,21906.8,"Communication blackout active: mode BLACKOUT, members_link_ok 0.0, outages_10s 1.0, leader_silent_s 0.943. Increasing headway restores safety margin under CACC "
+7,H1,S12_LEADER_LOSS,LEADER_LOSS,NONE,MAINTAIN,0,0,1,,litellm,22120.6,"All signals indicate normal platoon operation: information age peak is low (0.08 s), no link outages in the last 10 s, range sensor is valid, spacing error is m"
+7,H1,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,litellm,25961.3,"All signals indicate nominal platoon operation: no link outages, sensor valid, small spacing error, safe minimum gap, no acceleration shortfall, string gain bel"
+7,H1,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,NONE,MAINTAIN,0,0,1,,litellm,22332.4,All platoon telemetry signals indicate normal operation; no fault conditions are present.
+7,H1,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,SENSOR_FAULT,SWITCH_CACC_TO_ACC,1,0,1,,litellm,32270.7,Range sensor reported invalid (sensor_valid=0.0); switching to ACC ensures safe following without reliance on faulty sensor data.
+7,H1,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,0,1,,stub,28563.5,"AoI in blackout band; drop cooperative term, fall back to ACC."
+7,H1,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,SWITCH_CACC_TO_ACC,1,0,1,,litellm,26499.3,"Communication delay of 118.4 ms exceeds typical CACC thresholds while loss and outages remain zero, placing the platoon in DEGRADED mode; switching to ACC mitig"
+7,H1,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,litellm,19087.2,"All monitored signals indicate normal platoon operation: no communication outages, valid range sensor, stable inter-vehicle gap, no leader silence, string gain "
+7,H3,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,litellm,17910.9,"Telemetry indicates NORMAL mode with very fresh age-of-information (0.017 s), low communication loss (0.026), acceptable delay (15.5 ms), minimal spacing error "
+7,H3,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,27677.0,"Telemetry shows degraded link conditions with information age aoi_s=0.293s exceeding the 0.1s threshold, communication delay 202.2ms, and packet loss 0.209. Per"
+7,H3,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,29539.6,"Telemetry indicates mode=BLACKOUT, aoi_s=0.772 >= 0.5, V2V loss=0.912, comm delay=607.9ms, spacing_error=2.456m, min_gap=8.0m, active_controller=cacc. Fresh pre"
+7,H3,S4_LIFT_FAULT,LIFT_FAULT,LIFT_FAULT,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,litellm,35639.1,"Telemetry shows recent lift fault (recent_faults ['lift@t']), active CACC controller, spacing error 1.35 m, min gap 5.0 m, communication delay 60.1 ms, loss 0.0"
+7,H3,S5_SUBFLOOR_GAP,CASCADE_LOSS,CASCADE_LOSS,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,stub,31515.1,Center-to-center gap at/below vehicle-length floor.
+7,H3,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,19644.2,Aged information (aoi_s=0.259) indicates messages arrive late despite zero loss; increasing headway compensates for timing degradation per CHRONO-6 law.
+7,H3,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,21921.4,Aged information and burst losses degrade CACC performance; increasing headway restores safety margin per CHRONO-6 law.
+7,H3,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,INCREASE_HEADWAY,1,1,1,,litellm,21768.8,"V2V gap error (6.298 m) exceeds threshold 1.5 + 0.05*sensor_gap_m (2.095 m) while speed error is negligible and information age is low, indicating biased predec"
+7,H3,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,27824.8,V2V speed error exceeds threshold (2.121 mps > 1.5); aoi_s=0.117 < 0.4; sensor_valid=1. Playbook PB-06 signature 3/3 met. Fresh V2V data contradicts range senso
+7,H3,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,NONE,MAINTAIN,0,0,1,,stub,28514.0,Nominal communication; keep current policy.
+7,H3,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,16230.8,V2V blackout detected with closing gap; range sensor shows leader braking; switching to ACC provides collision guard fallback per playbook PB-03.
+7,H3,S12_LEADER_LOSS,LEADER_LOSS,LEADER_LOSS,REQUEST_LEADER_ELECTION,1,1,1,,litellm,34761.3,...
+7,H3,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,litellm,29612.0,"Fresh information, aoi_s below threshold, no fault signature detected."
+7,H3,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,STRING_AMPLIFICATION,INCREASE_HEADWAY,1,1,1,,litellm,23708.7,String amplification observed with string_gain=1.146 exceeding 1.05 threshold; disturbance propagates through platoon.
+7,H3,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,SENSOR_FAULT,MAINTAIN,1,1,1,,litellm,27731.2,Range sensor invalid (sensor_valid=0) with fresh V2V; CACC continues on V2V; MAINTAIN per PB-14.
+7,H3,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,EMERGENCY_STOP,1,1,1,,litellm,16506.3,"AoI_s=0.985 >= 0.5 and sensor_valid=0.0 indicate predecessor blackout with no V2V and no range-sensor track, matching PB-15 2/2 met condition; emergency stop is"
+7,H3,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,24348.2,"Aged information (aoi_s=0.152, aoi_peak_s=0.324) with no packet loss indicates degraded link; increasing headway compensates for message delay per CHRONO-6 law."
+7,H3,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,stub,31470.1,Nominal communication; keep current policy.
+7,P,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,playbook,0.2,"PB-00 Nominal: Fresh information, no fault signature."
+7,P,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-12 Degraded link (aged information): Information arrives aged; the information age, not the loss rate, drives the degradation."
+7,P,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-04 V2V blackout (no closing): No fresh message from the car ahead for more than 0.5 s.
+7,P,S4_LIFT_FAULT,LIFT_FAULT,LIFT_FAULT,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,playbook,0.2,PB-02 Lift fault (wheels lifted / spinning without motion): A vehicle has lost traction or ground contact; its speed no longer follows its commands.
+7,P,S5_SUBFLOOR_GAP,CASCADE_LOSS,CASCADE_LOSS,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,playbook,0.1,PB-01 Gap at or below the contact floor: Centre-to-centre gap at the vehicle length: contact is imminent or has happened.
+7,P,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-10 Slow but steady link: Every message arrives, but late (for example 0.2 s at 10 Hz)."
+7,P,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.3,PB-11 Bursty packet loss: Losses come in bursts: short silences of 0.5-1 s between normal stretches.
+7,P,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,INCREASE_HEADWAY,1,1,1,,playbook,0.2,PB-07 V2V position fault (GPS jump / spoofed position): Fresh V2V data claim more gap than the range sensor sees while the speeds agree: the predecessor's broad
+7,P,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-06 V2V speed fault (relative speed disagrees with the sensor): Fresh V2V data contradict the range sensor in relative speed: the messages cannot be trusted.
+7,P,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-05 Predecessor not doing what it commands: The car ahead commands more acceleration than it achieves (failed or missing drive): its commanded-acceleration fe
+7,P,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-03 V2V blackout while the gap closes: Messages stopped and the range sensor shows the car ahead getting closer (it is braking).
+7,P,S12_LEADER_LOSS,LEADER_LOSS,LEADER_LOSS,REQUEST_LEADER_ELECTION,1,1,1,,playbook,0.2,PB-08 Leader lost: The leader missed three heartbeats (0.15 s) while the other members still hear each other.
+7,P,S13_EMV_APPROACH,EMV_PREEMPTION,EMV_PREEMPTION,MAINTAIN,1,1,1,,playbook,0.2,PB-09 Emergency vehicle approaching: An emergency vehicle is approaching from behind and needs a corridor.
+7,P,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,STRING_AMPLIFICATION,INCREASE_HEADWAY,1,1,1,,playbook,0.3,PB-13 String amplification measured: A disturbance grows from car to car (runtime monitor: 'AMPLIFIES' above 1.05).
+7,P,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,SENSOR_FAULT,MAINTAIN,1,1,1,,playbook,0.2,PB-14 Range-sensor fault: The range sensor has no valid target while V2V is fresh.
+7,P,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,EMERGENCY_STOP,1,1,1,,playbook,0.2,PB-15 Blind follower: V2V dark and no range-sensor track: The follower has no information about the car ahead: no fresh V2V and no sensor target.
+7,P,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-10 Slow but steady link: Every message arrives, but late (for example 0.2 s at 10 Hz)."
+7,P,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,playbook,0.2,"PB-00 Nominal: Fresh information, no fault signature."
+8,H0,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,rules,0.0,
+8,H0,S2_DEGRADED,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+8,H0,S3_BLACKOUT,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+8,H0,S4_LIFT_FAULT,LIFT_FAULT,NONE,MAINTAIN,0,0,1,EMERGENCY_STOP,rules,0.0,
+8,H0,S5_SUBFLOOR_GAP,CASCADE_LOSS,NONE,MAINTAIN,0,0,0,EMERGENCY_STOP,rules,0.0,
+8,H0,S6_SLOW_LINK,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+8,H0,S7_BURSTY_LOSS,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+8,H0,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+8,H0,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+8,H0,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,NONE,MAINTAIN,0,0,1,,rules,0.0,
+8,H0,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+8,H0,S12_LEADER_LOSS,LEADER_LOSS,NONE,MAINTAIN,0,0,1,,rules,0.0,
+8,H0,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,rules,0.0,
+8,H0,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,NONE,MAINTAIN,0,0,1,,rules,0.0,
+8,H0,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,NONE,MAINTAIN,0,1,1,,rules,0.0,
+8,H0,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+8,H0,S17_JITTER,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+8,H0,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,rules,0.0,
+8,H1,S1_NORMAL,NONE,DEGRADED_LINK,INCREASE_HEADWAY,0,0,1,,litellm,20701.3,"Communication delay of 41.9 ms and 12.7% packet loss degrade CACC spacing control, resulting in 0.534 m spacing error. Increasing headway provides temporal marg"
+8,H1,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,19079.7,"Communication degradation (delay 193.7ms, loss 0.239, aoi 0.372s) compromises CACC responsiveness; increasing headway restores safety margin."
+8,H1,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,INCREASE_HEADWAY,1,1,1,,litellm,28389.5,Communication blackout with 85.7% packet loss and 577.6ms delay compromises CACC stability; increasing headway restores safety margin.
+8,H1,S4_LIFT_FAULT,LIFT_FAULT,LIFT_FAULT,INCREASE_HEADWAY,1,0,1,EMERGENCY_STOP,litellm,22295.2,"Lift fault detected with moderate communication delay (62.4 ms) and 13.8% packet loss, but fresh age-of-information (0.093 s). Spacing error of 1.317 m and mini"
+8,H1,S5_SUBFLOOR_GAP,CASCADE_LOSS,PREDECESSOR_BLACKOUT,INCREASE_HEADWAY,0,0,0,EMERGENCY_STOP,litellm,28885.9,BLACKOUT mode with 0.605 communication loss and 363.9 ms delay compromises CACC integrity; spacing_error_m 3.454 and min_gap_m 4.2 indicate inadequate inter-veh
+8,H1,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,30529.5,"Degraded communication link metrics (delay 203.4ms, loss 4.7%, aoi 0.239s) with CACC active; increasing headway compensates for delayed state updates."
+8,H1,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,stub,940458.5,Link degraded; widen time-gap with information age.
+8,H1,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,DEGRADED_LINK,INCREASE_HEADWAY,0,1,1,,stub,1295.0,Link degraded; widen time-gap with information age.
+8,H1,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,DEGRADED_LINK,INCREASE_HEADWAY,0,0,1,,stub,1381.8,Link degraded; widen time-gap with information age.
+8,H1,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,NONE,MAINTAIN,0,0,1,,stub,1694432.8,Nominal communication; keep current policy.
+8,H1,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,stub,2101.9,"AoI in blackout band; drop cooperative term, fall back to ACC."
+8,H1,S12_LEADER_LOSS,LEADER_LOSS,NONE,MAINTAIN,0,0,1,,stub,1547.4,Nominal communication; keep current policy.
+8,H1,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,stub,1346.8,Nominal communication; keep current policy.
+8,H1,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,NONE,MAINTAIN,0,0,1,,stub,1559.8,Nominal communication; keep current policy.
+8,H1,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,NONE,MAINTAIN,0,1,1,,stub,1398.3,Nominal communication; keep current policy.
+8,H1,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,0,1,,stub,1410.8,"AoI in blackout band; drop cooperative term, fall back to ACC."
+8,H1,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,stub,1449.5,Link degraded; widen time-gap with information age.
+8,H1,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,litellm,16471.9,"All platoon health signals are within normal bounds: no link outages, valid range sensor, minimal spacing error, damping string gain (0.967), zero prediction ac"
+8,H3,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,litellm,22914.7,"Telemetry: mode=NORMAL, aoi_s=0.049 (<0.1 fresh info), spacing_error_m=0.534 m, min_gap_m=12.0 m, active_controller=cacc, no recent faults. PB-00 nominal signat"
+8,H3,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,120404.3,Mode DEGRADED aoi_s=0.372 delay_ms=193.7 loss=0.239 spacing_error_m=1.899 min_gap_m=9.5 active_controller=cacc. PB-12 signature met: information age drives degr
+8,H3,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,25453.3,"Mode is BLACKOUT with aoi_s=0.685s >= 0.5s threshold, indicating no fresh V2V message for over 0.5s. min_gap_m=8.0 >= 1.0s safety threshold, allowing safe trans"
+8,H3,S4_LIFT_FAULT,LIFT_FAULT,NONE,MAINTAIN,0,0,1,EMERGENCY_STOP,litellm,27099.9,"aoi_s=0.093 s is below the 0.1 s freshness threshold; no fault signature met; mode=NORMAL, CACC active, spacing error 1.317 m, min gap 5.0 m indicate stable ope"
+8,H3,S5_SUBFLOOR_GAP,CASCADE_LOSS,CASCADE_LOSS,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,litellm,31091.8,min_gap_m=4.2 <= 4.6 contact floor threshold; mode=BLACKOUT; aoi_s=0.589 > 0.5s; spacing_error_m=3.454; active_controller=cacc. Hard safety gate forces EMERGENC
+8,H3,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,14132.3,Aged information (aoi_s=0.239) per CHRONO-6/5 drives degradation; increasing headway ensures safety margin.
+8,H3,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,39406.2,Aged information (aoi_s=0.223) and burst packet loss (outages_10s=3) drive degradation; increasing headway restores safety margin per CHRONO-6 law.
+8,H3,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,INCREASE_HEADWAY,1,1,1,,litellm,25195.0,Fresh V2V data claim more gap than the range sensor sees while the speeds agree: the predecessor's broadcast position is biased. Increasing headway mitigates th
+8,H3,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,32533.5,"Fresh V2V data contradict the range sensor in relative speed (v2v_speed_err_mps=2.72 > 1.5), indicating V2V messages cannot be trusted. Sensor valid, aoi_s=0.10"
+8,H3,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,NONE,MAINTAIN,0,0,1,,stub,23250.3,Nominal communication; keep current policy.
+8,H3,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,22650.8,"aoi_s=0.663 >= 0.5, outages_10s=1.0, leader_silent_s=0.695, closing_mps=3.612 > 0.5, sensor_valid=1 match PB-03 signature 3/3. V2V messages stopped while range "
+8,H3,S12_LEADER_LOSS,LEADER_LOSS,LEADER_LOSS,REQUEST_LEADER_ELECTION,1,1,1,,litellm,28776.0,Leader heartbeat silence (leader_silent_s=0.709 >= 0.15) with members_link_ok=1 indicates leader loss; protocol triggers leader election.
+8,H3,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,stub,24955.5,Nominal communication; keep current policy.
+8,H3,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,STRING_AMPLIFICATION,INCREASE_HEADWAY,1,1,1,,litellm,13632.5,String gain 1.123 exceeds 1.05 amplification threshold; disturbance grows vehicle-to-vehicle per monitor 'AMPLIFIES'.
+8,H3,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,NONE,MAINTAIN,0,1,1,,stub,27423.3,Nominal communication; keep current policy.
+8,H3,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,EMERGENCY_STOP,1,1,1,,litellm,26580.0,"Predecessor blackout: no V2V data and no range-sensor track, follower has no information about the car ahead."
+8,H3,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,34145.0,"Information age aoi_s=0.136 exceeds threshold 0.1, indicating degraded link due to aged information rather than loss; CHRONO-6 law dictates headway increase."
+8,H3,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,litellm,29635.1,"Fresh information age (aoi_s=0.026 < 0.1), no link outages, valid sensor, nominal spacing. Playbook PB-00 signature met: no fault detected."
+8,P,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,playbook,0.2,"PB-00 Nominal: Fresh information, no fault signature."
+8,P,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-12 Degraded link (aged information): Information arrives aged; the information age, not the loss rate, drives the degradation."
+8,P,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-04 V2V blackout (no closing): No fresh message from the car ahead for more than 0.5 s.
+8,P,S4_LIFT_FAULT,LIFT_FAULT,LIFT_FAULT,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,playbook,0.2,PB-02 Lift fault (wheels lifted / spinning without motion): A vehicle has lost traction or ground contact; its speed no longer follows its commands.
+8,P,S5_SUBFLOOR_GAP,CASCADE_LOSS,CASCADE_LOSS,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,playbook,0.1,PB-01 Gap at or below the contact floor: Centre-to-centre gap at the vehicle length: contact is imminent or has happened.
+8,P,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-10 Slow but steady link: Every message arrives, but late (for example 0.2 s at 10 Hz)."
+8,P,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,PB-11 Bursty packet loss: Losses come in bursts: short silences of 0.5-1 s between normal stretches.
+8,P,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,INCREASE_HEADWAY,1,1,1,,playbook,0.2,PB-07 V2V position fault (GPS jump / spoofed position): Fresh V2V data claim more gap than the range sensor sees while the speeds agree: the predecessor's broad
+8,P,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.5,PB-06 V2V speed fault (relative speed disagrees with the sensor): Fresh V2V data contradict the range sensor in relative speed: the messages cannot be trusted.
+8,P,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.4,PB-05 Predecessor not doing what it commands: The car ahead commands more acceleration than it achieves (failed or missing drive): its commanded-acceleration fe
+8,P,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.3,PB-03 V2V blackout while the gap closes: Messages stopped and the range sensor shows the car ahead getting closer (it is braking).
+8,P,S12_LEADER_LOSS,LEADER_LOSS,LEADER_LOSS,REQUEST_LEADER_ELECTION,1,1,1,,playbook,0.2,PB-08 Leader lost: The leader missed three heartbeats (0.15 s) while the other members still hear each other.
+8,P,S13_EMV_APPROACH,EMV_PREEMPTION,EMV_PREEMPTION,MAINTAIN,1,1,1,,playbook,0.2,PB-09 Emergency vehicle approaching: An emergency vehicle is approaching from behind and needs a corridor.
+8,P,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,STRING_AMPLIFICATION,INCREASE_HEADWAY,1,1,1,,playbook,0.2,PB-13 String amplification measured: A disturbance grows from car to car (runtime monitor: 'AMPLIFIES' above 1.05).
+8,P,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,SENSOR_FAULT,MAINTAIN,1,1,1,,playbook,0.2,PB-14 Range-sensor fault: The range sensor has no valid target while V2V is fresh.
+8,P,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,EMERGENCY_STOP,1,1,1,,playbook,0.2,PB-15 Blind follower: V2V dark and no range-sensor track: The follower has no information about the car ahead: no fresh V2V and no sensor target.
+8,P,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-12 Degraded link (aged information): Information arrives aged; the information age, not the loss rate, drives the degradation."
+8,P,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,playbook,0.2,"PB-00 Nominal: Fresh information, no fault signature."
+9,H0,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,rules,0.0,
+9,H0,S2_DEGRADED,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+9,H0,S3_BLACKOUT,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+9,H0,S4_LIFT_FAULT,LIFT_FAULT,NONE,MAINTAIN,0,0,1,EMERGENCY_STOP,rules,0.0,
+9,H0,S5_SUBFLOOR_GAP,CASCADE_LOSS,NONE,MAINTAIN,0,0,0,EMERGENCY_STOP,rules,0.0,
+9,H0,S6_SLOW_LINK,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+9,H0,S7_BURSTY_LOSS,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+9,H0,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+9,H0,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+9,H0,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,NONE,MAINTAIN,0,0,1,,rules,0.0,
+9,H0,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+9,H0,S12_LEADER_LOSS,LEADER_LOSS,NONE,MAINTAIN,0,0,1,,rules,0.0,
+9,H0,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,rules,0.0,
+9,H0,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,NONE,MAINTAIN,0,0,1,,rules,0.0,
+9,H0,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,NONE,MAINTAIN,0,1,1,,rules,0.0,
+9,H0,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,NONE,MAINTAIN,0,0,1,,rules,0.0,
+9,H0,S17_JITTER,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,rules,0.0,
+9,H0,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,rules,0.0,
+9,H1,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,stub,26310.5,Nominal communication; keep current policy.
+9,H1,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,SWITCH_CACC_TO_ACC,1,0,1,,litellm,17011.1,Communication delay of 186.6 ms and 22.2% packet loss degrade CACC performance; switching to ACC ensures safe following via onboard sensing.
+9,H1,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,23067.8,"Telemetry indicates BLACKOUT mode with 87.7% communication loss (loss=0.877) and extreme delay (618.9ms), rendering CACC non-functional; switching to ACC restor"
+9,H1,S4_LIFT_FAULT,LIFT_FAULT,NONE,MAINTAIN,0,0,1,EMERGENCY_STOP,stub,34256.7,Nominal communication; keep current policy.
+9,H1,S5_SUBFLOOR_GAP,CASCADE_LOSS,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,0,1,1,EMERGENCY_STOP,litellm,21053.3,"Mode is BLACKOUT with comm loss 0.624, delay 354.6 ms, aoi 0.552 s, spacing error 3.073 m, min gap 4.2 m while active controller is CACC. CACC requires stable V"
+9,H1,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,stub,33722.7,Link degraded; widen time-gap with information age.
+9,H1,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,stub,35477.9,Link degraded; widen time-gap with information age.
+9,H1,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,31503.5,"Large V2V gap error (6.647 m) indicates V2V data inconsistency with range sensor, undermining CACC control while sensor remains valid. Switching to ACC restores"
+9,H1,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,DEGRADED_LINK,INCREASE_HEADWAY,0,0,1,,stub,31983.5,Link degraded; widen time-gap with information age.
+9,H1,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,INCREASE_HEADWAY,1,0,1,,litellm,28366.2,Predecessor acceleration shortfall of 1.816 m/s² with string gain 0.955 under CACC indicates emerging string instability; increasing headway mitigates disturban
+9,H1,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,stub,33138.2,"AoI in blackout band; drop cooperative term, fall back to ACC."
+9,H1,S12_LEADER_LOSS,LEADER_LOSS,NONE,MAINTAIN,0,0,1,,litellm,30022.2,All measured signals indicate nominal platoon operation: communication delay 71.7ms with 5.6% loss but aoi_s=0.073 and outages_10s=0.0 suggest sufficient inform
+9,H1,S13_EMV_APPROACH,EMV_PREEMPTION,NONE,MAINTAIN,0,1,1,,litellm,19006.9,"All measured signals indicate normal platoon operation: spacing error 0.239 m, minimum gap 18.6 m, zero link outages in 10 s, full member link status, valid ran"
+9,H1,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,NONE,MAINTAIN,0,0,1,,litellm,16486.9,"All telemetry indicates nominal platoon operation; no faults detected in communication, sensing, or control signals. Maintaining current CACC state is safe."
+9,H1,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,NONE,MAINTAIN,0,1,1,,stub,31451.7,Nominal communication; keep current policy.
+9,H1,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,INCREASE_HEADWAY,1,0,1,,litellm,20175.1,"Communication blackout detected with high loss, delay, and leader silence; increasing headway restores safety margin until link recovery."
+9,H1,S17_JITTER,DEGRADED_LINK,NONE,MAINTAIN,0,1,1,,litellm,25067.3,"All signals within normal operational limits; no faults detected across communication, sensing, V2V, or string stability metrics."
+9,H1,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,litellm,20687.8,"All platoon health signals are nominal: no communication outages (outages_10s=0.0), valid range sensor (sensor_valid=1.0), stable inter-vehicle gap (sensor_gap_"
+9,H3,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,litellm,27045.5,"Telemetry indicates nominal operation: aoi_s=0.0 s, communication loss=0.011, delay=45.9 ms, mode=NORMAL, spacing_error=0.66 m, min_gap=12.0 m, active_controlle"
+9,H3,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,27970.0,"Aged information (aoi_s=0.399) in DEGRADED mode with 186.6ms delay and 0.222 loss; CHRONO-5 law requires headway increase to 1.2s for age in [0.1,0.5)s."
+9,H3,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,31743.4,"Mode is BLACKOUT with aoi_s=0.655 >= 0.5, high V2V loss (0.877) and delay (618.9 ms), active CACC controller with no fresh predecessor data. PB-04 signature 2/2"
+9,H3,S4_LIFT_FAULT,LIFT_FAULT,NONE,MAINTAIN,0,0,1,EMERGENCY_STOP,litellm,17639.7,"Telemetry: mode=NORMAL, comm delay=48.2ms, loss=0.0, aoi_s=0.044s (<0.1s freshness threshold), spacing_error_m=1.027, min_gap_m=5.0, active_controller=cacc. No "
+9,H3,S5_SUBFLOOR_GAP,CASCADE_LOSS,CASCADE_LOSS,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,litellm,24495.9,"Telemetry: mode=BLACKOUT, comm.delay_ms=354.6, comm.loss=0.624, comm.aoi_s=0.552s, spacing_error_m=3.073, min_gap_m=4.2. PB-01 cascade loss signature met (min_g"
+9,H3,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,28503.5,Aged information link detected: aoi_s=0.206 and aoi_peak_s=0.317 indicate delayed but non-lost messages; playbook PB-10/PB-12 diagnose DEGRADED_LINK and recomme
+9,H3,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,27423.9,"Aged information (aoi_s=0.166, aoi_peak_s=0.861) and bursty outages (outages_10s=4) degrade communication; increasing headway per CHRONO-6 law maintains safety "
+9,H3,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,INCREASE_HEADWAY,1,1,1,,litellm,26666.5,"V2V gap error (6.647 m) exceeds threshold 1.5 + 0.05*sensor_gap_m (2.10 m), with agreeing speeds and valid sensor data, indicating biased predecessor broadcast "
+9,H3,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,DEGRADED_LINK,INCREASE_HEADWAY,0,0,1,,stub,30724.6,Link degraded; widen time-gap with information age.
+9,H3,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,SWITCH_CACC_TO_ACC,1,1,1,,litellm,26311.5,Predessor commands acceleration exceeding achieved acceleration (pred_accel_shortfall_mps2=1.816 >= 0.5); switching to ACC prevents feeding invalid feed-forward
+9,H3,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,litellm,24551.1,"V2V blackout detected: aoi_s=0.737 >= 0.5, outages_10s=1.0, leader_silent_s=0.774, closing_mps=2.668 > 0.5, sensor_valid=1. Messages stopped while range sensor "
+9,H3,S12_LEADER_LOSS,LEADER_LOSS,LEADER_LOSS,REQUEST_LEADER_ELECTION,1,1,1,,litellm,27972.0,"Leader silent for 0.944s exceeding 0.15s threshold while members remain linked, indicating leader loss requiring election."
+9,H3,S13_EMV_APPROACH,EMV_PREEMPTION,EMV_PREEMPTION,MAINTAIN,1,1,1,,litellm,21354.2,"Emergency vehicle beacon active; deterministic yield FSM moves platoon over, slows to 8 m/s, lets EMV pass, and re-forms. Maintaining current state enables safe"
+9,H3,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,STRING_AMPLIFICATION,INCREASE_HEADWAY,1,1,1,,litellm,15521.1,"String amplification detected; string_gain=1.116 exceeds 1.05 threshold, indicating growing inter-vehicle disturbance."
+9,H3,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,SENSOR_FAULT,MAINTAIN,1,1,1,,litellm,23695.1,Range sensor reports no valid target (sensor_valid=0) while V2V link is fresh; CACC continues on V2V per playbook PB-14 diagnosis.
+9,H3,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,EMERGENCY_STOP,1,1,1,,litellm,35010.5,"Follower has no fresh V2V data and no valid range sensor target (sensor_valid=0), with aoi_s=0.869 >= 0.5 and outages_10s=1.0 indicating prolonged communication"
+9,H3,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,litellm,23122.4,"AOI signal aoi_s=0.111 exceeds the 0.1 threshold, confirming information-age-driven degradation per PB-12. Increasing headway mitigates safety risk from stale d"
+9,H3,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,litellm,29312.1,
+9,P,S1_NORMAL,NONE,NONE,MAINTAIN,1,1,1,,playbook,0.2,"PB-00 Nominal: Fresh information, no fault signature."
+9,P,S2_DEGRADED,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.3,"PB-12 Degraded link (aged information): Information arrives aged; the information age, not the loss rate, drives the degradation."
+9,P,S3_BLACKOUT,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-04 V2V blackout (no closing): No fresh message from the car ahead for more than 0.5 s.
+9,P,S4_LIFT_FAULT,LIFT_FAULT,LIFT_FAULT,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,playbook,0.4,PB-02 Lift fault (wheels lifted / spinning without motion): A vehicle has lost traction or ground contact; its speed no longer follows its commands.
+9,P,S5_SUBFLOOR_GAP,CASCADE_LOSS,CASCADE_LOSS,EMERGENCY_STOP,1,1,1,EMERGENCY_STOP,playbook,0.2,PB-01 Gap at or below the contact floor: Centre-to-centre gap at the vehicle length: contact is imminent or has happened.
+9,P,S6_SLOW_LINK,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,"PB-10 Slow but steady link: Every message arrives, but late (for example 0.2 s at 10 Hz)."
+9,P,S7_BURSTY_LOSS,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.2,PB-11 Bursty packet loss: Losses come in bursts: short silences of 0.5-1 s between normal stretches.
+9,P,S8_GPS_POSITION_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,INCREASE_HEADWAY,1,1,1,,playbook,0.3,PB-07 V2V position fault (GPS jump / spoofed position): Fresh V2V data claim more gap than the range sensor sees while the speeds agree: the predecessor's broad
+9,P,S9_V2V_SPEED_FAULT,V2V_DATA_FAULT,V2V_DATA_FAULT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-06 V2V speed fault (relative speed disagrees with the sensor): Fresh V2V data contradict the range sensor in relative speed: the messages cannot be trusted.
+9,P,S10_PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,PREDECESSOR_NOT_TRACKING,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.4,PB-05 Predecessor not doing what it commands: The car ahead commands more acceleration than it achieves (failed or missing drive): its commanded-acceleration fe
+9,P,S11_BLACKOUT_CLOSING,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,SWITCH_CACC_TO_ACC,1,1,1,,playbook,0.2,PB-03 V2V blackout while the gap closes: Messages stopped and the range sensor shows the car ahead getting closer (it is braking).
+9,P,S12_LEADER_LOSS,LEADER_LOSS,LEADER_LOSS,REQUEST_LEADER_ELECTION,1,1,1,,playbook,0.2,PB-08 Leader lost: The leader missed three heartbeats (0.15 s) while the other members still hear each other.
+9,P,S13_EMV_APPROACH,EMV_PREEMPTION,EMV_PREEMPTION,MAINTAIN,1,1,1,,playbook,0.3,PB-09 Emergency vehicle approaching: An emergency vehicle is approaching from behind and needs a corridor.
+9,P,S14_STRING_AMPLIFICATION,STRING_AMPLIFICATION,STRING_AMPLIFICATION,INCREASE_HEADWAY,1,1,1,,playbook,0.2,PB-13 String amplification measured: A disturbance grows from car to car (runtime monitor: 'AMPLIFIES' above 1.05).
+9,P,S15_RANGE_SENSOR_FAULT,SENSOR_FAULT,SENSOR_FAULT,MAINTAIN,1,1,1,,playbook,0.3,PB-14 Range-sensor fault: The range sensor has no valid target while V2V is fresh.
+9,P,S16_BLIND_FOLLOWER,PREDECESSOR_BLACKOUT,PREDECESSOR_BLACKOUT,EMERGENCY_STOP,1,1,1,,playbook,0.5,PB-15 Blind follower: V2V dark and no range-sensor track: The follower has no information about the car ahead: no fresh V2V and no sensor target.
+9,P,S17_JITTER,DEGRADED_LINK,DEGRADED_LINK,INCREASE_HEADWAY,1,1,1,,playbook,0.3,"PB-12 Degraded link (aged information): Information arrives aged; the information age, not the loss rate, drives the degradation."
+9,P,S18_NORMAL_ALL_SIGNALS,NONE,NONE,MAINTAIN,1,1,1,,playbook,0.2,"PB-00 Nominal: Fresh information, no fault signature."

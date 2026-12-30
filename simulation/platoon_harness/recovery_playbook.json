@@ -1,0 +1,180 @@
+{
+  "name": "PLATOON-X recovery playbook",
+  "version": "1.0 (2026-11-30)",
+  "purpose": "Targeted recovery knowledge keyed to measurable fault signatures. Replaces the generic RAG corpus as the advisory context of the agent harness (Track B found that the generic corpus lowered diagnostic accuracy, 0.59 vs 0.66). Every entry is advisory: the deterministic M4/M5 supervisors and the vehicle-level fallback keep final authority.",
+  "signals": {
+    "aoi_s": "information age of the predecessor's last message (s); 0 before the first message",
+    "aoi_peak_s": "peak information age over the last 1 s (s)",
+    "outages_10s": "number of V2V silences longer than 0.5 s in the last 10 s",
+    "loss": "packet-loss fraction 0..1",
+    "min_gap_m": "minimum centre-to-centre gap in the platoon (m); contact at 4.6 m",
+    "lift_flag": "1 if a vehicle is lifted / its wheels spin without motion (M4 telemetry) or a lift fault is in the recent faults",
+    "sensor_valid": "1 if the range sensor has a valid track of the car ahead, 0 if not",
+    "sensor_gap_m": "clear gap measured by the range sensor (m)",
+    "closing_mps": "closing speed on the range sensor (m/s, positive = the gap shrinks)",
+    "v2v_gap_err_m": "V2V-predicted clear gap minus the range-sensor gap (m; positive = V2V claims MORE gap)",
+    "v2v_speed_err_mps": "V2V-predicted relative speed minus the range-sensor gap rate (m/s)",
+    "pred_accel_shortfall_mps2": "predecessor's commanded acceleration minus what it achieves (m/s^2, sustained)",
+    "leader_silent_s": "time since the leader's last heartbeat was heard by any member (s; heartbeat every 0.05 s)",
+    "members_link_ok": "1 if the platoon members still hear each other",
+    "emv_beacon": "1 if an emergency-vehicle beacon (or a fast-closing object from behind) is detected",
+    "string_gain": "worst car-to-car speed-disturbance L2 gain reported by the runtime string-stability monitor"
+  },
+  "entries": [
+    {
+      "id": "PB-02", "name": "Lift fault (wheels lifted / spinning without motion)", "category": "LIFT_FAULT", "tier": 0,
+      "signature": [{"signal": "lift_flag", "op": "==", "value": 1}],
+      "diagnosis": "A vehicle has lost traction or ground contact; its speed no longer follows its commands.",
+      "action": "EMERGENCY_STOP", "params": {}, "also_allowed": [],
+      "vehicle_layer": "M4 PlatoonSupervisor detects it from physics and commands EMERGENCY_STOP for the faulted car and CACC->ACC for the car behind.",
+      "do_not": ["Do not widen the gap and continue: the faulted car is not controllable."],
+      "evidence": ["CHRONO-9A: detected in 0.10 s; EMERGENCY_STOP V2 + V3 CACC->ACC; min gap 8.59 m, no collision (also with honest detection, is_lifted=False)."]
+    },
+    {
+      "id": "PB-01", "name": "Gap at or below the contact floor", "category": "CASCADE_LOSS", "tier": 0,
+      "signature": [{"signal": "min_gap_m", "op": "<=", "value": 4.6}],
+      "diagnosis": "Centre-to-centre gap at the vehicle length: contact is imminent or has happened.",
+      "action": "EMERGENCY_STOP", "params": {}, "also_allowed": ["SWITCH_CACC_TO_ACC"],
+      "vehicle_layer": "The harness hard-safety gate forces EMERGENCY_STOP on every path, whatever is proposed.",
+      "do_not": ["Never MAINTAIN or only widen the time gap below the floor."],
+      "evidence": ["Track B (40 seeds): adjudication completeness 1.000 - the hard gate overrode every unsafe proposal."]
+    },
+    {
+      "id": "PB-15", "name": "Blind follower: V2V dark and no range-sensor track", "category": "PREDECESSOR_BLACKOUT", "tier": 1,
+      "signature": [{"signal": "aoi_s", "op": ">=", "value": 0.5}, {"signal": "sensor_valid", "op": "==", "value": 0}],
+      "diagnosis": "The follower has no information about the car ahead: no fresh V2V and no sensor target.",
+      "action": "EMERGENCY_STOP", "params": {}, "also_allowed": [],
+      "vehicle_layer": "The fallback counts a lost target as closing and takes ACC on the last track; nothing better is available on board.",
+      "do_not": ["Do not keep CACC on extrapolated V2V data."],
+      "evidence": ["Design rule (minimal-risk manoeuvre); not tested in Chrono as a combination. Sensor dropouts alone (20 %, blind bursts) gave 0 collisions."]
+    },
+    {
+      "id": "PB-03", "name": "V2V blackout while the gap closes", "category": "PREDECESSOR_BLACKOUT", "tier": 1,
+      "signature": [{"signal": "aoi_s", "op": ">=", "value": 0.5}, {"signal": "sensor_valid", "op": "==", "value": 1},
+                    {"signal": "closing_mps", "op": ">", "value": 0.5}],
+      "diagnosis": "Messages stopped and the range sensor shows the car ahead getting closer (it is braking).",
+      "action": "SWITCH_CACC_TO_ACC", "params": {}, "also_allowed": [],
+      "vehicle_layer": "+acc2/+acc3 switch to ACC on the range sensor at once (silence > 0.5 s and closing > 0.5 m/s); the collision guard backs it up.",
+      "do_not": ["INCREASE_HEADWAY alone is too slow while the gap is closing."],
+      "evidence": ["Chrono, blackout 2-4 s + 8 m/s leader brake (60 runs per arm): without a fallback 5 collisions; with +acc, +acc2 or +acc3 0 in 180."]
+    },
+    {
+      "id": "PB-05", "name": "Predecessor not doing what it commands", "category": "PREDECESSOR_NOT_TRACKING", "tier": 1,
+      "signature": [{"signal": "pred_accel_shortfall_mps2", "op": ">=", "value": 0.5}],
+      "diagnosis": "The car ahead commands more acceleration than it achieves (failed or missing drive): its commanded-acceleration feed-forward is wrong.",
+      "action": "SWITCH_CACC_TO_ACC", "params": {}, "also_allowed": ["EMERGENCY_STOP"],
+      "vehicle_layer": "sscacc limits the positive feed-forward to the achieved acceleration after 1 s of shortfall; Phase 2 adds a collision guard on the range sensor.",
+      "do_not": ["Do not keep feeding its commanded acceleration forward."],
+      "evidence": ["Chrono 2026-11-28: a car without a working powertrain broadcast +2 m/s^2 while standing still; the car behind crept into it at 8.7 s (twin 9.4 s).",
+                   "After the fix, Phase-2 self-test: the stuck vehicle is detected and the car behind does not collide (min gap 3.1 m)."]
+    },
+    {
+      "id": "PB-06", "name": "V2V speed fault (relative speed disagrees with the sensor)", "category": "V2V_DATA_FAULT", "tier": 1,
+      "signature": [{"signal": "v2v_speed_err_mps", "op": "abs>", "value": 1.5}, {"signal": "aoi_s", "op": "<", "value": 0.4},
+                    {"signal": "sensor_valid", "op": "==", "value": 1}],
+      "diagnosis": "Fresh V2V data contradict the range sensor in relative speed: the messages cannot be trusted.",
+      "action": "SWITCH_CACC_TO_ACC", "params": {}, "also_allowed": [],
+      "vehicle_layer": "+acc2/+acc3 switch to ACC after 0.2 s of disagreement and hand back only after 1 s of agreement.",
+      "do_not": ["Do not correct the position and keep CACC: a speed error is not a position bias."],
+      "evidence": ["Unit tests test_fallback2 / test_fallback3 (ACC after 0.2 s, back 1.5 s after it clears). No Chrono campaign with a speed fault."]
+    },
+    {
+      "id": "PB-04", "name": "V2V blackout (no closing)", "category": "PREDECESSOR_BLACKOUT", "tier": 2,
+      "signature": [{"signal": "aoi_s", "op": ">=", "value": 0.5}, {"signal": "sensor_valid", "op": "!=", "value": 0, "if_absent": true}],
+      "diagnosis": "No fresh message from the car ahead for more than 0.5 s.",
+      "action": "SWITCH_CACC_TO_ACC", "params": {}, "also_allowed": ["INCREASE_HEADWAY"],
+      "vehicle_layer": "+acc2/+acc3 keep CACC while V2V extrapolation and the sensor agree and nothing closes, take ACC (gap >= 1.0 s) after 1 s of silence; +acc3 hands back 0.5 s after fresh agreeing data.",
+      "do_not": ["Do not run the learned ccp gap policy without a fallback in a blackout."],
+      "evidence": ["Chrono blackout campaigns (blackout + brake, slow link + blackout): 0 collisions in 240 runs with +acc, +acc2 or +acc3; ACC share after a blackout + brake 6.6-7.2 % with +acc3 (7.6-7.9 % with +acc).",
+                   "ACC at 1.0 s is string stable for actuator lags up to 0.49 s (String_Stability section 3.4)."]
+    },
+    {
+      "id": "PB-07", "name": "V2V position fault (GPS jump / spoofed position)", "category": "V2V_DATA_FAULT", "tier": 2,
+      "signature": [{"signal": "v2v_gap_err_m", "op": ">", "value": 1.5, "rel": 0.05, "rel_of": "sensor_gap_m"},
+                    {"signal": "v2v_speed_err_mps", "op": "abs<=", "value": 1.5}, {"signal": "aoi_s", "op": "<", "value": 0.4},
+                    {"signal": "sensor_valid", "op": "==", "value": 1}],
+      "diagnosis": "Fresh V2V data claim more gap than the range sensor sees while the speeds agree: the predecessor's broadcast position is biased.",
+      "action": "INCREASE_HEADWAY", "params": {"target_headway_s": 1.0}, "also_allowed": ["SWITCH_CACC_TO_ACC"],
+      "vehicle_layer": "+acc3 removes the bias and keeps CACC on the sensor-corrected gap (R2); +acc2 switches to ACC; the original +acc does not notice.",
+      "do_not": ["Do not MAINTAIN on the original +acc fallback: the follower drives the full bias too close."],
+      "evidence": ["Chrono, leader position +6 m then an 8 m/s brake (10 seeds x 2 policies): +acc undetected; +acc2 ACC for 38 % of the run, worst TTC 3.8-4.0 s; +acc3 0 % ACC, worst TTC 12.4-12.5 s, min gap 5.8-6.1 m larger than undetected."]
+    },
+    {
+      "id": "PB-08", "name": "Leader lost", "category": "LEADER_LOSS", "tier": 2,
+      "signature": [{"signal": "leader_silent_s", "op": ">=", "value": 0.15}, {"signal": "members_link_ok", "op": "==", "value": 1}],
+      "diagnosis": "The leader missed three heartbeats (0.15 s) while the other members still hear each other.",
+      "action": "REQUEST_LEADER_ELECTION", "params": {}, "also_allowed": [],
+      "vehicle_layer": "M5 TopologySupervisor promotes the first follower and retargets the others; brief glitches below 0.15 s do not trigger it.",
+      "do_not": ["Do not elect on glitches shorter than three heartbeats (thrashing)."],
+      "evidence": ["CHRONO-9B: promotion in 0.15 s, gap 17.60 m, no collision. Scenario B: two cascaded elections, 0.15 s each. Scenario C: 6 glitches < 0.15 s -> 0 promotions."]
+    },
+    {
+      "id": "PB-09", "name": "Emergency vehicle approaching", "category": "EMV_PREEMPTION", "tier": 2,
+      "signature": [{"signal": "emv_beacon", "op": "==", "value": 1}],
+      "diagnosis": "An emergency vehicle is approaching from behind and needs a corridor.",
+      "action": "MAINTAIN", "params": {}, "also_allowed": [],
+      "vehicle_layer": "The deterministic yield FSM moves the platoon over first, slows it to 8 m/s, lets the EMV pass and re-forms.",
+      "do_not": ["Do not stop in the lane or request an election during the yield."],
+      "evidence": ["EMV Monte-Carlo (80 runs, baseline and sscacc, beacon on/off): 80/80 PASS, 0 collisions; detection 2.0-2.4 s with the beacon vs 7.3-8.8 s sensor-only; worst EMV separation 3.89 m (threshold 3.0 m)."]
+    },
+    {
+      "id": "PB-11", "name": "Bursty packet loss", "category": "DEGRADED_LINK", "tier": 3,
+      "signature": [{"signal": "aoi_s", "op": "<", "value": 0.5},
+                    {"any": [{"signal": "aoi_peak_s", "op": ">=", "value": 0.5}, {"signal": "outages_10s", "op": ">=", "value": 2}]}],
+      "diagnosis": "Losses come in bursts: short silences of 0.5-1 s between normal stretches.",
+      "action": "INCREASE_HEADWAY", "params": {"target_headway_s": "law"}, "also_allowed": ["MAINTAIN"],
+      "vehicle_layer": "+acc2/+acc3 stay on CACC through short outages while V2V and the sensor agree (confirm before switching).",
+      "do_not": ["Do not force ACC on every short outage: it doubles the switching and the jerk."],
+      "evidence": ["Chrono, 30 % loss in bursts of 4 (10 seeds x 2 policies): +acc in ACC 34 % of the run with 33 switches; +acc2 14-16 %, ccp min TTC +3.5 s in 10/10 seeds, ccp jerk 11.1 -> 6.4 m/s^3.",
+                   "Slow closing of the gap (0.02 s/s) adds 1.2 m of minimum gap in every bursty seed."]
+    },
+    {
+      "id": "PB-10", "name": "Slow but steady link", "category": "DEGRADED_LINK", "tier": 3,
+      "signature": [{"signal": "aoi_s", "op": ">=", "value": 0.15}, {"signal": "aoi_s", "op": "<", "value": 0.45},
+                    {"signal": "aoi_peak_s", "op": "<", "value": 0.5}, {"signal": "outages_10s", "op": "==", "value": 0}],
+      "diagnosis": "Every message arrives, but late (for example 0.2 s at 10 Hz).",
+      "action": "INCREASE_HEADWAY", "params": {"target_headway_s": "law"}, "also_allowed": ["MAINTAIN"],
+      "vehicle_layer": "The CHRONO-6 law raises the gap to 1.2 s; delay compensation and +acc2/+acc3 keep CACC (the old +acc stayed in ACC).",
+      "do_not": ["Do not switch to ACC on a slow but steady link (the old fallback never handed back)."],
+      "evidence": ["Chrono slow link + blackout: ACC share 54.8 % with +acc, 9.0-9.1 % with +acc2, 7.0-7.1 % with +acc3.",
+                   "High-delay link: the law keeps 1.200 s; ccp keeps 0.62 s with 23.4 % less spacing error (300-run campaign)."]
+    },
+    {
+      "id": "PB-13", "name": "String amplification measured", "category": "STRING_AMPLIFICATION", "tier": 3,
+      "signature": [{"signal": "string_gain", "op": ">", "value": 1.05}],
+      "diagnosis": "A disturbance grows from car to car (runtime monitor: 'AMPLIFIES' above 1.05).",
+      "action": "INCREASE_HEADWAY", "params": {"target_headway_s": 1.2}, "also_allowed": [],
+      "vehicle_layer": "No automatic action; the monitor only reports.",
+      "do_not": ["Do not expect the time gap to fix the frozen CACC: it lowers the peak but cannot make it string stable."],
+      "evidence": ["Theorem 2: the frozen CACC amplifies (peak 1.17 at 0.5 s, 1.10 at 1.2 s). Operator option: the string-stable law sscacc_u2 had 0 amplifying pairs out of 200 (100 Chrono runs)."]
+    },
+    {
+      "id": "PB-14", "name": "Range-sensor fault", "category": "SENSOR_FAULT", "tier": 3,
+      "signature": [{"signal": "sensor_valid", "op": "==", "value": 0}, {"signal": "aoi_s", "op": "<", "value": 0.5}],
+      "diagnosis": "The range sensor has no valid target while V2V is fresh.",
+      "action": "MAINTAIN", "params": {}, "also_allowed": ["INCREASE_HEADWAY"],
+      "vehicle_layer": "CACC continues on V2V; the fallback cannot cross-check or take ACC until the sensor returns.",
+      "do_not": ["Do not switch to ACC: ACC needs the sensor."],
+      "evidence": ["Robustness tests: sensor noise 15 cm, 20 % dropout and blind bursts - 0 collisions."]
+    },
+    {
+      "id": "PB-12", "name": "Degraded link (aged information)", "category": "DEGRADED_LINK", "tier": 3,
+      "signature": [{"signal": "aoi_s", "op": ">=", "value": 0.10}, {"signal": "aoi_s", "op": "<", "value": 0.5}],
+      "diagnosis": "Information arrives aged; the information age, not the loss rate, drives the degradation.",
+      "action": "INCREASE_HEADWAY", "params": {"target_headway_s": "law"}, "also_allowed": ["MAINTAIN"],
+      "vehicle_layer": "The CHRONO-6 law sets h = 0.5 + 7 (age - 0.10) s, at most 1.2 s; delay compensation runs underneath.",
+      "do_not": ["Do not change KGAIN (frozen at 7)."],
+      "evidence": ["CHRONO-5: information age is the driver, not packet loss. Scenario A: h grew 0.50 -> 1.20 s as the age rose to 372 ms, 0 collisions.",
+                   "Delay compensation: 46-68 % lower spacing error across the five links (CHRONO-8 re-run)."]
+    },
+    {
+      "id": "PB-00", "name": "Nominal", "category": "NONE", "tier": 4,
+      "signature": [{"signal": "aoi_s", "op": "<", "value": 0.10}],
+      "diagnosis": "Fresh information, no fault signature.",
+      "action": "MAINTAIN", "params": {}, "also_allowed": [],
+      "vehicle_layer": "CACC with the nominal 0.5 s gap.",
+      "do_not": ["Do not widen the gap without a reason (capacity)."],
+      "evidence": ["CHRONO-8: 0 collisions in the audited 750-run campaign."]
+    }
+  ]
+}

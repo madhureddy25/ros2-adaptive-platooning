@@ -1,0 +1,47 @@
+==============================================================================================
+  SCENARIO-C  INTERMITTENT / FLAPPING COMMS on Chrono (frozen M5, anti-thrash check)
+==============================================================================================
+[viz] desert texture=rock.jpg   road texture=concrete.jpg
+  controller strategy: consensus
+[INFO] platoon cruise 15 m/s. V1 has 6 brief comms glitches (each <0.15s), then a SUSTAINED loss at t=36s.
+[INFO] frozen M5 TopologySupervisor.evaluate() @ 20 Hz; dropout only after >=3 missed beats (0.15s). Expect NO promotion on glitches, ONE on sustained.
+
+  t= 10.0  .. V1 brief comms glitch #1 (below 3-beat threshold)
+  t= 14.0  .. V1 brief comms glitch #2 (below 3-beat threshold)
+  t= 18.0  .. V1 brief comms glitch #3 (below 3-beat threshold)
+  t= 22.0  .. V1 brief comms glitch #4 (below 3-beat threshold)
+  t= 26.0  .. V1 brief comms glitch #5 (below 3-beat threshold)
+  t= 30.0  .. V1 brief comms glitch #6 (below 3-beat threshold)
+  t= 36.0  *** V1 SUSTAINED comms loss -> expect exactly ONE promotion ***
+  t= 36.1  M5: LEADER_DROPOUT V1 (missed >=3 beats, latency 0.15s)
+           -> new leader V2
+           V2: follower->leader  idx0  PURE_PURSUIT  target=None
+           V3: follower->follower  idx1  CACC  target=2
+           rationale: Leader 1 dropped (missed 3 heartbeats). Elected new leader 2 (original position_index 1).
+
+==============================================================================================
+  SCENARIO-C FLAPPING COMMS RESULT
+==============================================================================================
+  TIMELINE:
+    t= 10.0s  V1 brief glitch #1 (<0.15s, should NOT promote)
+    t= 14.0s  V1 brief glitch #2 (<0.15s, should NOT promote)
+    t= 18.0s  V1 brief glitch #3 (<0.15s, should NOT promote)
+    t= 22.0s  V1 brief glitch #4 (<0.15s, should NOT promote)
+    t= 26.0s  V1 brief glitch #5 (<0.15s, should NOT promote)
+    t= 30.0s  V1 brief glitch #6 (<0.15s, should NOT promote)
+    t= 36.0s  V1 SUSTAINED comms loss (expect promotion)
+    t= 36.1s  PROMOTE V2 to leader (PURE_PURSUIT); V3 CACC->V2
+  ------------------------------------------------------------------------------------------
+  brief glitches applied : 6   (each < 0.15s = below the 3-beat threshold)
+  promotions during glitches: 0   (want 0 -> no thrashing)
+  promotion on SUSTAINED loss: yes  -> new leader V2  (latency 0.15s)
+  final speeds: V2=15.00 m/s, V3=15.00 m/s (target 15)
+  min gap V2-V3 after sustained: 16.10 m  (veh len 4.6 m)
+  no thrashing on glitches: OK   clean promotion on sustained: OK   no collision: OK
+  SCENARIO-C VERDICT: PASS
+  NOTE: frozen M5's >=3-missed-beat threshold rejects brief comms glitches (transients) and
+        only re-elects on a genuine sustained loss -> the supervisor does not flap leaders.
+==============================================================================================
+  time-series CSV: chrono_c_flapping.csv
+[agent_trace] wrote 2 events -> SCENARIO-C-FLAPPING_agent_trace.jsonl + .html
+

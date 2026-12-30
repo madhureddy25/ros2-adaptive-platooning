@@ -1,0 +1,46 @@
+==============================================================================================
+  CHRONO-12A+TRAFFIC  REAR-JOIN with adjacent-lane traffic (merge-gap / lane-clear gate)
+==============================================================================================
+[traffic] spawned: Sedan, CityBus, UAZBUS
+[viz] desert texture=rock.jpg   road texture=concrete.jpg
+  controller strategy: baseline
+[INFO] Leader V1 cruises 15 m/s. Candidates V2,V3 approach and request to join;
+[INFO] admission is comms-gated + safety + a LANE-CLEAR check. REAL traffic (Sedan/CityBus/UAZBUS) runs
+[INFO] in neighbouring lanes; V2 is HELD until the adjacent lane clears, then the handshake completes.
+
+  t= 10.5  V2: --JOIN REQUEST--> leader   gap=26.0m rel=+1.50m/s infoAge=100ms
+  t= 10.6  ADMISSION V2: token=OK capacity=OK safe_gap=OK rel_speed=OK comms=GOOD
+           -> JOIN RESPONSE: ACCEPT  (time-gap h=0.50s, GOOD comms)
+  t= 10.8  V2: <--ACK-- handshake COMPLETE (302ms). CACC engaged -> platoon member.
+  t= 19.7  V3: --JOIN REQUEST--> leader   gap=26.0m rel=+1.81m/s infoAge=182ms
+  t= 19.8  ADMISSION V3: token=OK capacity=OK safe_gap=OK rel_speed=OK comms=DEGRADED
+           -> ACCEPT (h=0.80s, DEGRADED) but ADJACENT LANE OCCUPIED by CityBus (dx=+7.9 m) -> HOLD
+  t= 24.2  V3: adjacent lane CLEAR -> proceed with handshake
+  t= 24.4  V3: <--ACK-- handshake COMPLETE (4734ms). CACC engaged -> platoon member.
+
+==============================================================================================
+  CHRONO-12A+TRAFFIC REAR-JOIN RESULT
+==============================================================================================
+  TIMELINE:
+    t= 10.5s  V2 JOIN REQUEST (gap 26.0 m)
+    t= 10.6s  V2 admission ACCEPT (GOOD comms, h=0.50s)
+    t= 10.8s  V2 JOINED platoon (handshake 302ms, h=0.50s)
+    t= 19.7s  V3 JOIN REQUEST (gap 26.0 m)
+    t= 19.8s  V3 admitted; holding for CityBus in adjacent lane
+    t= 24.2s  V3 lane clear -> handshake
+    t= 24.4s  V3 JOINED platoon (handshake 4734ms, h=0.80s)
+  ------------------------------------------------------------------------------------------
+  V2: ADMITTED  (GOOD comms, h=0.50s)  handshake latency 302 ms
+  V3: ADMITTED  (DEGRADED comms, h=0.80s)  handshake latency 4734 ms
+  final speeds: V2=15.06 m/s, V3=15.15 m/s (target 15)
+  min gap after merge: V2-V1=17.74 m   V3-V2=18.07 m   (veh len 4.6 m)
+  both candidates joined: OK   platoon stable: OK   no collision during merge: OK
+  CHRONO-12A+TRAFFIC VERDICT: PASS
+  traffic: V2 admitted (lane clear when the adjacent-lane vehicle was already clear) the merge zone.
+  NOTE: admission adds a LANE-CLEAR / merge-gap criterion on top of token, capacity, safe gap,
+        relative speed and comms quality; the candidate holds while adjacent traffic is beside it,
+        then completes the V2V handshake. Additive supervisor; frozen CACC/V2V untouched.
+==============================================================================================
+  time-series CSV: chrono_twelve_a_traffic.csv
+[agent_trace] wrote 0 events -> CHRONO-12A-TRAFFIC_agent_trace.jsonl + .html
+

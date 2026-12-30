@@ -1,0 +1,29 @@
+scenario,condition,arm,policy,seeds,collisions,min_gap,min_gap_p5,ttc_p5,acc_time,guard_time,xcheck_trig,rms_own,h_mean
+S4 normal,"baseline (500 Hz, 0.1 s)",A1 +ACC fallback (now),CHRONO-6 law,20,0,11.15,11.16,13.91,0.0,0.0,0.0,1.091,0.504
+S4 normal,"baseline (500 Hz, 0.1 s)",A1 +ACC fallback (now),CCP (learned),20,0,11.38,11.45,13.72,0.0,0.0,0.0,1.097,0.524
+S4 normal,"baseline (500 Hz, 0.1 s)",A5 confirm-before-switch,CHRONO-6 law,20,0,11.15,11.16,13.91,0.0,0.0,0.0,1.091,0.504
+S4 normal,"baseline (500 Hz, 0.1 s)",A5 confirm-before-switch,CCP (learned),20,0,11.38,11.45,13.72,0.0,0.0,0.0,1.097,0.524
+S4 normal,"moderate (50 Hz, 0.1 s)",A1 +ACC fallback (now),CHRONO-6 law,20,0,11.55,11.67,13.68,0.0,0.0,0.0,1.105,0.539
+S4 normal,"moderate (50 Hz, 0.1 s)",A1 +ACC fallback (now),CCP (learned),20,0,11.45,11.51,13.85,0.0,0.0,0.0,1.1,0.528
+S4 normal,"moderate (50 Hz, 0.1 s)",A5 confirm-before-switch,CHRONO-6 law,20,0,11.55,11.67,13.68,0.0,0.0,0.0,1.105,0.539
+S4 normal,"moderate (50 Hz, 0.1 s)",A5 confirm-before-switch,CCP (learned),20,0,11.45,11.51,13.85,0.0,0.0,0.0,1.1,0.528
+S4 normal,"degraded (20 Hz, 0.1 s)",A1 +ACC fallback (now),CHRONO-6 law,20,0,12.83,13.29,13.49,0.0,0.0,0.0,1.158,0.644
+S4 normal,"degraded (20 Hz, 0.1 s)",A1 +ACC fallback (now),CCP (learned),20,0,11.67,11.74,14.29,0.0,0.0,0.0,1.111,0.541
+S4 normal,"degraded (20 Hz, 0.1 s)",A5 confirm-before-switch,CHRONO-6 law,20,0,12.83,13.29,13.49,0.0,0.0,0.0,1.158,0.644
+S4 normal,"degraded (20 Hz, 0.1 s)",A5 confirm-before-switch,CCP (learned),20,0,11.67,11.74,14.29,0.0,0.0,0.0,1.111,0.541
+S4 normal,"severe (10 Hz, 0.1 s)",A1 +ACC fallback (now),CHRONO-6 law,20,0,15.05,15.78,13.35,0.0,0.0,0.0,1.264,0.818
+S4 normal,"severe (10 Hz, 0.1 s)",A1 +ACC fallback (now),CCP (learned),20,0,12.21,12.33,14.88,0.0,0.0,0.0,1.133,0.578
+S4 normal,"severe (10 Hz, 0.1 s)",A5 confirm-before-switch,CHRONO-6 law,20,0,15.05,15.78,13.35,0.0,0.0,0.0,1.264,0.818
+S4 normal,"severe (10 Hz, 0.1 s)",A5 confirm-before-switch,CCP (learned),20,0,12.21,12.33,14.88,0.0,0.0,0.0,1.133,0.578
+S4 normal,"high-delay (10 Hz, 0.2 s)",A1 +ACC fallback (now),CHRONO-6 law,20,0,20.19,21.03,14.24,0.0,0.0,0.0,1.519,1.2
+S4 normal,"high-delay (10 Hz, 0.2 s)",A1 +ACC fallback (now),CCP (learned),20,0,13.1,13.15,18.29,0.0,0.0,0.0,1.193,0.616
+S4 normal,"high-delay (10 Hz, 0.2 s)",A5 confirm-before-switch,CHRONO-6 law,20,0,20.19,21.03,14.24,0.0,0.0,0.0,1.519,1.2
+S4 normal,"high-delay (10 Hz, 0.2 s)",A5 confirm-before-switch,CCP (learned),20,0,13.1,13.15,18.29,0.0,0.0,0.0,1.193,0.616
+S4 normal,jitter 0.15 s (20 Hz),A1 +ACC fallback (now),CHRONO-6 law,20,0,11.8,12.47,9.6,0.0,0.0,0.0,1.751,0.646
+S4 normal,jitter 0.15 s (20 Hz),A1 +ACC fallback (now),CCP (learned),20,0,11.42,12.36,12.62,0.0,0.0,0.0,1.259,0.593
+S4 normal,jitter 0.15 s (20 Hz),A5 confirm-before-switch,CHRONO-6 law,20,0,11.8,12.47,9.6,0.0,0.0,0.0,1.751,0.646
+S4 normal,jitter 0.15 s (20 Hz),A5 confirm-before-switch,CCP (learned),20,0,11.42,12.36,12.62,0.0,0.0,0.0,1.259,0.593
+S4 normal,30 % bursty loss (10 Hz),A1 +ACC fallback (now),CHRONO-6 law,20,0,18.26,18.98,7.31,0.525,0.0,0.0,1.991,1.141
+S4 normal,30 % bursty loss (10 Hz),A1 +ACC fallback (now),CCP (learned),20,0,15.12,15.73,6.17,0.525,0.0,0.0,1.437,0.818
+S4 normal,30 % bursty loss (10 Hz),A5 confirm-before-switch,CHRONO-6 law,20,0,19.03,19.06,7.54,0.255,0.0,0.05,2.097,1.141
+S4 normal,30 % bursty loss (10 Hz),A5 confirm-before-switch,CCP (learned),20,0,15.01,15.86,10.69,0.247,0.0,0.05,1.778,0.818

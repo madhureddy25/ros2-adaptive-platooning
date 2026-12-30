@@ -1,0 +1,89 @@
+====================================================================================================
+  CHRONO-8  MONTE-CARLO ROBUSTNESS  (frozen CACC; fixed / adaptive-h / adaptive-h+DC / fixed+DC)
+====================================================================================================
+  conditions: baseline, moderate, degraded, severe, high-delay   modes: ['fixed', 'adaptive', 'adaptive+dc', 'fixed+dc']   seeds: 20 (301..320)
+  total runs: 400 (headless, ~64 s sim each). This takes a while -- please wait.
+  ------------------------------------------------------------------------------------------------
+   ... 20/400 runs
+   ... 40/400 runs
+   ... 60/400 runs
+   ... 80/400 runs
+   ... 100/400 runs
+   ... 120/400 runs
+   ... 140/400 runs
+   ... 160/400 runs
+   ... 180/400 runs
+   ... 200/400 runs
+   ... 220/400 runs
+   ... 240/400 runs
+   ... 260/400 runs
+   ... 280/400 runs
+   ... 300/400 runs
+   ... 320/400 runs
+   ... 340/400 runs
+   ... 360/400 runs
+   ... 380/400 runs
+   ... 400/400 runs
+
+====================================================================================================
+  RESULTS  (mean +/- std over seeds; paired improvements, Student-t 95% CI)
+  minGap: whole run after launch.  L2: speed-deviation gain after the seed's first leader dip.
+====================================================================================================
+
+  BASELINE  (100 ms / 500 Hz / 5% loss)
+    mode          RMS gapErr(m)   min gap m (p5)    L2 V1>V2 (max)    L2 V2>V3 (max)    coll    
+    fixed           2.24 +/-0.12     17.33 (15.86)    0.919 ( 0.971)    0.930 ( 0.999)   0/20
+    adaptive        2.27 +/-0.12     17.36 (15.86)    0.916 ( 0.974)    0.925 ( 0.997)   0/20
+    adaptive+dc     1.21 +/-0.23     15.86 (14.62)    0.931 ( 0.996)    0.947 ( 1.015)   0/20
+    fixed+dc        1.19 +/-0.23     15.81 (14.62)    0.933 ( 0.992)    0.952 ( 1.016)   0/20
+    -> delay-comp RMS improvement vs fixed: 46.2% +/- 8.5%  95%CI [42.2, 50.1]%   (paired, n=20)
+    -> headway-adaptation RMS gain (adaptive+dc vs fixed+dc): -2.1% +/- 1.3%  95%CI [-2.7, -1.5]%   (paired, n=20)
+    -> adaptive-h min-gap change vs fixed (whole run): 0.2%  95%CI [0.1, 0.3]%  (safety margin)
+
+  MODERATE  (100 ms / 50 Hz / 5% loss)
+    mode          RMS gapErr(m)   min gap m (p5)    L2 V1>V2 (max)    L2 V2>V3 (max)    coll    
+    fixed           2.42 +/-0.10     17.49 (15.99)    0.916 ( 0.967)    0.926 ( 0.992)   0/20
+    adaptive        2.44 +/-0.11     18.44 (16.80)    0.905 ( 0.961)    0.913 ( 0.996)   0/20
+    adaptive+dc     1.25 +/-0.25     16.83 (15.45)    0.922 ( 0.989)    0.937 ( 1.009)   0/20
+    fixed+dc        1.18 +/-0.23     15.83 (14.65)    0.934 ( 0.994)    0.952 ( 1.016)   0/20
+    -> delay-comp RMS improvement vs fixed: 48.5% +/- 9.0%  95%CI [44.3, 52.7]%   (paired, n=20)
+    -> headway-adaptation RMS gain (adaptive+dc vs fixed+dc): -5.3% +/- 2.0%  95%CI [-6.2, -4.3]%   (paired, n=20)
+    -> adaptive-h min-gap change vs fixed (whole run): 5.5%  95%CI [5.2, 5.7]%  (safety margin)
+
+  DEGRADED  (100 ms / 20 Hz / 5% loss)
+    mode          RMS gapErr(m)   min gap m (p5)    L2 V1>V2 (max)    L2 V2>V3 (max)    coll    
+    fixed           2.77 +/-0.08     17.75 (16.22)    0.910 ( 0.961)    0.919 ( 0.985)   0/20
+    adaptive        2.80 +/-0.09     20.25 (18.38)    0.886 ( 0.947)    0.891 ( 0.979)   0/20
+    adaptive+dc     1.32 +/-0.27     18.40 (16.83)    0.908 ( 0.976)    0.922 ( 1.001)   0/20
+    fixed+dc        1.18 +/-0.23     15.85 (14.70)    0.937 ( 1.001)    0.953 ( 1.019)   0/20
+    -> delay-comp RMS improvement vs fixed: 52.4% +/- 9.3%  95%CI [48.0, 56.7]%   (paired, n=20)
+    -> headway-adaptation RMS gain (adaptive+dc vs fixed+dc): -11.2% +/- 4.1%  95%CI [-13.1, -9.3]%   (paired, n=20)
+    -> adaptive-h min-gap change vs fixed (whole run): 14.0%  95%CI [13.6, 14.5]%  (safety margin)
+
+  SEVERE  (100 ms / 10 Hz / 5% loss)
+    mode          RMS gapErr(m)   min gap m (p5)    L2 V1>V2 (max)    L2 V2>V3 (max)    coll    
+    fixed           3.40 +/-0.08     18.22 (16.59)    0.904 ( 0.952)    0.904 ( 0.971)   0/20
+    adaptive        3.44 +/-0.08     23.27 (21.17)    0.858 ( 0.933)    0.852 ( 0.957)   0/20
+    adaptive+dc     1.44 +/-0.29     21.01 (19.20)    0.886 ( 0.959)    0.896 ( 0.989)   0/20
+    fixed+dc        1.19 +/-0.23     15.87 (14.78)    0.941 ( 1.003)    0.955 ( 1.018)   0/20
+    -> delay-comp RMS improvement vs fixed: 57.7% +/- 8.9%  95%CI [53.5, 61.9]%   (paired, n=20)
+    -> headway-adaptation RMS gain (adaptive+dc vs fixed+dc): -20.9% +/- 6.7%  95%CI [-24.0, -17.7]%   (paired, n=20)
+    -> adaptive-h min-gap change vs fixed (whole run): 27.7%  95%CI [26.9, 28.5]%  (safety margin)
+
+  HIGH-DELAY  (200 ms / 10 Hz / 5% loss)
+    mode          RMS gapErr(m)   min gap m (p5)    L2 V1>V2 (max)    L2 V2>V3 (max)    coll    
+    fixed           5.13 +/-0.13     19.85 (18.10)    0.903 ( 0.951)    0.888 ( 0.957)   0/20
+    adaptive        5.06 +/-0.12     29.74 (27.67)    0.814 ( 0.896)    0.796 ( 0.921)   0/20
+    adaptive+dc     1.65 +/-0.33     26.04 (24.31)    0.852 ( 0.930)    0.849 ( 0.953)   0/20
+    fixed+dc        1.20 +/-0.23     15.94 (15.25)    0.957 ( 1.029)    0.961 ( 1.025)   0/20
+    -> delay-comp RMS improvement vs fixed: 67.7% +/- 7.0%  95%CI [64.4, 71.0]%   (paired, n=20)
+    -> headway-adaptation RMS gain (adaptive+dc vs fixed+dc): -38.3% +/- 10.5%  95%CI [-43.2, -33.4]%   (paired, n=20)
+    -> adaptive-h min-gap change vs fixed (whole run): 49.9%  95%CI [48.6, 51.2]%  (safety margin)
+
+====================================================================================================
+  SAFETY: 0 collisions across 400 completed runs.
+  Q1 delay-comp reduces spacing error -> paired CIs above.   Q2 safety -> whole-run min gap + collisions.
+  Q3 string stability -> L2 gains (<= 1 attenuates).        Q4 cost -> mean h and max gap in the CSV.
+====================================================================================================
+  summary CSV: chrono8_montecarlo_summary_v2.csv
+  figure: fig_chrono8_montecarlo_v2.png

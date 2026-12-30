@@ -1,0 +1,43 @@
+==============================================================================================
+  SCENARIO-B  CASCADING LEADER LOSS on Chrono (frozen M5 TopologySupervisor, re-election)
+==============================================================================================
+[viz] desert texture=rock.jpg   road texture=concrete.jpg
+  controller strategy: baseline
+[INFO] platoon cruise 15 m/s. V1 comms-drops at t=15s (->promote V2), then V2 comms-drops at t=34s (->promote V3). Dropped vehicles keep moving.
+[INFO] frozen M5 TopologySupervisor.evaluate() @ 20 Hz; dropout after >=3 missed beats (0.15s). RE-ELECTION enabled (multi-fault).
+
+  t= 15.0  *** V1 comms lost -> expect promotion to V2 ***
+  t= 15.2  M5: LEADER_DROPOUT V1 (missed >=3 beats, latency 0.15s)
+           -> new leader V2
+           V2: follower->leader  idx0  PURE_PURSUIT  target=None
+           V3: follower->follower  idx1  CACC  target=2
+           rationale: Leader 1 dropped (missed 3 heartbeats). Elected new leader 2 (original position_index 1).
+  t= 34.0  *** V2 (new leader) comms lost -> expect promotion to V3 ***
+  t= 34.1  M5: LEADER_DROPOUT V2 (missed >=3 beats, latency 0.15s)
+           -> new leader V3
+           V3: follower->leader  idx0  PURE_PURSUIT  target=None
+           rationale: Leader 2 dropped (missed 3 heartbeats). Elected new leader 3 (original position_index 1).
+
+==============================================================================================
+  SCENARIO-B CASCADING LEADER LOSS RESULT
+==============================================================================================
+  TIMELINE:
+    t= 15.0s  Leader V1 COMMS LOST (heartbeat + V2V frozen; vehicle continues)
+    t= 15.2s  PROMOTE V2 to leader
+    t= 34.0s  New leader V2 COMMS LOST (heartbeat + V2V frozen; vehicle continues)
+    t= 34.1s  PROMOTE V3 to leader
+  ------------------------------------------------------------------------------------------
+  elections observed: 2
+    V1 dropped -> promoted V2   (latency 0.15 s)
+    V2 dropped -> promoted V3   (latency 0.15 s)
+  final leader: V3   final speeds: V1=15.00 V2=14.99 V3=15.00 m/s (target 15)
+  min inter-vehicle gap after first drop: 17.59 m  (veh len 4.6 m)
+  two correct re-elections (V2 then V3): OK   platoon continues: OK   no collision: OK
+  SCENARIO-B VERDICT: PASS
+  NOTE: frozen M5 TopologySupervisor was re-invoked every tick and handled TWO successive
+        leader dropouts (V1->V2, then V2->V3). Plans applied, never hardcoded. Dropped
+        leaders keep moving (comms fault) -> collision-free by construction, as in 9B.
+==============================================================================================
+  time-series CSV: chrono_b_cascade.csv
+[agent_trace] wrote 4 events -> SCENARIO-B-CASCADE_agent_trace.jsonl + .html
+

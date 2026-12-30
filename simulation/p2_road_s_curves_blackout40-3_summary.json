@@ -1,0 +1,99 @@
+{
+  "collision": false,
+  "t_collision": null,
+  "min_gap_m": [
+    null,
+    6.25,
+    6.31,
+    6.56,
+    6.5,
+    6.64
+  ],
+  "max_lat_err_m": [
+    0.662,
+    0.651,
+    0.668,
+    0.688,
+    0.707,
+    0.733
+  ],
+  "rms_spacing_err_m": [
+    null,
+    2.038,
+    2.063,
+    2.059,
+    2.063,
+    2.082
+  ],
+  "max_lat_acc": [
+    2.01,
+    1.87,
+    1.89,
+    1.92,
+    1.95,
+    1.99
+  ],
+  "max_h_s": [
+    null,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2
+  ],
+  "acc_fallback_s": [
+    0.0,
+    2.68,
+    2.68,
+    2.68,
+    2.68,
+    2.68
+  ],
+  "guard_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "stuck": null,
+  "distance_m": 1102.7,
+  "sim_time_s": 83.33,
+  "wall_s": 9190.0,
+  "end": "end of road",
+  "road": {
+    "name": "s_curves",
+    "source": "builtin",
+    "length_m": 1208.4,
+    "closed": false,
+    "min_radius_m": 110.0,
+    "total_turning_deg": 270.0,
+    "lanes": "1+1",
+    "traffic": "right"
+  },
+  "fleet": [
+    "HMMWV",
+    "HMMWV",
+    "HMMWV",
+    "HMMWV",
+    "HMMWV",
+    "HMMWV"
+  ],
+  "chrono_models": [
+    "HMMWV_Full",
+    "HMMWV_Full",
+    "HMMWV_Full",
+    "HMMWV_Full",
+    "HMMWV_Full",
+    "HMMWV_Full"
+  ],
+  "steer_gain_rad": [
+    0.52,
+    0.52,
+    0.52,
+    0.52,
+    0.52,
+    0.52
+  ]
+}

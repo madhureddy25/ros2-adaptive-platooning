@@ -1,0 +1,42 @@
+==============================================================================================
+  CHRONO-9D  LEADER RE-ENTRY / REJOIN on Chrono  (frozen M5 dropout + additive RejoinSupervisor)
+==============================================================================================
+[viz] desert texture=rock.jpg   road texture=concrete.jpg
+  controller strategy: dmpc
+[INFO] platoon cruise 15 m/s. V1 comms-drop @ t=20s, comms-resume @ t>=24s (limp 7 m/s in lane y=-3.5 m).
+[INFO] frozen M5 handles dropout/election; additive RejoinSupervisor re-admits V1 at the tail once it is >= 8 m behind V3.
+
+  t= 20.0  *** V1 comms lost -> detaching to lane y=-3.5 m ***
+  t= 20.1  M5: LEADER_DROPOUT V1 (latency 0.15s) -> new leader V2
+           V2: follower->leader idx0 PURE_PURSUIT target=None
+           V3: follower->follower idx1 CACC target=2
+  t= 24.0  *** V1 comms resumed (rejoin candidate) ***
+  t= 24.0  REJOIN: V1 present, holding merge (Vehicle 1 present but not yet >= 8.0 m behind tail V3; hold merge.)
+  t= 25.8  REJOIN: V1 re-admitted at tail idx2, CACC target V3
+           rationale: Vehicle 1 heartbeats resumed and it is 8.4 m behind tail V3 (>= 8.0 m). Admit as follower at index 2, CACC.
+
+==============================================================================================
+  CHRONO-9D RESULT
+==============================================================================================
+  TIMELINE:
+    t= 20.0s  V1 COMMS LOST -> detach, change lane, limp speed
+    t= 20.1s  M5 PROMOTE V2 leader; V3->CACC target V2
+    t= 24.0s  V1 COMMS RESUME -> rejoin candidate
+    t= 24.0s  Rejoin held: V1 not yet clear behind tail
+    t= 25.8s  REJOIN V1 as tail follower (idx 2) CACC target V3
+  ------------------------------------------------------------------------------------------
+  dropout promote latency : 0.15 s   new leader V2
+  rejoin latency (resume->admit): 1.85 s
+  final speeds: V1=14.99 V2=15.00 V3=14.99 m/s (target 15)
+  final order (front->back): V2->V3->V1   tail is V1: True
+  min SAME-LANE gap over run: 8.60 m (veh len 4.6 m)
+  M5 promotion: OK   rejoin plan: OK   no collision: OK   platoon cruising: OK
+  CHRONO-9D VERDICT: PASS
+  NOTE: frozen M5 (src.agents.topology) handled DROPOUT/ELECTION unchanged. RE-ENTRY is the
+        ADDITIVE deterministic RejoinSupervisor (topology_rejoin.py): declarative plan only,
+        no LLM, no vehicle mutation. The safe pass uses an adjacent lane; V1 merges back to
+        the tail only AFTER it is clear behind V3, so no same-lane gap ever drops below a car.
+==============================================================================================
+  time-series CSV: chrono9d_rejoin.csv
+[agent_trace] wrote 4 events -> CHRONO-9D_agent_trace.jsonl + .html
+

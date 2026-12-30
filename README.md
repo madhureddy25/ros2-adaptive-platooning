@@ -79,7 +79,7 @@ The control parameters scale from the simulated full-size vehicle (20 m/s cruise
 
 ## Results
 
-All numbers come from the logs and reports in this repository (`reports/`, `logs/`, `lab_kit/lab_results/`).
+All numbers in this section come from the logs and reports in this repository (`reports/`, `logs/`, `lab_kit/lab_results/`). The results of the full-size vehicle simulation are in [`simulation/`](simulation/README.md).
 
 ### Simulation and software-in-the-loop
 
@@ -137,6 +137,7 @@ All numbers come from the logs and reports in this repository (`reports/`, `logs
 │   ├── lab_results/         analysed results per campaign (JSON and Markdown)
 │   ├── original_sim_code/   reference copy of the simulation code used by the equivalence tests
 │   └── LAB_RUNBOOK.md       how to run the hardware campaigns
+├── simulation/              Project Chrono vehicle simulation, surrogate model, tests, results and figure scripts
 ├── rover/                   first standalone hardware controllers (distance platoon, baseline CACC)
 ├── gui/                     first operator and E-stop GUIs
 ├── platoonx_ctrl/           first version of the control package (kept for the early milestones)
@@ -149,7 +150,7 @@ Raw run logs are kept locally and are not part of the repository because of thei
 
 ## Getting started
 
-**Requirements:** Python 3. The control stack, the rover program and the tests use only the standard library. The first-generation GUIs in `gui/` also need `paramiko` and `websocket-client`.
+**Requirements:** Python 3. The control stack, the rover program and the tests in `lab_kit/` use only the standard library; the simulation needs the packages in `simulation/requirements.txt`. The first-generation GUIs in `gui/` also need `paramiko` and `websocket-client`.
 
 **Run the offline tests** (no hardware needed):
 
@@ -164,6 +165,13 @@ python tests/test_lab_units.py            # rover runtime units
 python tests/test_topology.py             # leader election
 python tests/test_groupc_units.py         # lift fault, join, road events, heading-hold integral
 python tests/test_lab_sil.py              # software-in-the-loop campaigns (slower)
+```
+
+**Simulation:** the full simulation code and its results are in [`simulation/`](simulation/README.md). Checking the published tables needs only Python; new multibody runs need Project Chrono:
+
+```bash
+cd ros2-adaptive-platooning/simulation
+python paper_figures/verify_paper.py      # recomputes the simulation tables of the paper from the stored runs
 ```
 
 **Run on the rovers:** follow [`lab_kit/LAB_RUNBOOK.md`](lab_kit/LAB_RUNBOOK.md). In short: copy `lab_kit` to each rover, set up key-based SSH from the laptop, then start a campaign with `python laptop/orchestrator.py` or `python laptop/lab_gui.py`. Always start with the wheels off the ground, then one follower, then all three rovers, and keep the E-stop within reach.

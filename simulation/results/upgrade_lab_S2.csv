@@ -1,0 +1,13 @@
+scenario,condition,arm,policy,seeds,collisions,min_gap,min_gap_p5,ttc_p5,acc_time,guard_time,xcheck_trig,rms_own,h_mean
+S2 high-delay blackout,"10 Hz 0.2 s, 2 s blackout, 3 m/s brake",A0 adaptive+dc,CHRONO-6 law,20,0,19.84,23.17,14.63,0.0,0.0,0.0,1.089,1.2
+S2 high-delay blackout,"10 Hz 0.2 s, 2 s blackout, 3 m/s brake",A0 adaptive+dc,CCP (learned),20,0,13.73,14.79,13.31,0.0,0.0,0.0,1.255,0.692
+S2 high-delay blackout,"10 Hz 0.2 s, 2 s blackout, 3 m/s brake",A1 +ACC fallback (now),CHRONO-6 law,20,0,18.52,22.57,10.45,0.705,0.0,0.0,0.52,1.2
+S2 high-delay blackout,"10 Hz 0.2 s, 2 s blackout, 3 m/s brake",A1 +ACC fallback (now),CCP (learned),20,0,13.98,15.1,8.63,0.705,0.0,0.0,0.912,0.692
+S2 high-delay blackout,"10 Hz 0.2 s, 2 s blackout, 3 m/s brake",A2 +fallback fixes,CHRONO-6 law,20,0,19.84,23.17,19.54,0.055,0.0,0.0,1.069,1.2
+S2 high-delay blackout,"10 Hz 0.2 s, 2 s blackout, 3 m/s brake",A2 +fallback fixes,CCP (learned),20,0,13.73,14.79,17.61,0.055,0.0,0.0,1.256,0.692
+S2 high-delay blackout,"10 Hz 0.2 s, 2 s blackout, 3 m/s brake",A3 +cross-check,CHRONO-6 law,20,0,19.84,23.17,19.54,0.077,0.0,0.0,1.067,1.2
+S2 high-delay blackout,"10 Hz 0.2 s, 2 s blackout, 3 m/s brake",A3 +cross-check,CCP (learned),20,0,13.73,14.79,17.06,0.078,0.0,0.0,1.422,0.692
+S2 high-delay blackout,"10 Hz 0.2 s, 2 s blackout, 3 m/s brake",A4 +collision guard,CHRONO-6 law,20,0,19.84,23.17,19.54,0.077,0.0,0.0,1.067,1.2
+S2 high-delay blackout,"10 Hz 0.2 s, 2 s blackout, 3 m/s brake",A4 +collision guard,CCP (learned),20,0,13.73,14.79,17.06,0.078,0.0,0.0,1.422,0.692
+S2 high-delay blackout,"10 Hz 0.2 s, 2 s blackout, 3 m/s brake",A5 confirm-before-switch,CHRONO-6 law,20,0,19.84,23.17,19.54,0.066,0.0,0.0,1.069,1.2
+S2 high-delay blackout,"10 Hz 0.2 s, 2 s blackout, 3 m/s brake",A5 confirm-before-switch,CCP (learned),20,0,13.73,14.79,16.41,0.068,0.0,0.0,1.448,0.692
