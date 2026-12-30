@@ -1,189 +1,227 @@
-# PLATOON-X: Cooperative Adaptive Platooning on Three Autonomous Ground Robots
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="PLATOON-X: vehicle platooning that keeps its distance when the radio link fails" width="100%">
+</p>
 
-Decentralized cooperative adaptive cruise control (CACC) for a three-rover platoon. The control laws were developed and validated in a vehicle-dynamics simulation, ported unchanged to the robots, and tested on real hardware behind a layered, fail-safe safety stack.
+<p align="center">
+  <img alt="Python 3" src="https://img.shields.io/badge/Python-3-257de0">
+  <img alt="Project Chrono 10.0" src="https://img.shields.io/badge/simulation-Project%20Chrono%2010.0-257de0">
+  <img alt="Raspberry Pi 5 and ESP32" src="https://img.shields.io/badge/hardware-Raspberry%20Pi%205%20%2B%20ESP32-257de0">
+  <img alt="Control loop 10 Hz" src="https://img.shields.io/badge/rover%20control%20loop-10%20Hz-257de0">
+</p>
 
-![Python](https://img.shields.io/badge/python-3-blue)
-![Platform](https://img.shields.io/badge/platform-Raspberry%20Pi%205%20%2B%20ESP32-c51a4a)
-![Control loop](https://img.shields.io/badge/control%20loop-10%20Hz-informational)
-![Status](https://img.shields.io/badge/status-hardware%20validated-success)
+<p align="center">
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#simulation">Simulation</a> ·
+  <a href="#hardware">Hardware</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#known-limits">Known limits</a> ·
+  <a href="#citation">Citation</a>
+</p>
 
-> **Status (December 2026):** the core platooning stack, degraded-communication handling and leader election are validated on three rovers. Join/rejoin, lift-fault, road-event and combined scenarios pass software-in-the-loop tests; hardware trials are next.
+Vehicles in a platoon drive close together by sharing their motion over a vehicle-to-vehicle (V2V) radio link. When messages arrive late or stop, a follower reacts to an old picture of the vehicle ahead. PLATOON-X measures how old that data is and adapts: it predicts the missing motion, widens the gap, slows down, or switches to its own LiDAR. The control laws were developed on full-size vehicles in simulation, then ported to three rovers and tested on real hardware.
 
-## Contents
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/chrono-platoon.gif" alt="Three simulated full-size vehicles driving in a platoon in Project Chrono" width="100%"></td>
+    <td width="50%"><img src="docs/assets/rovers.gif" alt="Three real six-wheel rovers driving in a platoon in the lab" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Simulation:</b> full-size vehicles in Project Chrono (sped up)</td>
+    <td align="center"><b>Hardware:</b> three rovers in the lab (2× speed)</td>
+  </tr>
+</table>
 
-- [Overview](#overview)
-- [Key features](#key-features)
-- [System architecture](#system-architecture)
-- [Hardware](#hardware)
-- [Results](#results)
-- [Known limitations](#known-limitations)
-- [Repository structure](#repository-structure)
-- [Getting started](#getting-started)
-- [Roadmap](#roadmap)
+## Results at a glance
 
-## Overview
+| | Result | Where |
+|---|---|---|
+| **0 of 100** | collisions when the leader brakes hard during a V2V blackout, with the sensor fallback on (4 of 100 without it) | Simulation |
+| **5.13&nbsp;→&nbsp;1.20&nbsp;m** | spacing error on the slowest link, once followers predict the motion behind late messages | Simulation |
+| **10 of 10** | blackout runs completed with the LiDAR fallback on (0 of 10 without it: the platoon stops) | Rovers |
+| **0.43–0.51 s** | for a surviving rover to take over from a silent leader, in all 12 takeovers | Rovers |
 
-- **Three rovers drive in a line.** R1 leads; R2 and R3 follow at a speed-dependent gap of 0.90 m plus a 0.5 s time gap.
-- **Control is decentralized.** Every rover computes its own commands on board in a 10 Hz loop. Rovers share position, speed and acceleration over Wi-Fi (UDP vehicle-to-vehicle messages) and measure the gap ahead with a LiDAR.
-- **Simulation first, then hardware.** The control laws were developed and tuned on a full-size vehicle-dynamics model, then ported to the rovers without changing the maths. Automated equivalence tests check that the rover code gives the same outputs as the simulation code.
-- **Safety has the last word.** A safety layer on every rover can override the controller and stop the motors.
+## How it works
 
-## Key features
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/flow-dark.svg">
+    <img src="docs/assets/flow-light.svg" alt="Flow chart. Top: full-size simulation, equivalence tests, software in the loop, three rovers. Below, one control cycle: V2V messages, LiDAR and odometry feed a state estimate; fresh and consistent V2V data leads to cooperative control, otherwise to the LiDAR fallback; then the link-aware envelope, the safety layer and the motors." width="820">
+  </picture>
+</p>
 
-| Area | What is implemented |
+Every rover runs this loop by itself; there is no central controller. Rovers exchange position, speed and acceleration over Wi-Fi.
+
+| Layer | What it does |
 |---|---|
-| Controllers | Seven pluggable strategies behind one interface: baseline CACC (constant time gap), event-triggered CACC, distributed MPC, consensus, fault-tolerant control, a learned (MARL) time-gap policy and a string-stable CACC |
-| Communication-aware control | Information-age adaptive time gap, delay compensation, and a link-quality estimator (NORMAL / WARNING / CRITICAL) that drives a speed and acceleration envelope |
-| Degraded or faulty V2V | Automatic CACC → LiDAR-ACC fallback with a blended hand-back; V2V–LiDAR cross-check that detects false position or speed data |
-| Cooperative manoeuvres | Decentralized leader election with epoch fencing; join and rejoin; lift-fault handling; road events (stop line, speed zone, obstacle) |
-| Safety | LiDAR STOP below 0.35 m and CAUTION below 0.65 m; watchdogs on ESP32 data (0.25 s), LiDAR (0.50 s), V2V (0.60 s) and loop time (0.25 s); ESP32 hardware motor watchdog; UDP emergency stop; operator heartbeat; battery start gate |
-| Lab tooling | Laptop orchestrator and GUIs, campaigns defined as data, software-in-the-loop simulator, log analyser with mean ± confidence-interval tables |
+| **Control laws** | Seven interchangeable strategies: baseline CACC, event-triggered, distributed MPC, consensus, fault-tolerant, learned time gap (MARL) and string-stable CACC |
+| **Prediction and adaptive gap** | Estimates where the vehicle ahead is now, and opens the time gap from 0.5 s to as much as 1.2 s as the data gets older |
+| **Link-aware envelope** | Rates the link NORMAL, WARNING or CRITICAL, and limits speed and acceleration to match |
+| **Sensor fallback** | Switches from CACC to LiDAR-based ACC when V2V fails, then blends back; compares V2V with LiDAR to catch false data |
+| **Supervisors** | Leader election, joining, lift-fault handling and road rules (stop line, speed zone, obstacle) |
+| **Safety layer** | Has the last word: LiDAR stop below 0.35 m, watchdogs on every data source, emergency stop |
 
-## System architecture
+## Simulation
 
-```mermaid
-flowchart LR
-    OP["Operator laptop<br/>orchestrator, GUI<br/>start, heartbeat, E-stop, logs"]
-    AP(("Wi-Fi<br/>access point"))
-    R1["R1 (leader)<br/>10 Hz loop"]
-    R2["R2 (follower)<br/>10 Hz loop"]
-    R3["R3 (follower)<br/>10 Hz loop"]
-    OP <--> AP
-    AP <-->|V2V over UDP| R1
-    AP <-->|V2V over UDP| R2
-    AP <-->|V2V over UDP| R3
-```
+Full-size vehicles are simulated with [Project Chrono](https://projectchrono.org), including suspension, tyres and powertrain, over a V2V channel with configurable delay, message rate and loss. A faster surrogate model, calibrated against Chrono, covers events too rare to find with the full model. In simulation, a language model also diagnoses incidents and suggests recovery actions, but it has no path to the controls.
 
-Inside each rover, one 10 Hz cycle:
+<p align="center">
+  <img src="docs/assets/system-overview.png" alt="Simulated system in four levels: an advisory language model, deterministic supervisors, the control stack of each vehicle, and the vehicles with their V2V links and range sensors" width="820">
+  <br><sub>The simulated system: who decides what, from the advisory layer down to the vehicles.</sub>
+</p>
 
-```mermaid
-flowchart LR
-    S["Sensors<br/>wheel odometry and IMU via ESP32<br/>LiDAR gap<br/>V2V messages"] --> E["State estimate<br/>position, speed, acceleration<br/>gap, information age"]
-    E --> C["Controller<br/>CACC strategy + adaptive gap<br/>+ envelope + ACC fallback"]
-    C --> G["Safety layer<br/>final authority"]
-    G --> M["Motor PWM via ESP32<br/>+ heading hold"]
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/chart-prediction-dark.svg">
+    <img src="docs/assets/chart-prediction-light.svg" alt="Line chart of RMS spacing error over five V2V links. With a fixed gap it grows from 2.24 m to 5.13 m as the link gets slower; with prediction it stays between 1.18 m and 1.20 m." width="640">
+  </picture>
+  <br><sub>With prediction, the spacing error stays almost constant as the link gets slower. Mean of 20 runs per point.</sub>
+</p>
+
+| Question | Result |
+|---|---|
+| Is a blackout during hard braking safe? | With the fallback: 0 collisions in 100 runs, smallest gap 18.38 m centre to centre. Without it: 4 collisions in 100 runs. |
+| How likely is a rare failure? | 0 collisions in 3 million surrogate runs for each of the two time-gap policies: at most about 1 in a million, with 95 % confidence, in the surrogate model. |
+| Do disturbances grow along the platoon? | With the string-stable law, no vehicle pair amplified a disturbance (0 of 200 pairs, in each of three variants). |
+| Does it work on curved roads? | Six vehicles stayed within 0.73 m of their path on S-curves and hairpins, including one run with a 3 s blackout. |
+| Do the manoeuvres work with every controller? | Eight scenarios × six controllers: all 48 passed (election, rejoin, traffic, cascading faults and others). |
+
+<p align="center">
+  <img src="docs/assets/chrono-join-traffic.gif" alt="A vehicle joining the platoon in the middle of simulated highway traffic" width="560">
+  <br><sub>Joining the platoon in highway traffic, in Project Chrono (sped up).</sub>
+</p>
+
+Code, stored results and the scripts behind these tables: [`simulation/`](simulation/README.md).
 
 ## Hardware
 
 | Item | Detail |
 |---|---|
-| Robots | 3 × Waveshare 6-wheel UGV rover (R1, R2, R3) |
-| Computer | Raspberry Pi 5 Model B (4 GB) on every rover |
-| Low-level controller | ESP32 chassis board: JSON over UART, telemetry at about 20 Hz, motor watchdog that cuts the motors about 3.0 s after commands stop |
-| Sensors | STL-19P / LD19 360° 2D LiDAR (10 Hz, forward sector used for the gap), 6-axis IMU, wheel encoders (about 103–104 ticks per metre) |
-| Network | Local Wi-Fi access point; UDP V2V messages at 10 Hz |
-| Operating point | 0.22 m/s cruise, 0.90 m standstill gap, 0.5 s time gap |
+| Robots | 3 × Waveshare 6-wheel UGV rover |
+| Computer | Raspberry Pi 5 (4 GB) on every rover, 10 Hz control loop |
+| Motor controller | ESP32, with its own watchdog that cuts the motors about 3 s after commands stop |
+| Sensors | 360° 2D LiDAR (STL-19P / LD19), 6-axis IMU, wheel encoders |
+| V2V link | UDP messages at 10 Hz over a local Wi-Fi access point |
+| Operating point | 0.22 m/s cruise, 0.90 m standstill gap plus a 0.5 s time gap |
 
-The control parameters scale from the simulated full-size vehicle (20 m/s cruise, 4.0 m standstill gap, −4.0 / +3.0 m/s² limits) to the rovers (0.22 m/s, 0.90 m, −0.60 / +0.30 m/s²). The time-based values (time gaps, information-age thresholds, switching times) carry over unchanged.
+Automated tests confirm that the rover code gives the same outputs as the simulation code before it runs on the robots.
 
-## Results
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/chart-blackout-dark.svg">
+    <img src="docs/assets/chart-blackout-light.svg" alt="Two stacked line charts from one rover run. The age of the V2V message climbs to 2.5 s during a blackout while the clear gap to the rover ahead stays between 0.88 m and 1.04 m, well above the 0.35 m stop limit. The rover changes from CACC to LiDAR ACC and back." width="640">
+  </picture>
+  <br><sub>One real run (<code>p8_fbon_bo25_s1</code>, first follower): V2V goes silent for 2.5 s, the rover switches to its LiDAR (shaded), and the gap holds.</sub>
+</p>
 
-All numbers in this section come from the logs and reports in this repository (`reports/`, `logs/`, `lab_kit/lab_results/`). The results of the full-size vehicle simulation are in [`simulation/`](simulation/README.md).
-
-### Simulation and software-in-the-loop
-
-- **The port is exact.** Equivalence tests run the rover code and the original simulation code side by side at the simulation's 2 ms step. The CACC law, DMPC, consensus, FTC, MARL, the link estimator, the envelope, the ACC tracker and the fallback switch match exactly or to round-off. The adaptive gap differs by at most 0.4 ms of time gap.
-- **Closed-loop check.** In an offline three-rover simulation of each of the six original strategies, with a normal link and with a 2.5 s V2V blackout during a leader slow-down, the clear gap never fell below 0.87 m and there was no collision. The RMS gap error in CACC mode was 0.009–0.026 m.
-- **Software-in-the-loop.** The real rover program runs against simulated rovers over real UDP. Lab campaigns, including the leader-election, join/rejoin, lift-fault and road-event scenarios, are checked this way before they run on the rovers.
-
-**Simulation vs. hardware, baseline CACC (3 m run):**
-
-| Metric | Offline simulation | Hardware |
-|---|---|---|
-| Collisions / safety stops | 0 | 0 |
-| Minimum clear gap | 0.892 m | 0.977 m (R2), 0.975 m (R3) |
-| Steady gap (target 1.01 m) | 1.010 m | 1.011 m (R2), 1.075 m (R3) |
-| RMS gap error | 1.3 cm | 5.4 cm (R2), 6.3 cm (R3) |
-| V2V message age | about 50 ms | up to 125 ms |
-
-### Hardware
-
-| Capability | Result on the rovers |
+| Test | Result on the rovers |
 |---|---|
-| Stale-sensor watchdogs | A frozen LiDAR stream stopped the rover in 465–504 ms (limit 500 ms). A silent V2V link stopped the follower in 612 ± 8 ms (limit 600 ms). The ESP32 hardware watchdog cut the motors 2.99–3.07 s after commands stopped. |
+| **V2V blackout** (20 runs) | With the LiDAR fallback, 10 of 10 runs finished. Without it, all 10 stopped on the V2V timeout. |
+| **False V2V data** (6 runs) | A false position or speed from the leader was detected in 0.21–0.36 s. |
+| **String stability** (5 paired runs) | The string-stable law passed on less of the leader's speed dip than the baseline in all 5 pairs. |
+| **Leader election** (9 runs) | 12 of 12 takeovers went to the front-most surviving rover. None of the 18 short link dropouts caused a false election. |
+| **Joining** (6 runs) | A third rover was admitted at the rear in all 6 runs, on good and degraded links. |
+| **Road rules** (6 runs) | With the rules on, the platoon stopped 2.4–2.9 cm before the line and 0.72–0.73 m from an obstacle (target 0.75 m). |
+| **Lift fault** | A rover lifted by hand was detected in 6 of 8 attempts. This one still needs work. |
+
+<details>
+<summary><b>More hardware measurements</b></summary>
+
+| Capability | Result |
+|---|---|
+| Stale-sensor watchdogs | A frozen LiDAR stream stopped the rover in 465–504 ms (limit 500 ms). A silent V2V link stopped the follower in 612 ± 8 ms (limit 600 ms). The ESP32 watchdog cut the motors 2.99–3.07 s after commands stopped. |
 | V2V link quality | 0 % packet loss and ±7.8 ms jitter between two stationary rovers. |
-| Distance-keeping platoon | Three rovers over 3 m: final gap errors −1.3 cm (R2) and +5.2 cm (R3) against a 1.00 m target. |
-| Baseline CACC | Three rovers over 3 m: RMS gap error 5.4–6.3 cm, with no collisions, cautions, serial errors, loop overruns or V2V timeouts. |
-| Event-triggered V2V (good link) | About 45 % fewer V2V transmissions with an RMS gap error of 5.7–6.1 cm. |
-| Event-triggered V2V (degraded link: 100 ms delay, 5 % loss) | The information age crossed the 0.6 s safety limit and the platoon stopped in every attempt, as predicted from the logged transmit times; a periodic 10 Hz controller never stopped. Design rule derived: timeout ≥ τ + (k+1)·T_max, where τ is the message age at delivery, T_max the longest silence between messages and k the number of lost messages to tolerate. |
-| V2V blackout just before the leader brakes | With the LiDAR-ACC fallback the platoon kept moving every time, against a stop every time with a hard V2V stop. Blind window 0.20–0.48 s after the brake; undershoot at most 5.1 cm below the 0.90 m standstill gap. No false switches on a nominal link. |
-| Link-aware speed envelope | Under a 0 → 0.3 s delay ramp the leader slowed itself from 0.231 to 0.158–0.178 m/s and recovered; the followers' time gap went 0.5 → 1.2 → 0.5 s. |
-| Faulty V2V data | False leader position (+0.5 m) and speed (+0.15 m/s) were detected in 0.21–0.36 s. The position fault was handled by removing the estimated 0.50–0.51 m bias while staying in CACC; the speed fault by ACC → blend → CACC. No gap was lost. |
-| Adaptive time gap + delay compensation | Kept 7–13 cm more distance in the leader's slow-down. In the start-up phase it was 0.3–2.6 cm less accurate than the plain baseline; after 6 s the two were within ±1.2 cm. |
-| Leader election | When the leader went silent, the front-most surviving rover took over in 0.43–0.51 s (mean 0.46 s), including two leaders lost one after the other. Short single-packet Wi-Fi dropouts caused no false election; epoch fencing rejected every message from a replaced leader. No safety stops; gaps stayed at 0.81 m or more. |
-| Real Wi-Fi outages | Network-wide outages of 0.76–1.0 s occurred about 3.6 times per hour of platoon driving. |
+| Distance-keeping platoon | Over 3 m with the first distance controller: final gap errors −1.3 cm (R2) and +5.2 cm (R3) against a 1.00 m target. |
+| Baseline CACC | Over 3 m: RMS gap error 5.4 cm (R2) and 6.3 cm (R3), with no collisions, serial errors or V2V timeouts. The offline simulation of the same run gave 1.3 cm. |
+| Event-triggered V2V | About 45 % fewer transmissions on a good link, in one early run. On a degraded link (100 ms delay, 5 % loss) the message age crossed the 0.6 s limit and the platoon stopped in every attempt. |
+| Link-aware envelope | Under a delay ramp from 0 to 0.3 s, the leader slowed from 0.231 to 0.158–0.178 m/s and recovered; the time gap went 0.5 → 1.2 → 0.5 s. |
+| Adaptive gap + prediction | Kept 7–13 cm more distance when the leader slowed down. |
+| Real Wi-Fi outages | Network-wide outages of 0.76–1.0 s occurred about 3.6 times per hour of driving. |
 
-## Known limitations
+</details>
 
-- **Central access point.** All V2V traffic goes through one Wi-Fi access point. In software-in-the-loop, a network-wide outage during leader election produced two leaders: the platoon stayed safe (each rover keeps its distance with its own LiDAR) but lost cooperative control. A fix is designed (a rover only takes over if it can still hear another rover; the front-most claimant wins a tie) but not yet built.
-- **Event-triggered V2V has no dropout margin** under a hard 0.6 s information-age stop unless the timeout follows the design rule in the results table.
-- **Lateral drift.** R2 drifts 0–20 cm sideways over a run depending on how carefully it is aligned at the start, which eats into the LiDAR's forward sector. A heading-integral correction exists but is off by default.
-- **Lab scale.** Indoor runs of 3–5 m at 0.22 m/s on three rovers. The MARL time-gap policy was trained on the full-size simulation model and is used as a heuristic on the rovers.
-- **Scenarios not yet run on hardware:** join/rejoin, lift fault, road events and the combined scenario (software-in-the-loop only).
+Rover software, campaigns and analysed results: [`lab_kit/`](lab_kit/README.md). Validation and calibration reports: [`reports/`](reports).
+
+## Quick start
+
+```bash
+git clone https://github.com/madhureddy25/ros2-adaptive-platooning.git
+cd ros2-adaptive-platooning
+```
+
+**Check the simulation results.** No simulator needed:
+
+```bash
+cd simulation
+pip install numpy scipy matplotlib pandas
+python paper_figures/verify_paper.py       # recomputes 215 table values from the stored runs
+```
+
+New Chrono runs need PyChrono 10.0.0; see [`simulation/README.md`](simulation/README.md).
+
+**Test the rover code.** No robots needed, only the Python standard library. From the repository root:
+
+```bash
+cd lab_kit
+python tests/test_equivalence.py           # rover control laws give the same outputs as the simulation code
+python tests/test_rover_closed_loop.py     # three rovers, every strategy, normal link and blackout
+python tests/test_topology.py              # leader election
+python tests/test_lab_sil.py               # real rover program against simulated rovers (slower)
+```
+
+**Drive the rovers.** Follow [`lab_kit/LAB_RUNBOOK.md`](lab_kit/LAB_RUNBOOK.md).
+
+> [!WARNING]
+> This code drives real motors. Start with the wheels off the ground, then one follower, then all three rovers, and keep the emergency stop within reach.
 
 ## Repository structure
 
 ```text
-.
-├── lab_kit/                 current rover software and lab tooling (start here)
-│   ├── platoonx_ctrl/       control stack: 7 strategies, adaptive gap, envelope, fallback, V2V link, run logger
-│   ├── rover_lab/           on-rover runtime: ESP32 and LiDAR drivers, safety, election, join, road events
-│   ├── rover_main.py        the program that runs on every rover
-│   ├── laptop/              orchestrator, GUIs, campaign definitions, analysis scripts
-│   ├── sil/                 software-in-the-loop platoon (simulated rovers, real UDP)
-│   ├── hw_tests/            pre-flight check, link probe, LiDAR calibration, compute load
-│   ├── tests/               unit, equivalence, closed-loop and software-in-the-loop tests
-│   ├── lab_results/         analysed results per campaign (JSON and Markdown)
-│   ├── original_sim_code/   reference copy of the simulation code used by the equivalence tests
-│   └── LAB_RUNBOOK.md       how to run the hardware campaigns
-├── simulation/              Project Chrono vehicle simulation, surrogate model, tests, results and figure scripts
-├── rover/                   first standalone hardware controllers (distance platoon, baseline CACC)
-├── gui/                     first operator and E-stop GUIs
-├── platoonx_ctrl/           first version of the control package (kept for the early milestones)
-├── tests/                   tests for the first package
-├── reports/                 validation and calibration reports, rover specification
-└── logs/                    curated milestone logs (calibration, safety, distance platoon, CACC)
+├── simulation/          Project Chrono simulation, surrogate model, tests, results, figure scripts
+├── lab_kit/             current rover software and lab tools (start here for hardware)
+│   ├── platoonx_ctrl/     control laws, adaptive gap, envelope, fallback, V2V link
+│   ├── rover_lab/         drivers, safety, leader election, joining, road rules
+│   ├── laptop/            operator tools, test campaigns, analysis
+│   ├── sil/               software-in-the-loop platoon
+│   ├── hw_tests/          pre-flight, link, LiDAR and compute checks
+│   ├── tests/             unit, equivalence, closed-loop and software-in-the-loop tests
+│   └── lab_results/       analysed results of each campaign
+├── reports/             validation and calibration reports, rover specification
+├── logs/                milestone logs
+├── docs/assets/         images used on this page
+└── rover/  gui/  platoonx_ctrl/  tests/     first-generation code, kept for the early milestones
 ```
 
-Raw run logs are kept locally and are not part of the repository because of their size; the analysed results are in `lab_kit/lab_results/`.
+<details>
+<summary><b>Logins for the first-generation GUIs</b></summary>
 
-## Getting started
+The GUIs in `gui/` also need `paramiko` and `websocket-client`. Rover logins are not stored in the current code. Copy `gui/rover_secrets.example.json` to `gui/rover_secrets.json` (ignored by git) and fill it in, or set `PLATOONX_SSH_USER`, `PLATOONX_SSH_PASS` and `PLATOONX_R3_TOKEN`.
 
-**Requirements:** Python 3. The control stack, the rover program and the tests in `lab_kit/` use only the standard library; the simulation needs the packages in `simulation/requirements.txt`. The first-generation GUIs in `gui/` also need `paramiko` and `websocket-client`.
+</details>
 
-**Run the offline tests** (no hardware needed):
+## Known limits
 
-```bash
-git clone https://github.com/madhureddy25/ros2-adaptive-platooning.git
-cd ros2-adaptive-platooning/lab_kit
-python tests/test_equivalence.py          # rover control laws == simulation code
-python tests/test_equivalence_v3.py       # fallback v3, string-stable CACC, stability maths
-python tests/test_rover_closed_loop.py    # three rovers, every strategy, normal link and blackout
-python tests/test_v2v_link.py             # UDP relay, packet filtering, disturbance injector
-python tests/test_lab_units.py            # rover runtime units
-python tests/test_topology.py             # leader election
-python tests/test_groupc_units.py         # lift fault, join, road events, heading-hold integral
-python tests/test_lab_sil.py              # software-in-the-loop campaigns (slower)
+- **Scale.** Rover runs are indoors, a few metres long, at 0.22 m/s. They validate the control logic and its timing, not full-size vehicle dynamics.
+- **One access point.** All rover messages pass through one Wi-Fi access point. In software-in-the-loop, a network-wide outage during an election produced two leaders. Each rover still kept its distance by LiDAR, but cooperation was lost. A fix is designed, not yet built.
+- **No lateral control.** Rovers can drift sideways, by up to 27 cm while a rover was joining, towards the edge of the LiDAR's forward view.
+- **Lift detection.** Two of eight hand lifts were missed.
+- **Event-triggered V2V.** It has no margin for lost messages under the 0.6 s limit unless the longest silence is kept to 0.15 s.
+
+**Next:** the leader-election fix, direct rover-to-rover radio, lateral control, and longer and faster runs.
+
+## Citation
+
+The article is submitted to *Control Engineering Practice*. Until it is published, please cite the archived code and data. The DOI is reserved and becomes active when the Zenodo record is published.
+
+```bibtex
+@misc{platoonx2026,
+  author    = {Reddy, B. Madhu Sudhana and Srinivaas, A. and Raju, Gunasunderi and Sakthivel, N. R.},
+  title     = {{PLATOON-X}: code, results and rover logs for information-age-aware cooperative platooning under {V2V} degradation},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25756570}
+}
 ```
 
-**Simulation:** the full simulation code and its results are in [`simulation/`](simulation/README.md). Checking the published tables needs only Python; new multibody runs need Project Chrono:
+**Licence.** The `simulation/` folder: MIT for code, CC BY 4.0 for data and documents ([details](simulation/LICENSE.txt)). No licence has been set for the rest of the repository yet.
 
-```bash
-cd ros2-adaptive-platooning/simulation
-python paper_figures/verify_paper.py      # recomputes the simulation tables of the paper from the stored runs
-```
-
-**Run on the rovers:** follow [`lab_kit/LAB_RUNBOOK.md`](lab_kit/LAB_RUNBOOK.md). In short: copy `lab_kit` to each rover, set up key-based SSH from the laptop, then start a campaign with `python laptop/orchestrator.py` or `python laptop/lab_gui.py`. Always start with the wheels off the ground, then one follower, then all three rovers, and keep the E-stop within reach.
-
-**First-generation GUIs (`gui/`):** rover logins are not stored in the repository. Copy `gui/rover_secrets.example.json` to `gui/rover_secrets.json` (ignored by git) and fill it in, or set the environment variables `PLATOONX_SSH_USER`, `PLATOONX_SSH_PASS` and `PLATOONX_R3_TOKEN`.
-
-## Roadmap
-
-- Hardware trials of join/rejoin, lift fault, road events and the combined scenario.
-- Leader-election fix for network-wide outages (witness rule and tie-break), then direct rover-to-rover radio (for example ESP-NOW) so V2V does not depend on one access point.
-- More seeds per condition, Wi-Fi dropouts close to the 0.35 s election threshold, and longer, faster runs.
-
-## Author
-
-Maintained by [@madhureddy25](https://github.com/madhureddy25) as part of an M.Tech research project on cooperative vehicle platooning.
+**Author.** [@madhureddy25](https://github.com/madhureddy25), M.Tech research on cooperative vehicle platooning, Amrita Vishwa Vidyapeetham, Coimbatore.

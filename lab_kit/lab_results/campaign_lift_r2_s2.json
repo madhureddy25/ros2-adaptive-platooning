@@ -1,0 +1,168 @@
+{
+ "metrics_version": 3,
+ "run_id": "lift_r2_s2",
+ "gap": {
+  "R2": {
+   "lidar_raw": {
+    "n": 76,
+    "rms": 0.1546464771494548,
+    "mean": 0.015836842105263156,
+    "max_abs": 0.8288500000000001,
+    "min_gap": 0.9002
+   },
+   "lidar_clean": {
+    "n": 75,
+    "rms": 0.12277829219097865,
+    "mean": 0.004996666666666662,
+    "max_abs": 0.4324,
+    "min_gap": 0.9002
+   },
+   "v2v_odo": {
+    "n": 76,
+    "rms": 0.05898479504442934,
+    "mean": -0.03100639066943697,
+    "max_abs": 0.1910959571419376,
+    "min_gap": 0.9101179958515128
+   },
+   "v2v_odo_win": {
+    "n": 53,
+    "rms": 0.060708143259918884,
+    "mean": -0.024094958154197904,
+    "max_abs": 0.1910959571419376,
+    "min_gap": 0.9202777065650443
+   },
+   "window_s": [
+    4.0,
+    14.79
+   ],
+   "d0": 0.9,
+   "spikes_removed": 1,
+   "mode_share_pct": {
+    "CACC": 100.0
+   }
+  },
+  "R3": {
+   "lidar_raw": {
+    "n": 77,
+    "rms": 0.11106701177170522,
+    "mean": -0.09545064935064936,
+    "max_abs": 0.24420000000000008,
+    "min_gap": 0.7282
+   },
+   "lidar_clean": {
+    "n": 77,
+    "rms": 0.11106701177170522,
+    "mean": -0.09545064935064936,
+    "max_abs": 0.24420000000000008,
+    "min_gap": 0.7282
+   },
+   "v2v_odo": {
+    "n": 77,
+    "rms": 0.052942573930483086,
+    "mean": -0.03573935185881909,
+    "max_abs": 0.10060260138759758,
+    "min_gap": 0.8134999999999999
+   },
+   "v2v_odo_win": {
+    "n": 54,
+    "rms": 0.03882383116015747,
+    "mean": -0.0191472281644073,
+    "max_abs": 0.07267939088908537,
+    "min_gap": 0.9327947972248052
+   },
+   "window_s": [
+    4.0,
+    14.79
+   ],
+   "d0": 0.9,
+   "spikes_removed": 0,
+   "mode_share_pct": {
+    "CACC": 100.0
+   }
+  }
+ },
+ "summaries": {
+  "R1": {
+   "outcome": "DONE",
+   "reason": "DONE",
+   "distance_m": 3.0817,
+   "min_lidar_gap_m": 2.0082,
+   "battery_start_v": 11.85,
+   "battery_end_v": 11.66,
+   "overruns": 0,
+   "loop_ms_p99": 11.89
+  },
+  "R2": {
+   "outcome": "STOP",
+   "reason": "LIFT_FAULT (wheels 0.22 m/s, body -0.04 m/s)",
+   "distance_m": 1.3478,
+   "min_lidar_gap_m": 0.8272,
+   "battery_start_v": 11.87,
+   "battery_end_v": 11.67,
+   "overruns": 0,
+   "loop_ms_p99": 11.86
+  },
+  "R3": {
+   "outcome": "STOP",
+   "reason": "UPSTREAM_STOP (R2 STOP)",
+   "distance_m": 1.1841,
+   "min_lidar_gap_m": 0.7592,
+   "battery_start_v": 11.87,
+   "battery_end_v": 11.66,
+   "overruns": 0,
+   "loop_ms_p99": 11.8
+  }
+ },
+ "analyze": {
+  "run_id": "lift_r2_s2",
+  "stage": "LIFT",
+  "cond": "lift",
+  "strategy": "baseline",
+  "seed": 0,
+  "config": "rover_v3",
+  "adaptive": false,
+  "comp": true,
+  "envelope": false,
+  "fallback": false,
+  "profile": "cruise",
+  "clock": "ping",
+  "R1_outcome": "DONE",
+  "R1_reason": "DONE",
+  "R1_tx": 220,
+  "R1_tx_opp": 0,
+  "R1_battery_start": 11.85,
+  "R2_outcome": "STOP",
+  "R2_reason": "LIFT_FAULT (wheels 0.22 m/s, body -0.04 m/s)",
+  "R2_tx": 115,
+  "R2_tx_opp": 0,
+  "R2_battery_start": 11.87,
+  "R3_outcome": "STOP",
+  "R3_reason": "UPSTREAM_STOP (R2 STOP)",
+  "R3_tx": 109,
+  "R3_tx_opp": 0,
+  "R3_battery_start": 11.87,
+  "R2_rms_gap_err_m": 0.11235009795943328,
+  "R2_mean_gap_err_m": -0.02341896551724138,
+  "R2_min_gap_m": 0.827,
+  "R2_min_ttc_s": 0.66,
+  "R2_jerk_rms": 0.37813883438357065,
+  "R2_acc_share_pct": 0.0,
+  "R2_age_mean_ms": 68.36781609195403,
+  "R2_age_p95_ms": 68.4,
+  "R2_age_max_ms": 77.8,
+  "R2_loop_p99_ms": 10.81,
+  "R2_cycles": 87,
+  "R3_rms_gap_err_m": 0.09226261088770517,
+  "R3_mean_gap_err_m": -0.08299885057471265,
+  "R3_min_gap_m": 0.759,
+  "R3_min_ttc_s": 3.87,
+  "R3_jerk_rms": 0.30836498688267766,
+  "R3_acc_share_pct": 0.0,
+  "R3_age_mean_ms": 75.20114942528735,
+  "R3_age_p95_ms": 74.2,
+  "R3_age_max_ms": 174.2,
+  "R3_loop_p99_ms": 10.04,
+  "R3_cycles": 87,
+  "string_note": ""
+ }
+}

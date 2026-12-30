@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1064" role="img" aria-label="Flow chart: from simulation to rovers, and one control cycle from sensors through CACC or LiDAR fallback to the safety layer and motors" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif"><defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a939d"/></marker></defs><rect width="1000" height="1064" rx="12" fill="#0d1117"/><text x="40" y="46" font-size="20" font-weight="600" fill="#efefef" text-anchor="start">From simulation to rovers</text>
+<rect x="40" y="66" width="200" height="92" rx="9" fill="#13263b" stroke="#338ced" stroke-width="1.2"/>
+<text x="140.0" y="98.0" font-size="17" font-weight="600" fill="#efefef" text-anchor="middle">Full-size simulation</text>
+<text x="140.0" y="120.0" font-size="14" font-weight="400" fill="#a3a9b0" text-anchor="middle">Project Chrono</text>
+<text x="140.0" y="140.0" font-size="14" font-weight="400" fill="#a3a9b0" text-anchor="middle">multibody vehicles</text>
+<path d="M240 112H274" fill="none" stroke="#8a939d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m)"/>
+<rect x="280" y="66" width="200" height="92" rx="9" fill="#1a2028" stroke="#3a424c" stroke-width="1.2"/>
+<text x="380.0" y="98.0" font-size="17" font-weight="600" fill="#efefef" text-anchor="middle">Equivalence tests</text>
+<text x="380.0" y="120.0" font-size="14" font-weight="400" fill="#a3a9b0" text-anchor="middle">rover code gives the</text>
+<text x="380.0" y="140.0" font-size="14" font-weight="400" fill="#a3a9b0" text-anchor="middle">same outputs</text>
+<path d="M480 112H514" fill="none" stroke="#8a939d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m)"/>
+<rect x="520" y="66" width="200" height="92" rx="9" fill="#1a2028" stroke="#3a424c" stroke-width="1.2"/>
+<text x="620.0" y="98.0" font-size="17" font-weight="600" fill="#efefef" text-anchor="middle">Software in the loop</text>
+<text x="620.0" y="120.0" font-size="14" font-weight="400" fill="#a3a9b0" text-anchor="middle">real rover program,</text>
+<text x="620.0" y="140.0" font-size="14" font-weight="400" fill="#a3a9b0" text-anchor="middle">simulated rovers</text>
+<path d="M720 112H754" fill="none" stroke="#8a939d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m)"/>
+<rect x="760" y="66" width="200" height="92" rx="9" fill="#13263b" stroke="#338ced" stroke-width="1.2"/>
+<text x="860.0" y="98.0" font-size="17" font-weight="600" fill="#efefef" text-anchor="middle">Three rovers</text>
+<text x="860.0" y="120.0" font-size="14" font-weight="400" fill="#a3a9b0" text-anchor="middle">Raspberry Pi 5</text>
+<text x="860.0" y="140.0" font-size="14" font-weight="400" fill="#a3a9b0" text-anchor="middle">and ESP32</text>
+<path d="M40 194H960" stroke="#3a424c"/>
+<text x="40" y="234" font-size="20" font-weight="600" fill="#efefef" text-anchor="start">One control cycle, on board every rover, 10 times a second</text>
+<rect x="40" y="258" width="280" height="66" rx="9" fill="#1a2028" stroke="#3a424c" stroke-width="1.2"/>
+<text x="180.0" y="287.0" font-size="17" font-weight="600" fill="#efefef" text-anchor="middle">V2V messages</text>
+<text x="180.0" y="309.0" font-size="14" font-weight="400" fill="#a3a9b0" text-anchor="middle">position, speed, acceleration</text>
+<rect x="360" y="258" width="280" height="66" rx="9" fill="#1a2028" stroke="#3a424c" stroke-width="1.2"/>
+<text x="500.0" y="287.0" font-size="17" font-weight="600" fill="#efefef" text-anchor="middle">LiDAR</text>
+<text x="500.0" y="309.0" font-size="14" font-weight="400" fill="#a3a9b0" text-anchor="middle">gap to the rover ahead</text>
+<rect x="680" y="258" width="280" height="66" rx="9" fill="#1a2028" stroke="#3a424c" stroke-width="1.2"/>
+<text x="820.0" y="287.0" font-size="17" font-weight="600" fill="#efefef" text-anchor="middle">Wheel odometry and IMU</text>
+<text x="820.0" y="309.0" font-size="14" font-weight="400" fill="#a3a9b0" text-anchor="middle">own motion</text>
+<path d="M180 324V346H820V324M500 324V346" fill="none" stroke="#8a939d" stroke-width="1.8"/>
+<path d="M500 346V366" fill="none" stroke="#8a939d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m)"/>
+<rect x="330" y="372" width="340" height="66" rx="9" fill="#1a2028" stroke="#3a424c" stroke-width="1.2"/>
+<text x="500.0" y="401.0" font-size="17" font-weight="600" fill="#efefef" text-anchor="middle">State estimate</text>
+<text x="500.0" y="423.0" font-size="14" font-weight="400" fill="#a3a9b0" text-anchor="middle">gap, speeds and age of the V2V data</text>
+<path d="M500 438V460" fill="none" stroke="#8a939d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m)"/>
+<path d="M500 466L690 524L500 582L310 524Z" fill="#1a2028" stroke="#efefef" stroke-width="1.5"/>
+<text x="500" y="520" font-size="16" font-weight="600" fill="#efefef" text-anchor="middle">Is the V2V data</text>
+<text x="500" y="541" font-size="16" font-weight="600" fill="#efefef" text-anchor="middle">fresh and consistent?</text>
+<path d="M310 524H210V610" fill="none" stroke="#8a939d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m)"/>
+<path d="M690 524H790V610" fill="none" stroke="#8a939d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m)"/>
+<text x="262" y="514" font-size="15" font-weight="600" fill="#efefef" text-anchor="middle">Yes</text>
+<text x="738" y="514" font-size="15" font-weight="600" fill="#efefef" text-anchor="middle">No</text>
+<rect x="40" y="616" width="340" height="112" rx="9" fill="#13263b" stroke="#338ced" stroke-width="1.2"/>
+<text x="210.0" y="658.0" font-size="17" font-weight="600" fill="#efefef" text-anchor="middle">Cooperative control (CACC)</text>
+<text x="210.0" y="680.0" font-size="14" font-weight="400" fill="#a3a9b0" text-anchor="middle">seven control laws, adaptive time gap,</text>
+<text x="210.0" y="700.0" font-size="14" font-weight="400" fill="#a3a9b0" text-anchor="middle">prediction over the message age</text>
+<rect x="620" y="616" width="340" height="112" rx="9" fill="#33201a" stroke="#e76624" stroke-width="1.2"/>
+<text x="790.0" y="658.0" font-size="17" font-weight="600" fill="#efefef" text-anchor="middle">LiDAR fallback (ACC)</text>
+<text x="790.0" y="680.0" font-size="14" font-weight="400" fill="#a3a9b0" text-anchor="middle">holds the gap with its own sensor,</text>
+<text x="790.0" y="700.0" font-size="14" font-weight="400" fill="#a3a9b0" text-anchor="middle">blends back when the link recovers</text>
+<rect x="400" y="628" width="200" height="88" rx="9" fill="#1a2028" stroke="#3a424c" stroke-width="1.2"/>
+<text x="500.0" y="658.0" font-size="17" font-weight="600" fill="#efefef" text-anchor="middle">Supervisors</text>
+<text x="500.0" y="680.0" font-size="14" font-weight="400" fill="#a3a9b0" text-anchor="middle">leader election, joining,</text>
+<text x="500.0" y="700.0" font-size="14" font-weight="400" fill="#a3a9b0" text-anchor="middle">lift fault, road rules</text>
+<path d="M210 728V758H790V728M500 716V758" fill="none" stroke="#8a939d" stroke-width="1.8"/>
+<path d="M500 758V778" fill="none" stroke="#8a939d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m)"/>
+<rect x="330" y="784" width="340" height="66" rx="9" fill="#1a2028" stroke="#3a424c" stroke-width="1.2"/>
+<text x="500.0" y="813.0" font-size="17" font-weight="600" fill="#efefef" text-anchor="middle">Link-aware envelope</text>
+<text x="500.0" y="835.0" font-size="14" font-weight="400" fill="#a3a9b0" text-anchor="middle">limits speed and acceleration</text>
+<path d="M500 850V872" fill="none" stroke="#8a939d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m)"/>
+<rect x="330" y="878" width="340" height="66" rx="9" fill="#efefef" stroke="#efefef" stroke-width="1.2"/>
+<text x="500.0" y="907.0" font-size="17" font-weight="600" fill="#191919" text-anchor="middle">Safety layer</text>
+<text x="500.0" y="929.0" font-size="14" font-weight="400" fill="#4a4a4a" text-anchor="middle">final authority: can stop the motors</text>
+<path d="M500 944V966" fill="none" stroke="#8a939d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#m)"/>
+<rect x="330" y="972" width="340" height="66" rx="9" fill="#1a2028" stroke="#3a424c" stroke-width="1.2"/>
+<text x="500.0" y="1001.0" font-size="17" font-weight="600" fill="#efefef" text-anchor="middle">ESP32 and motors</text>
+<text x="500.0" y="1023.0" font-size="14" font-weight="400" fill="#a3a9b0" text-anchor="middle">own watchdog if commands stop</text></svg>
